@@ -2352,9 +2352,14 @@ export default {
     Storeorder_WaybillExplain:
       "Lütfen toplama talebi vermeden önce irsaliyeyi yazdırın ve okunaklı, düz ve sağlam bir şekilde paketin üzerine yapıştırın.",
     Storeorder_WaybillWithoutCollectExplain:
-      "Lütfen irsaliyeyi yazdırın, okunaklı, düz ve sağlam bir şekilde paketin üzerine yapıştırın ve kargoyu kendiniz postaneye teslim edin.",
+      "Lütfen irsaliyeyi yazdırın, okunaklı, düz ve sağlam bir şekilde paketin üzerine yapıştırın ve kargoyu kendiniz {{carrier}} şubesine teslim edin.",
     Storeorder_WaybillWithCollectExplain:
-      "Lütfen irsaliyeyi yazdırın, okunaklı, düz ve sağlam bir şekilde paketin üzerine yapıştırın ve alım için posta aracını bekleyin.",
+      "Lütfen irsaliyeyi yazdırın, okunaklı, düz ve sağlam bir şekilde paketin üzerine yapıştırın ve alım için {{carrier}} kuryesini bekleyin.",
+    Storeorder_Logistic_IRPost_Pishtaz: "İran Postası (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "İran Postası (Özel)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "İran Postası (Pishtaz)",
+    Storeorder_Logistic_Default: "kargo firması",
     Storeorder_noneSendExplain:
       "Bu paket Brancy gönderi sistemiyle gönderilemediği ve sizin tarafınızdan kendi sorumluluğunuzda gönderildiği için, bu adımı onaylamanız gerekmektedir.Onayladığınızda, alıcıya paketin gönderildiği bildirilecektir.",
     Storeorder_ManualTrackingExplain:

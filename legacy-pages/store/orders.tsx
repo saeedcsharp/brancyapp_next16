@@ -443,11 +443,13 @@ const Orders = () => {
   }
   async function handleGetShippingRequestType(orderId: string, userId: number) {
     if (ordersInProcess.find((x) => x === orderId)) return;
+    const matchedOrder = orders.pickingups.items.find((x) => x.order.id === orderId);
     try {
       setOrderDetailIdForPickingUp({
         orderId: orderId,
         userId: userId,
         shippingRequestType: undefined,
+        logesticId: matchedOrder?.order.logesticId ?? null,
       });
       const res = await clientFetchApi<boolean, ShippingRequestType>("/api/order/GetShippingRequestType", {
         methodType: MethodType.get,

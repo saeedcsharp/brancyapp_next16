@@ -2381,9 +2381,14 @@ export default {
     Storeorder_WaybillExplain:
       "Пожалуйста, распечатайте накладную и прикрепите её к упаковке чётко, ровно и надёжно перед подачей запроса на забор.",
     Storeorder_WaybillWithoutCollectExplain:
-      "Пожалуйста, распечатайте накладную, прикрепите её к упаковке чётко, ровно и надёжно и самостоятельно сдайте посылку на почту.",
+      "Пожалуйста, распечатайте накладную, прикрепите её к упаковке чётко, ровно и надёжно и самостоятельно сдайте посылку в {{carrier}}.",
     Storeorder_WaybillWithCollectExplain:
-      "Пожалуйста, распечатайте накладную, прикрепите её к упаковке чётко, ровно и надёжно и ожидайте почтовую машину для забора посылки.",
+      "Пожалуйста, распечатайте накладную, прикрепите её к упаковке чётко, ровно и надёжно и ожидайте курьера {{carrier}} для забора посылки.",
+    Storeorder_Logistic_IRPost_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "Iran Post (Специальная)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_Default: "службу доставки",
     Storeorder_noneSendExplain:
       "Поскольку эту посылку нельзя было отправить через систему доставки Brancy, и вы отправили её лично под свою ответственность, необходимо подтвердить этот этап.  После подтверждения покупатель будет уведомлён, что посылка отправлена.",
     Storeorder_ManualTrackingExplain:

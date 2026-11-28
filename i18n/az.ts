@@ -2293,9 +2293,14 @@ export default {
     Storeorder_WaybillExplain:
       "Zəhmət olmasa toplama tələbindən əvvəl yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın.",
     Storeorder_WaybillWithoutCollectExplain:
-      "Zəhmət olmasa yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın və bağlamanı özünüz poçta təhvil verin.",
+      "Zəhmət olmasa yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın və bağlamanı özünüz {{carrier}} şöbəsinə təhvil verin.",
     Storeorder_WaybillWithCollectExplain:
-      "Zəhmət olmasa yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın və bağlamanın toplanması üçün poçt maşınını gözləyin.",
+      "Zəhmət olmasa yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın və bağlamanın toplanması üçün {{carrier}} kuryerini gözləyin.",
+    Storeorder_Logistic_IRPost_Pishtaz: "İran Poçtu (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "İran Poçtu (Xüsusi)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "İran Poçtu (Pishtaz)",
+    Storeorder_Logistic_Default: "çatdırılma şirkəti",
     Storeorder_noneSendExplain:
       "Bu paket Brancy göndərmə sistemi ilə göndərilmədiyindən və siz şəxsi məsuliyyətinizlə göndərdiyiniz üçün bu mərhələni təsdiqləməlisiniz. Təsdiqləmə ilə alıcıya paket göndərildiyi barədə məlumat veriləcək.",
     Storeorder_ManualTrackingExplain:

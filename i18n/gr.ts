@@ -2413,9 +2413,14 @@ export default {
     Storeorder_WaybillExplain:
       "Bitte drucken Sie den Frachtbrief aus und kleben Sie ihn klar, flach und fest auf die Verpackung, bevor Sie die Abholung beantragen.",
     Storeorder_WaybillWithoutCollectExplain:
-      "Bitte drucken Sie den Frachtbrief aus, kleben Sie ihn klar, flach und fest auf die Verpackung und geben Sie das Paket selbst bei der Post ab.",
+      "Bitte drucken Sie den Frachtbrief aus, kleben Sie ihn klar, flach und fest auf die Verpackung und geben Sie das Paket selbst bei {{carrier}} ab.",
     Storeorder_WaybillWithCollectExplain:
-      "Bitte drucken Sie den Frachtbrief aus, kleben Sie ihn klar, flach und fest auf die Verpackung und warten Sie auf das Postfahrzeug zur Abholung.",
+      "Bitte drucken Sie den Frachtbrief aus, kleben Sie ihn klar, flach und fest auf die Verpackung und warten Sie auf den Kurier von {{carrier}} zur Abholung.",
+    Storeorder_Logistic_IRPost_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "Iran Post (Spezial)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_Default: "dem Versanddienstleister",
     Storeorder_noneSendExplain:
       "Da dieses Paket nicht über das Brancy-Versandsystem versendet werden konnte und Sie es persönlich auf eigene Verantwortung versendet haben, müssen Sie diesen Schritt bestätigen. Nach der Bestätigung wird der Käufer benachrichtigt, dass das Paket versendet wurde.",
     Storeorder_ManualTrackingExplain:

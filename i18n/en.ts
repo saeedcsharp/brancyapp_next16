@@ -2356,9 +2356,14 @@ export default {
     Storeorder_WaybillExplain:
       "Please print the waybill and firmly attach it to the package in a clear and flat manner before submitting the pickup request.",
     Storeorder_WaybillWithoutCollectExplain:
-      "Please print the waybill, firmly attach it to the package in a clear and flat manner, and drop off the parcel at the post office yourself.",
+      "Please print the waybill, firmly attach it to the package in a clear and flat manner, and drop off the parcel at {{carrier}} yourself.",
     Storeorder_WaybillWithCollectExplain:
-      "Please print the waybill, firmly attach it to the package in a clear and flat manner, and wait for the postal vehicle to collect the parcel.",
+      "Please print the waybill, firmly attach it to the package in a clear and flat manner, and wait for the {{carrier}} courier to collect the parcel.",
+    Storeorder_Logistic_IRPost_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "Iran Post (Special)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_Default: "the shipping carrier",
     Storeorder_noneSendExplain:
       "Since this package could not be sent through Brancy’s delivery system and you have shipped it personally at your own responsibility, you need to confirm this step. By confirming, the buyer will be notified that the package has been sent.",
     Storeorder_ManualTrackingExplain:

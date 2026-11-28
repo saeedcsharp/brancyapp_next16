@@ -4859,6 +4859,7 @@ export interface IOrderDetail {
   instagramerId?: number;
   shippingRequestType?: ShippingRequestType;
   trackingId?: string | null;
+  logesticId?: LogisticType | null;
 }
 
 export interface DeliveryInfo {

@@ -13,7 +13,7 @@ import InputBox from "brancy/components/design/inputBox/inputBox";
 import RingLoader from "brancy/components/design/loader/ringLoder";
 import { getClientMediaBaseUrl } from "brancy/helper/apiBaseUrl";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
-import { ShippingRequestType } from "brancy/models/enums";
+import { LogisticType, ShippingRequestType } from "brancy/models/enums";
 import { IOrderDetail, IOrderFullProduct } from "brancy/models/interfaces";
 
 interface OrderDetailProps {
@@ -256,6 +256,24 @@ const OrderPickup: FC<OrderDetailProps> = ({
       }
     }
   };
+  const getLogisticCarrierName = useCallback(
+    (logesticId: LogisticType | null | undefined): string => {
+      switch (logesticId) {
+        case LogisticType.IRPost_Pishtaz:
+          return t(LanguageKey.Storeorder_Logistic_IRPost_Pishtaz);
+        case LogisticType.IRPost_Special:
+          return t(LanguageKey.Storeorder_Logistic_IRPost_Special);
+        case LogisticType.IRPost_Tipax:
+          return t(LanguageKey.Storeorder_Logistic_IRPost_Tipax);
+        case LogisticType.IRPost_Gateway_Pishtaz:
+          return t(LanguageKey.Storeorder_Logistic_IRPost_Gateway_Pishtaz);
+        default:
+          return t(LanguageKey.Storeorder_Logistic_Default);
+      }
+    },
+    [t],
+  );
+
   // تابع جدید برای نمایش maincontent
   const handleShowMainContent = () => {
     setActiveFullProduct(false);
@@ -677,8 +695,16 @@ const OrderPickup: FC<OrderDetailProps> = ({
                             />
                           </svg>
                           {orderDetail.shippingRequestType === ShippingRequestType.PlatformWithoutCollect
-                            ? t(LanguageKey.Storeorder_WaybillWithoutCollectExplain)
-                            : t(LanguageKey.Storeorder_WaybillWithCollectExplain)}
+                            ? t(LanguageKey.Storeorder_WaybillWithoutCollectExplain, {
+                                carrier: getLogisticCarrierName(
+                                  orderDetail.logesticId ?? fullProduct?.order.logesticId,
+                                ),
+                              })
+                            : t(LanguageKey.Storeorder_WaybillWithCollectExplain, {
+                                carrier: getLogisticCarrierName(
+                                  orderDetail.logesticId ?? fullProduct?.order.logesticId,
+                                ),
+                              })}
                         </div>
                       </div>
                       <div className="ButtonContainer">

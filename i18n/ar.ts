@@ -2265,9 +2265,14 @@ export default {
     Storeorder_WaybillExplain:
       "يرجى طباعة بوليصة الشحن وتثبيتها بوضوح وبشكل مسطح ومتين على الطرد قبل تقديم طلب الاستلام.",
     Storeorder_WaybillWithoutCollectExplain:
-      "يرجى طباعة بوليصة الشحن وتثبيتها بوضوح وبشكل مسطح ومتين على الطرد، ثم تسليم الطرد بنفسك إلى مكتب البريد.",
+      "يرجى طباعة بوليصة الشحن وتثبيتها بوضوح وبشكل مسطح ومتين على الطرد، ثم تسليم الطرد بنفسك إلى {{carrier}}.",
     Storeorder_WaybillWithCollectExplain:
-      "يرجى طباعة بوليصة الشحن وتثبيتها بوضوح وبشكل مسطح ومتين على الطرد، ثم انتظار سيارة البريد لاستلام الطرد.",
+      "يرجى طباعة بوليصة الشحن وتثبيتها بوضوح وبشكل مسطح ومتين على الطرد، ثم انتظار مندوب {{carrier}} لاستلام الطرد.",
+    Storeorder_Logistic_IRPost_Pishtaz: "بريد إيران (بيشتاز)",
+    Storeorder_Logistic_IRPost_Special: "بريد إيران (الخاص)",
+    Storeorder_Logistic_IRPost_Tipax: "تيباكس",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "بريد إيران (بيشتاز)",
+    Storeorder_Logistic_Default: "شركة الشحن",
     Storeorder_noneSendExplain:
       "نظرًا لعدم إمكانية إرسال هذه الحزمة عبر نظام إرسال برنسی وقمت بإرسالها شخصيًا وعلى مسؤوليتك الخاصة، يجب تأكيد هذه الخطوة.  عند التأكيد، سيتم إبلاغ المشتري بأن الحزمة قد تم إرسالها إليه.",
     Storeorder_ManualTrackingExplain:

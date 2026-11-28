@@ -1022,6 +1022,7 @@ export enum LogisticType {
   IRPost_Pishtaz,
   IRPost_Special,
   IRPost_Tipax,
+  IRPost_Gateway_Pishtaz,
 }
 
 export enum ShippingRequestType {
