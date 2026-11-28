@@ -1284,6 +1284,8 @@ export enum LanguageKey {
   Storeorder_PrintWaybill = "Storeorder_PrintWaybill",
   Storeorder_Waybill = "Storeorder_Waybill",
   Storeorder_WaybillExplain = "Storeorder_WaybillExplain",
+  Storeorder_WaybillWithoutCollectExplain = "Storeorder_WaybillWithoutCollectExplain",
+  Storeorder_WaybillWithCollectExplain = "Storeorder_WaybillWithCollectExplain",
   Storeorder_noneSendExplain = "Storeorder_noneSendExplain",
   Storeorder_SendExplain = "Storeorder_SendExplain",
   Storeorder_ManualTrackingExplain = "Storeorder_ManualTrackingExplain",

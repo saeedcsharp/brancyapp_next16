@@ -1027,7 +1027,9 @@ export enum LogisticType {
 export enum ShippingRequestType {
   None = -1,
   TrackingCode = 0,
-  Platform = 1,
+  PlatformWithoutCollect = 1,
+  PlatformWithCollect = 2,
+  LogesticNotActivated = 3,
 }
 
 export enum ProductSortType {

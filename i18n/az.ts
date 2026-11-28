@@ -2292,6 +2292,10 @@ export default {
     Storeorder_Waybill: "Yol vərəqəsi",
     Storeorder_WaybillExplain:
       "Zəhmət olmasa toplama tələbindən əvvəl yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "Zəhmət olmasa yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın və bağlamanı özünüz poçta təhvil verin.",
+    Storeorder_WaybillWithCollectExplain:
+      "Zəhmət olmasa yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın və bağlamanın toplanması üçün poçt maşınını gözləyin.",
     Storeorder_noneSendExplain:
       "Bu paket Brancy göndərmə sistemi ilə göndərilmədiyindən və siz şəxsi məsuliyyətinizlə göndərdiyiniz üçün bu mərhələni təsdiqləməlisiniz. Təsdiqləmə ilə alıcıya paket göndərildiyi barədə məlumat veriləcək.",
     Storeorder_ManualTrackingExplain:

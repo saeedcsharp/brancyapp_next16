@@ -2355,6 +2355,10 @@ export default {
     Storeorder_Waybill: "Waybill",
     Storeorder_WaybillExplain:
       "Please print the waybill and firmly attach it to the package in a clear and flat manner before submitting the pickup request.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "Please print the waybill, firmly attach it to the package in a clear and flat manner, and drop off the parcel at the post office yourself.",
+    Storeorder_WaybillWithCollectExplain:
+      "Please print the waybill, firmly attach it to the package in a clear and flat manner, and wait for the postal vehicle to collect the parcel.",
     Storeorder_noneSendExplain:
       "Since this package could not be sent through Brancy’s delivery system and you have shipped it personally at your own responsibility, you need to confirm this step. By confirming, the buyer will be notified that the package has been sent.",
     Storeorder_ManualTrackingExplain:

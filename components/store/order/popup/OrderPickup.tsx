@@ -11,6 +11,7 @@ import styles from "./orderstep.module.css";
 
 import InputBox from "brancy/components/design/inputBox/inputBox";
 import RingLoader from "brancy/components/design/loader/ringLoder";
+import { getClientMediaBaseUrl } from "brancy/helper/apiBaseUrl";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
 import { ShippingRequestType } from "brancy/models/enums";
 import { IOrderDetail, IOrderFullProduct } from "brancy/models/interfaces";
@@ -41,6 +42,13 @@ const OrderPickup: FC<OrderDetailProps> = ({
   const [activeFullProduct, setActiveFullProduct] = useState(false);
   const [parcelId, setParcelId] = useState("");
   const [showRejectOrder, setShowRejectOrder] = useState<string | null>(null);
+  const [printFileUrl, setPrintFileUrl] = useState<string | null>(null);
+  const [loadingPrintAction, setLoadingPrintAction] = useState<"print" | "save" | null>(null);
+
+  useEffect(() => {
+    setPrintFileUrl(null);
+  }, [orderDetail.orderId]);
+
   useEffect(() => {
     const handleResize = () => {
       setLoaderCount(window.innerWidth < 500 ? 5 : 7);
@@ -52,65 +60,146 @@ const OrderPickup: FC<OrderDetailProps> = ({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Function to handle PDF print
-  const handlePrintPDF = () => {
-    const pdfUrl = "/waybill.pdf";
+  const resolvePrintFileUrl = useCallback((filePath: string): string => {
+    const trimmed = filePath.trim();
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return new URL(trimmed.replace(/^\/+/, ""), getClientMediaBaseUrl()).toString();
+  }, []);
 
-    // Check if device is mobile
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-
-    if (isMobile) {
-      // For mobile devices, open PDF in new tab and let user print manually
-      window.open(pdfUrl, "_blank");
-    } else {
-      // For desktop, open in new window and trigger print
-      const printWindow = window.open(pdfUrl, "_blank");
-      if (printWindow) {
-        printWindow.onload = () => {
-          printWindow.print();
-        };
-      } else {
-        // Fallback if popup is blocked
-        const link = document.createElement("a");
-        link.href = pdfUrl;
-        link.target = "_blank";
-        link.click();
+  const fetchPrintFileUrl = useCallback(async (): Promise<string | null> => {
+    if (printFileUrl) return printFileUrl;
+    try {
+      const res = await clientFetchApi<null, string>("/api/order/getPrintFile", {
+        methodType: MethodType.get,
+        session,
+        data: null,
+        queries: [{ key: "orderId", value: orderDetail.orderId }],
+        onUploadProgress: undefined,
+      });
+      if (res.succeeded && res.value) {
+        const resolvedUrl = resolvePrintFileUrl(res.value);
+        setPrintFileUrl(resolvedUrl);
+        return resolvedUrl;
       }
+      notify(res.succeeded ? ResponseType.Unexpected : res.info.responseType, NotifType.Warning);
+      return null;
+    } catch {
+      notify(ResponseType.Unexpected, NotifType.Error);
+      return null;
+    }
+  }, [orderDetail.orderId, printFileUrl, resolvePrintFileUrl, session]);
+
+  // Function to handle PDF print
+  const handlePrintPDF = async () => {
+    if (loadingPrintAction) return;
+
+    // Open blank window synchronously before async API call to avoid popup blockers
+    const printWindow = window.open("", "_blank");
+    setLoadingPrintAction("print");
+
+    try {
+      const pdfUrl = await fetchPrintFileUrl();
+      if (!pdfUrl) {
+        printWindow?.close();
+        return;
+      }
+
+      // Check if device is mobile
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        // For mobile devices, open PDF in new tab and let user print manually
+        if (printWindow) {
+          printWindow.location.href = pdfUrl;
+        } else {
+          window.open(pdfUrl, "_blank");
+        }
+        return;
+      }
+
+      // For desktop, try fetching as a same-origin blob so print() works without cross-origin restrictions
+      try {
+        const response = await fetch(pdfUrl);
+        if (!response.ok) throw new Error("Failed to fetch PDF");
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+
+        if (printWindow) {
+          printWindow.location.href = blobUrl;
+          printWindow.onload = () => {
+            try {
+              printWindow.focus();
+              printWindow.print();
+            } catch {
+              // Ignore print trigger failures; user can still print from the opened PDF tab
+            }
+          };
+        } else {
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.click();
+        }
+        setTimeout(() => window.URL.revokeObjectURL(blobUrl), 60_000);
+      } catch {
+        // Fallback when direct fetch is blocked (e.g., CORS): open the PDF URL directly
+        if (printWindow) {
+          printWindow.location.href = pdfUrl;
+        } else {
+          const link = document.createElement("a");
+          link.href = pdfUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.click();
+        }
+      }
+    } finally {
+      setLoadingPrintAction(null);
     }
   };
 
   // Function to handle PDF download/save
   const handleSavePDF = async () => {
+    if (loadingPrintAction) return;
+    setLoadingPrintAction("save");
+
     try {
-      const pdfUrl = "/waybill.pdf";
-      const response = await fetch(pdfUrl);
+      const pdfUrl = await fetchPrintFileUrl();
+      if (!pdfUrl) return;
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch PDF");
+      try {
+        const response = await fetch(pdfUrl);
+        if (!response.ok) {
+          notify(ResponseType.Unexpected, NotifType.Error);
+          return;
+        }
+
+        const blob = await response.blob();
+
+        // Check if browser supports download
+        if ("download" in document.createElement("a")) {
+          const url = window.URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `waybill-${orderDetail.orderId}.pdf`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+        } else {
+          window.open(pdfUrl, "_blank");
+        }
+
+        notify(ResponseType.Ok, NotifType.Success);
+      } catch {
+        // Fallback when direct fetch is blocked (e.g., CORS): use media server download endpoint
+        const mediaBaseUrl = getClientMediaBaseUrl();
+        const downloadUrl = pdfUrl.startsWith(mediaBaseUrl) ? `${pdfUrl.replace(/\/$/, "")}/download` : pdfUrl;
+        window.location.assign(downloadUrl);
       }
-
-      const blob = await response.blob();
-
-      // Check if browser supports download
-      if ("download" in document.createElement("a")) {
-        // Create download link
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `waybill-${orderDetail.orderId}.pdf`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        window.URL.revokeObjectURL(url);
-      } else {
-        // Fallback for older browsers
-        window.open(pdfUrl, "_blank");
-      }
-
-      notify(ResponseType.Ok, NotifType.Success);
-    } catch (error) {
-      console.error("Error saving PDF:", error);
-      notify(ResponseType.Unexpected, NotifType.Error);
+    } finally {
+      setLoadingPrintAction(null);
     }
   };
 
@@ -503,95 +592,115 @@ const OrderPickup: FC<OrderDetailProps> = ({
                     </div>
                   </>
                 )}
-                {!activeFullProduct && orderDetail.shippingRequestType === ShippingRequestType.Platform && (
-                  <>
-                    <div className={styles.maincontent}>
-                      <div className={styles.pdfsection}>
-                        <img style={{ width: "64px", height: "64px" }} title="ℹ️ attachment" src="/pdf.svg" />
+                {!activeFullProduct &&
+                  (orderDetail.shippingRequestType === ShippingRequestType.PlatformWithoutCollect ||
+                    orderDetail.shippingRequestType === ShippingRequestType.PlatformWithCollect) && (
+                    <>
+                      <div className={styles.maincontent}>
+                        <div className={styles.pdfsection}>
+                          <img style={{ width: "64px", height: "64px" }} title="ℹ️ attachment" src="/pdf.svg" />
 
-                        {t(LanguageKey.Storeorder_Waybill)}
-                        <div className={`ButtonContainer translate`} style={{ maxWidth: "80%" }}>
-                          <div className="saveButton" onClick={handlePrintPDF}>
-                            {t(LanguageKey.Storeorder_PrintWaybill)}
-                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 24 24">
-                              <path
-                                fillRule="evenodd"
-                                clipRule="evenodd"
-                                d="M7.3 7.3h11.4q1 0 1.6.4.9.5 1.4 1.2l.6 1.5.3 2 .1 2.5-.3 1.8q-.5.9-1.4 1.5a4 4 0 0 1-1.8.5h-1.4l.1.7v1.2a3 3 0 0 1-1.5 2q-.5.4-1 .4H8.6q-.6 0-1.1-.3A3 3 0 0 1 6 19.4l.1-.7H4.8a4 4 0 0 1-1.8-.5l-1.4-1.5q-.4-.9-.3-1.8l.1-2.4.3-2.1.6-1.5q.5-.8 1.4-1.2 0-.2 1.6-.4zM9 17l-1 3c0 .4.2 1 .5 1h7q.3-.3.5-1l-1-3zm8-5q0-1 1-1a1 1 0 1 1-1 1"
-                                fill="#fff"
-                              />
-                              <path
-                                opacity=".4"
-                                d="M13.1 1.2h2.2q1 0 1.6.9.6.7.8 1.6V6H6.3V3.6q0-1 .8-1.6.7-.6 1.6-.8z"
-                                fill="#fff"
-                              />
-                            </svg>
-                          </div>
-                          <div className="cancelButton" onClick={handleSavePDF}>
-                            {t(LanguageKey.save)} 
-                            <svg fill="none" width="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-                              <path
-                                fillRule="evenodd"
-                                clipRule="evenodd"
-                                d="M19.5 19.9a1.5 1.5 0 0 0-3 0v6.7h-1.7a2 2 0 0 0-1.5 1c-.4.9 0 1.6.1 1.8l.5.7 1.7 2 1 .8q.4.4 1.4.5 1-.1 1.5-.5l1-.9 1.5-1.8V30l.6-.7c0-.2.5-.9.1-1.8a2 2 0 0 0-1.5-1h-1.7z"
-                                fill=" var(--color-dark-blue)"
-                              />
-                              <path
-                                opacity=".4"
-                                d="M1.9 18.8a9 9 0 0 1 6.3-8.3l.5-.3.2-.5A9.4 9.4 0 0 1 27.3 11q0 .5.2.6l.6.3a7.9 7.9 0 0 1-1.9 15.5l-.6-.1q-.2 0-.4-.6a4 4 0 0 0-2.6-2.2l-.8-.3v-4.3a3.8 3.8 0 0 0-7.6 0v4.3l-.9.3a4 4 0 0 0-2.6 2.2q-.1.5-.4.6h-.5a8.6 8.6 0 0 1-8-8.5"
-                                fill=" var(--color-dark-blue)"
-                              />
-                            </svg>
+                          {t(LanguageKey.Storeorder_Waybill)}
+                          <div className={`ButtonContainer translate`} style={{ maxWidth: "80%" }}>
+                            <div
+                              className={loadingPrintAction ? "disableButton" : "saveButton"}
+                              onClick={handlePrintPDF}>
+                              {loadingPrintAction === "print" ? (
+                                <RingLoader />
+                              ) : (
+                                <>
+                                  {t(LanguageKey.Storeorder_PrintWaybill)}
+                                  <svg fill="none" xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 24 24">
+                                    <path
+                                      fillRule="evenodd"
+                                      clipRule="evenodd"
+                                      d="M7.3 7.3h11.4q1 0 1.6.4.9.5 1.4 1.2l.6 1.5.3 2 .1 2.5-.3 1.8q-.5.9-1.4 1.5a4 4 0 0 1-1.8.5h-1.4l.1.7v1.2a3 3 0 0 1-1.5 2q-.5.4-1 .4H8.6q-.6 0-1.1-.3A3 3 0 0 1 6 19.4l.1-.7H4.8a4 4 0 0 1-1.8-.5l-1.4-1.5q-.4-.9-.3-1.8l.1-2.4.3-2.1.6-1.5q.5-.8 1.4-1.2 0-.2 1.6-.4zM9 17l-1 3c0 .4.2 1 .5 1h7q.3-.3.5-1l-1-3zm8-5q0-1 1-1a1 1 0 1 1-1 1"
+                                      fill="#fff"
+                                    />
+                                    <path
+                                      opacity=".4"
+                                      d="M13.1 1.2h2.2q1 0 1.6.9.6.7.8 1.6V6H6.3V3.6q0-1 .8-1.6.7-.6 1.6-.8z"
+                                      fill="#fff"
+                                    />
+                                  </svg>
+                                </>
+                              )}
+                            </div>
+                            <div
+                              className={loadingPrintAction ? "disableButton" : "cancelButton"}
+                              onClick={handleSavePDF}>
+                              {loadingPrintAction === "save" ? (
+                                <RingLoader />
+                              ) : (
+                                <>
+                                  {t(LanguageKey.save)} 
+                                  <svg fill="none" width="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+                                    <path
+                                      fillRule="evenodd"
+                                      clipRule="evenodd"
+                                      d="M19.5 19.9a1.5 1.5 0 0 0-3 0v6.7h-1.7a2 2 0 0 0-1.5 1c-.4.9 0 1.6.1 1.8l.5.7 1.7 2 1 .8q.4.4 1.4.5 1-.1 1.5-.5l1-.9 1.5-1.8V30l.6-.7c0-.2.5-.9.1-1.8a2 2 0 0 0-1.5-1h-1.7z"
+                                      fill=" var(--color-dark-blue)"
+                                    />
+                                    <path
+                                      opacity=".4"
+                                      d="M1.9 18.8a9 9 0 0 1 6.3-8.3l.5-.3.2-.5A9.4 9.4 0 0 1 27.3 11q0 .5.2.6l.6.3a7.9 7.9 0 0 1-1.9 15.5l-.6-.1q-.2 0-.4-.6a4 4 0 0 0-2.6-2.2l-.8-.3v-4.3a3.8 3.8 0 0 0-7.6 0v4.3l-.9.3a4 4 0 0 0-2.6 2.2q-.1.5-.4.6h-.5a8.6 8.6 0 0 1-8-8.5"
+                                      fill=" var(--color-dark-blue)"
+                                    />
+                                  </svg>
+                                </>
+                              )}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                      <div className={styles.attention}>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          style={{
-                            minWidth: "35px",
-                            width: "35px",
-                            height: "35px",
-                            minHeight: "35px",
-                          }}
-                          fill="none"
-                          viewBox="0 0 24 24">
-                          <path
-                            opacity=".4"
-                            d="M12 1C4 1 1 3.8 1 12c0 8 3 11 11 11s11-3 11-11c0-8.2-3-11-11-11"
-                            stroke="var(--color-dark-yellow)"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                          <path
-                            d="M13 16a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-2-8a1 1 0 0 1 2 0v4a1 1 0 0 1-2 0z"
-                            fill="var(--color-dark-yellow)"
-                          />
-                        </svg>
-                        {t(LanguageKey.Storeorder_WaybillExplain)}
-                      </div>
-                    </div>
-                    <div className="ButtonContainer">
-                      {
-                        <div onClick={() => {}} className="saveButton">
+                        <div className={styles.attention}>
                           <svg
-                            fill="none"
                             xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 14 11"
-                            width="16"
-                            height="16">
+                            style={{
+                              minWidth: "35px",
+                              width: "35px",
+                              height: "35px",
+                              minHeight: "35px",
+                            }}
+                            fill="none"
+                            viewBox="0 0 24 24">
                             <path
-                              fillRule="evenodd"
-                              clipRule="evenodd"
-                              fill="#fff"
-                              d="M13.6 2.3q.8-1 0-2a1.4 1.4 0 0 0-2 .1L4.9 7.6 2.4 5.2a1.4 1.4 0 0 0-2 0q-.7 1 0 2L4 10.6a1.4 1.4 0 0 0 2 0z"
+                              opacity=".4"
+                              d="M12 1C4 1 1 3.8 1 12c0 8 3 11 11 11s11-3 11-11c0-8.2-3-11-11-11"
+                              stroke="var(--color-dark-yellow)"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d="M13 16a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-2-8a1 1 0 0 1 2 0v4a1 1 0 0 1-2 0z"
+                              fill="var(--color-dark-yellow)"
                             />
                           </svg>
-                          {t(LanguageKey.Storeorder_AcceptthisOrder)}
+                          {orderDetail.shippingRequestType === ShippingRequestType.PlatformWithoutCollect
+                            ? t(LanguageKey.Storeorder_WaybillWithoutCollectExplain)
+                            : t(LanguageKey.Storeorder_WaybillWithCollectExplain)}
                         </div>
-                      }
-                      {/* <div
+                      </div>
+                      <div className="ButtonContainer">
+                        {
+                          <div onClick={() => {}} className="saveButton">
+                            <svg
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              viewBox="0 0 14 11"
+                              width="16"
+                              height="16">
+                              <path
+                                fillRule="evenodd"
+                                clipRule="evenodd"
+                                fill="#fff"
+                                d="M13.6 2.3q.8-1 0-2a1.4 1.4 0 0 0-2 .1L4.9 7.6 2.4 5.2a1.4 1.4 0 0 0-2 0q-.7 1 0 2L4 10.6a1.4 1.4 0 0 0 2 0z"
+                              />
+                            </svg>
+                            {t(LanguageKey.Storeorder_AcceptthisOrder)}
+                          </div>
+                        }
+                        {/* <div
                           onClick={() => {
                             setShowRejectOrder(orderDetail.orderId);
                           }}
@@ -599,9 +708,9 @@ const OrderPickup: FC<OrderDetailProps> = ({
                           style={{ maxWidth: "35%" }}>
                           {t(LanguageKey.reject)}
                         </div> */}
-                    </div>
-                  </>
-                )}
+                      </div>
+                    </>
+                  )}
                 {loadingFullProduct && <Loading />}
               </>
             )}

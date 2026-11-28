@@ -2351,6 +2351,10 @@ export default {
     Storeorder_Waybill: "Sevk İrsaliyesi",
     Storeorder_WaybillExplain:
       "Lütfen toplama talebi vermeden önce irsaliyeyi yazdırın ve okunaklı, düz ve sağlam bir şekilde paketin üzerine yapıştırın.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "Lütfen irsaliyeyi yazdırın, okunaklı, düz ve sağlam bir şekilde paketin üzerine yapıştırın ve kargoyu kendiniz postaneye teslim edin.",
+    Storeorder_WaybillWithCollectExplain:
+      "Lütfen irsaliyeyi yazdırın, okunaklı, düz ve sağlam bir şekilde paketin üzerine yapıştırın ve alım için posta aracını bekleyin.",
     Storeorder_noneSendExplain:
       "Bu paket Brancy gönderi sistemiyle gönderilemediği ve sizin tarafınızdan kendi sorumluluğunuzda gönderildiği için, bu adımı onaylamanız gerekmektedir.Onayladığınızda, alıcıya paketin gönderildiği bildirilecektir.",
     Storeorder_ManualTrackingExplain:

@@ -2429,6 +2429,10 @@ export default {
     Storeorder_Waybill: "Lettre de transport",
     Storeorder_WaybillExplain:
       "Veuillez imprimer la lettre de transport et la coller de manière lisible, plate et solide sur le colis avant de soumettre la demande de collecte.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "Veuillez imprimer la lettre de transport, la coller de manière lisible, plate et solide sur le colis, puis déposer vous-même le colis à la poste.",
+    Storeorder_WaybillWithCollectExplain:
+      "Veuillez imprimer la lettre de transport, la coller de manière lisible, plate et solide sur le colis, puis attendre le véhicule postal pour la collecte.",
     Storeorder_noneSendExplain:
       "Étant donné que ce colis n’a pas pu être envoyé via le système de livraison Brancy et que vous l’avez expédié personnellement sous votre responsabilité, vous devez confirmer cette étape. En confirmant, l’acheteur sera informé que le colis a été expédié.",
     Storeorder_ManualTrackingExplain:

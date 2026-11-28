@@ -1,3 +1,5 @@
+OrderPickup waybill Print and Save actions (`PlatformWithoutCollect` and `PlatformWithCollect`) now fetch the order waybill PDF path from `GET /Shopper/Order/GetPrintFile?orderId=...` (`/api/order/getPrintFile`) and resolve it against `getClientMediaBaseUrl()` before printing or downloading (response `IResult<string>` verified from backend sample since Swagger omits the response schema). The waybill notice also distinguishes `PlatformWithoutCollect` (drop off at the post office yourself) from `PlatformWithCollect` (wait for the postal vehicle to collect) across all eight locales.
+
 The bulk product individual editors now render as a free horizontal slider using the shared `Slider` and `SliderSlide` components; each product card keeps its existing independent controls and state.
 
 Product detail Media step supports changing the product cover from a media item (saved custom media or newly uploaded); save calls `InsertProductMedia` first for uploads and then `Shopper/Product/ChangeThumbnail` with the media id. `ChangeThumbnail` is not yet in Swagger (user-supplied contract, GET assumed); backend verification pending.

@@ -239,6 +239,7 @@ export const API_ROUTE_MAP: Record<string, string> = {
   "/api/userorder/getOrdersByStatuses": "User/Order/GetOrdersByStatuses",
   "/api/order/getParcelInfo": "Shopper/Order/GetParcelInfo",
   "/api/userorder/getParcelInfo": "User/Order/GetParcelInfo",
+  "/api/order/getPrintFile": "Shopper/Order/GetPrintFile",
   "/api/userorder/rejectorder": "User/Order/RejectOrder",
   "/api/order/getShippingRequestType": "Shopper/Order/GetShippingRequestType",
   "/api/order/readyOrderForShipping": "Shopper/Order/ReadyOrderForShipping",
