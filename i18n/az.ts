@@ -3562,6 +3562,11 @@ export default {
     "Generated artwork and visuals": "Yaradılmış sənət və vizuallar",
     "AI motion and clips": "Süni intellekt hərəkətləri və klipləri",
     "Media type": "Media növü",
+    "Generate and edit visuals from text or reference images":
+      "Mətn və ya istinad şəkillərindən vizual yaradın və redaktə edin",
+    "Create animated clips from prompts or images": "Mətn və ya şəkillərdən animasiyalı videolar yaradın",
+    "Produce speech, narration, and audio tracks": "Nitq, səsləndirmə və audio treklər yaradın",
+    "Build consistent visual identities for reuse": "Təkrar istifadə üçün sabit vizual kimliklər yaradın",
 
     "Generated AI video preview": "Süni intellektlə yaradılmış video önizləməsi",
 

@@ -3642,6 +3642,11 @@ export default {
     "Generated artwork and visuals": "Созданные изображения и иллюстрации",
     "AI motion and clips": "Движение и клипы ИИ",
     "Media type": "Тип медиа",
+    "Generate and edit visuals from text or reference images":
+      "Создание и редактирование изображений по тексту или референсам",
+    "Create animated clips from prompts or images": "Создание видеороликов по текстовым запросам или изображениям",
+    "Produce speech, narration, and audio tracks": "Создание речи, озвучки и аудиотреков",
+    "Build consistent visual identities for reuse": "Создание единого визуального образа для повторного использования",
 
     "Generated AI video preview": "Предпросмотр видео, созданного ИИ",
 

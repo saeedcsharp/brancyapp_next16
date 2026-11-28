@@ -3610,6 +3610,11 @@ export default {
     "Generated artwork and visuals": "Generated artwork and visuals",
     "AI motion and clips": "AI motion and clips",
     "Media type": "Media type",
+    "Generate and edit visuals from text or reference images":
+      "Generate and edit visuals from text or reference images",
+    "Create animated clips from prompts or images": "Create animated clips from prompts or images",
+    "Produce speech, narration, and audio tracks": "Produce speech, narration, and audio tracks",
+    "Build consistent visual identities for reuse": "Build consistent visual identities for reuse",
 
     "Generated AI video preview": "Generated AI video preview",
 

@@ -1,6 +1,5 @@
 import RingLoader from "brancy/components/design/loader/ringLoder";
 import TextArea from "brancy/components/design/textArea/textArea";
-import ToggleButton from "brancy/components/design/toggleButton/ToggleButton";
 import {
   internalNotify,
   InternalResponseType,
@@ -375,6 +374,49 @@ function QualityIcon({ value }: { value: string }) {
     </svg>
   );
 }
+function MediaTypeIcon({ type }: { type: "image" | "video" | "audio" | "charactersheet" }) {
+  const commonProps = {
+    width: 24,
+    height: 24,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.6,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  if (type === "image")
+    return (
+      <svg {...commonProps}>
+        <rect x="3" y="3" width="18" height="18" rx="4" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <path d="m21 15-5-5L5 21" />
+      </svg>
+    );
+  if (type === "video")
+    return (
+      <svg {...commonProps}>
+        <rect x="3" y="4" width="18" height="16" rx="4" />
+        <path d="m10 9 5 3-5 3z" />
+      </svg>
+    );
+  if (type === "audio")
+    return (
+      <svg {...commonProps}>
+        <path d="M9 18V6l10-2v12" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="16" cy="16" r="3" />
+      </svg>
+    );
+  return (
+    <svg {...commonProps}>
+      <rect x="3" y="3" width="18" height="18" rx="4" />
+      <circle cx="12" cy="10" r="3" />
+      <path d="M6.5 18c.8-2.3 2.8-3.5 5.5-3.5s4.7 1.2 5.5 3.5" />
+    </svg>
+  );
+}
 export default function MediaCreator({
   setActiveTab,
   creators,
@@ -401,14 +443,61 @@ export default function MediaCreator({
   const isVideoCreator = activeTab === "createvideo";
   const isAudioCreator = activeTab === "createaudio";
   const mediaTabOptions = [
-    { id: 0, label: t("Images") },
-    { id: 1, label: t("Videos") },
-    { id: 2, label: t("Voices") },
-    { id: 3, label: t("Character sheet") },
+    {
+      id: 0,
+      type: "image" as const,
+      label: t("Images"),
+      description: t("Generate and edit visuals from text or reference images"),
+    },
+    {
+      id: 1,
+      type: "video" as const,
+      label: t("Videos"),
+      description: t("Create animated clips from prompts or images"),
+    },
+    {
+      id: 2,
+      type: "audio" as const,
+      label: t("Voices"),
+      description: t("Produce speech, narration, and audio tracks"),
+    },
+    {
+      id: 3,
+      type: "charactersheet" as const,
+      label: t("Character sheet"),
+      description: t("Build consistent visual identities for reuse"),
+    },
   ];
   const selectedMediaTab = activeTab === "createcharactersheet" ? 3 : isAudioCreator ? 2 : isVideoCreator ? 1 : 0;
   const handleMediaTabChange = (tab: number) =>
     setActiveTab(tab === 3 ? "charactersheet" : tab === 2 ? "audio" : tab === 1 ? "video" : "image");
+  const renderMediaTypeTabs = () => (
+    <section className={styles.mediaTypeCard} aria-label={t("Media type")}>
+      <div className={styles.mediaTypeGrid} role="radiogroup" aria-label={t("Media type")}>
+        {mediaTabOptions.map((option) => {
+          const isActive = selectedMediaTab === option.id;
+          return (
+            <button
+              type="button"
+              key={option.id}
+              role="radio"
+              aria-checked={isActive}
+              className={`${styles.mediaTypeButton} ${isActive ? styles.mediaTypeButtonActive : ""}`}
+              onClick={() => handleMediaTabChange(option.id)}>
+              <span className={styles.mediaTypeIcon}>
+                <MediaTypeIcon type={option.type} />
+              </span>
+              <span className={styles.mediaTypeText}>
+                <strong>{option.label}</strong>
+                <small>{option.description}</small>
+              </span>
+              <span className={styles.mediaTypeSelectionMark} aria-hidden="true" />
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
   const creatorLabel = isAudioCreator ? "Voice" : isVideoCreator ? "Video" : "Image";
   const [isSettingsOpen, setIsSettingsOpen] = useState(true);
   const availableCreators = creators
@@ -478,28 +567,23 @@ export default function MediaCreator({
   if (error || !creator || !model) {
     return (
       <div className={styles.right}>
-        {!hideMediaTabs && (
-          <ToggleButton
-            options={mediaTabOptions}
-            selectedValue={selectedMediaTab}
-            onChange={handleMediaTabChange}
-            ariaLabel={t("Media type")}
-          />
-        )}
-        <div className={styles.stateBox}>
-          {error ? (
-            <>
-              <h1>{t(`${creatorLabel} creator is unavailable`)}</h1>
-              <p>{error}</p>
-              {onRetry && (
-                <button type="button" onClick={onRetry}>
-                  {t("Try again")}
-                </button>
-              )}
-            </>
-          ) : (
-            <Loading />
-          )}
+        {!hideMediaTabs && renderMediaTypeTabs()}
+        <div className={styles.creatorCard}>
+          <div className={styles.stateBox}>
+            {error ? (
+              <>
+                <h1>{t(`${creatorLabel} creator is unavailable`)}</h1>
+                <p>{error}</p>
+                {onRetry && (
+                  <button type="button" onClick={onRetry}>
+                    {t("Try again")}
+                  </button>
+                )}
+              </>
+            ) : (
+              <Loading />
+            )}
+          </div>
         </div>
       </div>
     );
@@ -660,151 +744,146 @@ export default function MediaCreator({
       }}>
       {/* type */}
 
-      {!hideMediaTabs && (
-        <ToggleButton
-          options={mediaTabOptions}
-          selectedValue={selectedMediaTab}
-          onChange={handleMediaTabChange}
-          ariaLabel={t("Media type")}
-        />
-      )}
+      {!hideMediaTabs && renderMediaTypeTabs()}
 
-      <div className={styles.mediaCreatorContainer}>
-        {/* model type */}
-        <div className="headerandinput">
-          <div className="title2">{t("SettingGeneralAiModelsTitle")}</div>
-          <AiModelList
-            creators={availableCreators}
-            selectedCreatorKey={creator.key}
-            selectedModelName={model.name}
-            onOpen={onOpenModelList}
-          />
-        </div>
-        {headerContent}
-        {/* prompt section */}
-        {wrapPrompt(
-          <label className="headerandinput">
-            <span className="headerparent">
-              <span className="title2">{t("Prompt")}</span>
-              <span className="counter">
-                ({prompt.length} / {model.maxPromptLength}){" "}
-                <button
-                  type="button"
-                  aria-label={t("Paste")}
-                  title={t("Paste")}
-                  onClick={() => void pastePromptFromClipboard()}
-                  style={{ height: "20px", padding: 0, border: 0, background: "transparent", cursor: "pointer" }}>
-                  <img style={{ width: "20px", height: "20px" }} src="/copy.svg" alt="" />
-                </button>
-              </span>
-            </span>
-            <TextArea
-              className="textArea"
-              id="prompt"
-              minRows={5}
-              maxRows={10}
-              value={prompt}
-              autoResize
-              minLength={model.minPromptLength}
-              maxLength={model.maxPromptLength}
-              placeholder={t("Describe the subject, setting, light, composition, and style...")}
-              onChange={(event) => {
-                setPrompt(event.target.value);
-                invalidateUsage();
-              }}
+      <div className={styles.creatorCard}>
+        <div className={styles.mediaCreatorContainer}>
+          {/* model type */}
+          <div className="headerandinput">
+            <div className="title2">{t("SettingGeneralAiModelsTitle")}</div>
+            <AiModelList
+              creators={availableCreators}
+              selectedCreatorKey={creator.key}
+              selectedModelName={model.name}
+              onOpen={onOpenModelList}
             />
-            {activeTab === "createimage" && onOpenImagePrompts && (
-              <button type="button" className="cancelButton" onClick={onOpenImagePrompts}>
-                {t("aiSuggestedPrompts_title")}
-              </button>
-            )}
-            {/* {prompt.length > 0 && prompt.length < model.minPromptLength && (
+          </div>
+          {headerContent}
+          {/* prompt section */}
+          {wrapPrompt(
+            <label className="headerandinput">
+              <span className="headerparent">
+                <span className="title2">{t("Prompt")}</span>
+                <span className="counter">
+                  ({prompt.length} / {model.maxPromptLength}){" "}
+                  <button
+                    type="button"
+                    aria-label={t("Paste")}
+                    title={t("Paste")}
+                    onClick={() => void pastePromptFromClipboard()}
+                    style={{ height: "20px", padding: 0, border: 0, background: "transparent", cursor: "pointer" }}>
+                    <img style={{ width: "20px", height: "20px" }} src="/copy.svg" alt="" />
+                  </button>
+                </span>
+              </span>
+              <TextArea
+                className="textArea"
+                id="prompt"
+                minRows={5}
+                maxRows={10}
+                value={prompt}
+                autoResize
+                minLength={model.minPromptLength}
+                maxLength={model.maxPromptLength}
+                placeholder={t("Describe the subject, setting, light, composition, and style...")}
+                onChange={(event) => {
+                  setPrompt(event.target.value);
+                  invalidateUsage();
+                }}
+              />
+              {activeTab === "createimage" && onOpenImagePrompts && (
+                <button type="button" className="cancelButton" onClick={onOpenImagePrompts}>
+                  {t("aiSuggestedPrompts_title")}
+                </button>
+              )}
+              {/* {prompt.length > 0 && prompt.length < model.minPromptLength && (
             <span className={styles.validation}>
               {t("Use at least {count} characters.", { count: model.minPromptLength })}
             </span>
           )} */}
-          </label>,
-        )}
+            </label>,
+          )}
 
-        {/* settings section */}
-        {wrapSettings(
-          <div className="headerandinput">
-            {!renderSettingsSection && (
-              <div className="headerparent">
-                <div className="title2">{t("sidebar_Setting")}</div>
-                <svg
-                  className={styles.foldingicon}
-                  width="21"
-                  height="21"
-                  viewBox="0 0 22 22"
-                  fill="none"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={isSettingsOpen ? t("Collapse settings") : t("Expand settings")}
-                  aria-expanded={isSettingsOpen}
-                  onClick={() => setIsSettingsOpen((current) => !current)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      setIsSettingsOpen((current) => !current);
-                    }
-                  }}
-                  style={{
-                    transform: `rotate(${isSettingsOpen ? -90 : 90}deg)`,
-                  }}>
-                  <path stroke="var(--text-h2)" d="M11 21a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" opacity=".5"></path>
-                  <path
-                    fill="var(--text-h1)"
-                    d="M10 14.6q-.4 0-.6-.2a1 1 0 0 1 0-1l2.1-2.2.2-.4-.2-.4-2.1-2.1a1 1 0 0 1 0-1q.5-.5 1 0l2.1 2q.6.8.6 1.5 0 .8-.6 1.5l-2 2.1z"></path>
-                </svg>
-              </div>
-            )}
-            <div
-              className={`${styles.dynamicFields} ${!settingsOpen ? styles.dynamicFieldsCollapsed : ""}`}
-              id="media-creator-settings-fields"
-              aria-hidden={!settingsOpen}>
-              {[...model.inputModelTypes]
-                .sort((first, second) => first.orderId - second.orderId)
-                .map((input, _, orderedInputs) => {
-                  const inputType = Number(input.inputType);
-                  const value = values[input.key];
-                  const title = getInputTitle(input, i18n.language || "en");
-                  const options = input.enumValues ?? [];
-                  const rangeInputs = orderedInputs.filter((item) => Number(item.inputType) === InputType.Range);
-                  const hasFourDirectionalRange =
-                    rangeInputs.length === rangeSquareKeyParts.length &&
-                    rangeSquareKeyParts.every((keyPart) =>
-                      rangeInputs.some((rangeInput) => hasRangeSquareKey(rangeInput, keyPart)),
-                    );
-                  const firstRangeInput = rangeInputs[0];
-                  const shouldRenderRangeSquare =
-                    inputType === InputType.Range && hasFourDirectionalRange && input.key === firstRangeInput?.key;
-                  if (inputType === InputType.Range && hasFourDirectionalRange && !shouldRenderRangeSquare) return null;
-                  if (externalMediaValues && input.key in externalMediaValues) return null;
-                  if (
-                    inputType === InputType.ImageArray ||
-                    inputType === InputType.VideoArray ||
-                    inputType === InputType.AudioArray
-                  ) {
-                    const isVideo = inputType === InputType.VideoArray;
-                    const isAudio = inputType === InputType.AudioArray;
-                    const fileTypes = input.fileTypes
-                      ?.map((type) => type.trim())
-                      .filter(Boolean)
-                      .map((type) => (type.startsWith(".") ? type : `.${type}`));
-                    const accept = fileTypes?.join(",") || (isVideo ? "video/*" : isAudio ? "audio/*" : "image/*");
-                    const maximum = input.maxArrayLength || 1;
-                    const mediaValue = Array.isArray(value) ? value : [];
-                    const isUploading = uploadingInputKey === input.key;
-                    return (
-                      <div className="headerandinput" key={input.key}>
-                        <legend className="headertext" style={{ textAlign: "start" }}>
-                          {title}
-                        </legend>
-                        <div className={styles.fileContainer}>
-                          <label className={styles.uploadBox}>
-                            <img title="" width="40px" src="/icon-plus2.svg" />
-                            {/* <span class {/* {styles.uploadTitle}>
+          {/* settings section */}
+          {wrapSettings(
+            <div className="headerandinput">
+              {!renderSettingsSection && (
+                <div className="headerparent">
+                  <div className="title2">{t("sidebar_Setting")}</div>
+                  <svg
+                    className={styles.foldingicon}
+                    width="21"
+                    height="21"
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={isSettingsOpen ? t("Collapse settings") : t("Expand settings")}
+                    aria-expanded={isSettingsOpen}
+                    onClick={() => setIsSettingsOpen((current) => !current)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        setIsSettingsOpen((current) => !current);
+                      }
+                    }}
+                    style={{
+                      transform: `rotate(${isSettingsOpen ? -90 : 90}deg)`,
+                    }}>
+                    <path stroke="var(--text-h2)" d="M11 21a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" opacity=".5"></path>
+                    <path
+                      fill="var(--text-h1)"
+                      d="M10 14.6q-.4 0-.6-.2a1 1 0 0 1 0-1l2.1-2.2.2-.4-.2-.4-2.1-2.1a1 1 0 0 1 0-1q.5-.5 1 0l2.1 2q.6.8.6 1.5 0 .8-.6 1.5l-2 2.1z"></path>
+                  </svg>
+                </div>
+              )}
+              <div
+                className={`${styles.dynamicFields} ${!settingsOpen ? styles.dynamicFieldsCollapsed : ""}`}
+                id="media-creator-settings-fields"
+                aria-hidden={!settingsOpen}>
+                {[...model.inputModelTypes]
+                  .sort((first, second) => first.orderId - second.orderId)
+                  .map((input, _, orderedInputs) => {
+                    const inputType = Number(input.inputType);
+                    const value = values[input.key];
+                    const title = getInputTitle(input, i18n.language || "en");
+                    const options = input.enumValues ?? [];
+                    const rangeInputs = orderedInputs.filter((item) => Number(item.inputType) === InputType.Range);
+                    const hasFourDirectionalRange =
+                      rangeInputs.length === rangeSquareKeyParts.length &&
+                      rangeSquareKeyParts.every((keyPart) =>
+                        rangeInputs.some((rangeInput) => hasRangeSquareKey(rangeInput, keyPart)),
+                      );
+                    const firstRangeInput = rangeInputs[0];
+                    const shouldRenderRangeSquare =
+                      inputType === InputType.Range && hasFourDirectionalRange && input.key === firstRangeInput?.key;
+                    if (inputType === InputType.Range && hasFourDirectionalRange && !shouldRenderRangeSquare)
+                      return null;
+                    if (externalMediaValues && input.key in externalMediaValues) return null;
+                    if (
+                      inputType === InputType.ImageArray ||
+                      inputType === InputType.VideoArray ||
+                      inputType === InputType.AudioArray
+                    ) {
+                      const isVideo = inputType === InputType.VideoArray;
+                      const isAudio = inputType === InputType.AudioArray;
+                      const fileTypes = input.fileTypes
+                        ?.map((type) => type.trim())
+                        .filter(Boolean)
+                        .map((type) => (type.startsWith(".") ? type : `.${type}`));
+                      const accept = fileTypes?.join(",") || (isVideo ? "video/*" : isAudio ? "audio/*" : "image/*");
+                      const maximum = input.maxArrayLength || 1;
+                      const mediaValue = Array.isArray(value) ? value : [];
+                      const isUploading = uploadingInputKey === input.key;
+                      return (
+                        <div className="headerandinput" key={input.key}>
+                          <legend className="headertext" style={{ textAlign: "start" }}>
+                            {title}
+                          </legend>
+                          <div className={styles.fileContainer}>
+                            <label className={styles.uploadBox}>
+                              <img title="" width="40px" src="/icon-plus2.svg" />
+                              {/* <span class {/* {styles.uploadTitle}>
                           {isUploading
                             ? t("Uploading"  { percent: uploadProgress })
                             : isVideo
@@ -814,433 +893,440 @@ export default function MediaCreator({
                                 : t("Add refer  ce image")}
                         </span> */}
 
-                            {/* <div className="IDblue" style={{ textTransform: "uppercase" }}>
+                              {/* <div className="IDblue" style={{ textTransform: "uppercase" }}>
                           {fileTypes?.join(" - ") || (isVideo ? t("video") : isAudio ? t("audio") : t("image"))}
                         </div> */}
-                            <span className={styles.hint}>
-                              ({mediaValue.length} / {maximum})
-                            </span>
-                            {isUploading && (
-                              <span className={styles.uploadProgress}>
-                                <span style={{ width: `${uploadProgress}%` }} />
+                              <span className={styles.hint}>
+                                ({mediaValue.length} / {maximum})
                               </span>
-                            )}
-                            <input
-                              className={styles.visuallyHidden}
-                              type="file"
-                              accept={accept}
-                              multiple={maximum > 1}
-                              disabled={isUploading || !session}
-                              onChange={(event) => handleFiles(event, input, mediaValue)}
-                            />
-                          </label>
-                          {!isVideo && !isAudio && (
-                            <button
-                              type="button"
-                              className={styles.characterSheetBox}
-                              disabled={!session || mediaValue.length >= maximum}
-                              title={t("Character sheet")}
-                              aria-label={t("Character sheet")}
-                              onClick={() => setCharacterSheetInput(input)}>
-                              <svg
-                                width="28"
-                                height="28"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true">
-                                <rect x="3" y="3" width="18" height="18" rx="4" />
-                                <circle cx="12" cy="10" r="3" />
-                                <path d="M6.5 18c.8-2.3 2.8-3.5 5.5-3.5s4.7 1.2 5.5 3.5" />
-                              </svg>
-                              <span className={styles.characterSheetLabel}>{t("Character sheet")}</span>
-                            </button>
-                          )}
-                          {mediaValue.length > 0 && (
-                            <div className={styles.fileList}>
-                              {mediaValue.map((fileName, fileIndex) => {
-                                const previewUrl = previews[input.key]?.find(
-                                  (preview) => preview.fileName === fileName,
-                                )?.showUrl;
-                                return (
-                                  <div className={styles.fileItem} key={fileName}>
-                                    {previewUrl &&
-                                      (isAudio ? (
-                                        <audio className={styles.mediaPreview} src={previewUrl} controls />
-                                      ) : isVideo ? (
-                                        <video className={styles.mediaPreview} src={previewUrl} muted />
-                                      ) : (
-                                        <img className={styles.mediaPreview} src={previewUrl} alt={fileName} />
-                                      ))}
-                                    <img
-                                      onClick={() => {
-                                        setValues((current) => ({
-                                          ...current,
-                                          [input.key]: mediaValue.filter((_, index) => index !== fileIndex),
-                                        }));
-                                        setPreviews((current) => ({
-                                          ...current,
-                                          [input.key]: (current[input.key] ?? []).filter(
-                                            (preview) => preview.fileName !== fileName,
-                                          ),
-                                        }));
-                                        invalidateUsage();
-                                      }}
-                                      className={styles.deleteHashtag}
-                                      src="/deleteHashtag.svg"
-                                    />
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          )}
-                        </div>{" "}
-                      </div>
-                    );
-                  }
-                  if (inputType === InputType.Boolean) {
-                    const booleanInputs = orderedInputs.filter((item) => Number(item.inputType) === InputType.Boolean);
-                    if (input.key !== booleanInputs[0]?.key) return null;
-                    return (
-                      <div className="headerandinput" key={input.key}>
-                        <legend className="headertext" style={{ textAlign: "start" }}>
-                          {t("product_Properties")}
-                        </legend>
-                        <div className={styles.Propertieslist}>
-                          {booleanInputs.map((booleanInput) => (
-                            <CheckBoxButton
-                              key={booleanInput.key}
-                              value={Boolean(values[booleanInput.key])}
-                              textlabel={`${getInputTitle(booleanInput, i18n.language || "en")}
-
-                          `}
-                              handleToggle={(event) => {
-                                setValues((current) => ({
-                                  ...current,
-                                  [booleanInput.key]: event.target.checked,
-                                }));
-                                invalidateUsage();
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  }
-                  if (inputType === InputType.EnumV1 || inputType === InputType.EnumV2) {
-                    const isAspectRatio = isAspectRatioInput(input);
-                    const isQuality = isQualityInput(input);
-                    const isSize = isSizeInput(input);
-                    const isBackground = isBackgroundInput(input);
-                    const isModeration = isModerationInput(input);
-                    const isThinkingLevel = isThinkingLevelInput(input);
-                    return (
-                      <div className="headerandinput" key={input.key}>
-                        <legend className="headertext" style={{ textAlign: "start" }}>
-                          {title}
-                        </legend>
-                        <div className={styles.optionGrid}>
-                          {options.map((option) => (
-                            <button
-                              className={String(value) === option ? styles.optionActive : styles.option}
-                              type="button"
-                              key={option}
-                              onClick={() => {
-                                setValues((current) => ({ ...current, [input.key]: option }));
-                                invalidateUsage();
-                              }}>
-                              <span className={styles.optionContent}>
-                                {isAspectRatio && <AspectRatioIcon value={option} />}
-                                {isSize && <SizeIcon value={option} />}
-                                {isQuality && <QualityIcon value={option} />}
-                                {isBackground && <BackgroundIcon value={option} />}
-                                {isModeration && <ModerationIcon value={option} />}
-                                {isThinkingLevel && <ThinkingLevelIcon value={option} />}
-                                <span>{convertDigitsToEnglish(option)}</span>
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  }
-                  if (shouldRenderRangeSquare) {
-                    const sideInputs = rangeInputs.map((rangeInput, rangeIndex) => ({
-                      input: rangeInput,
-                      side: getRangeSide(rangeInput, rangeIndex),
-                    }));
-                    const getSideInput = (side: RangeSide) => sideInputs.find((item) => item.side === side);
-                    const getExpansion = (side: RangeSide) => {
-                      const sideInput = getSideInput(side);
-                      if (!sideInput) return 0;
-                      const { min, max } = getRangeBounds(sideInput.input);
-                      return ((clampRangeValue(sideInput.input, values[sideInput.input.key]) - min) / (max - min)) * 75;
-                    };
-                    return (
-                      <div className="headerandinput" key="range-square">
-                        <span className="headerparent">
-                          <span className="headertext" style={{ textAlign: "start" }}>
-                            {getInputTitle(rangeInputs[0], i18n.language || "en")}
-                          </span>
-                        </span>
-                        <div className={styles.rangeSquare} ref={squareRef}>
-                          <span
-                            className={styles.rangeExpansionFrame}
-                            style={{
-                              top: `${75 - getExpansion("top")}px`,
-                              right: `${75 - getExpansion("right")}px`,
-                              bottom: `${75 - getExpansion("bottom")}px`,
-                              left: `${75 - getExpansion("left")}px`,
-                            }}
-                            aria-hidden="true"
-                          />
-                          <div className={styles.rangeSquareInner}>
-                            {sideInputs.map(({ input: sideInput, side }) => (
-                              <output
-                                className={`${styles.rangeValue} ${styles[`rangeValue${side[0].toUpperCase()}${side.slice(1)}`]}`}
-                                key={sideInput.key}>
-                                {(Number(clampRangeValue(sideInput, values[sideInput.key]).toFixed(2)) * 10).toFixed(1)}
-                              </output>
-                            ))}
-                          </div>
-                          {sideInputs.map(({ input: sideInput, side }) => {
-                            const { min, max } = getRangeBounds(sideInput);
-                            return (
+                              {isUploading && (
+                                <span className={styles.uploadProgress}>
+                                  <span style={{ width: `${uploadProgress}%` }} />
+                                </span>
+                              )}
+                              <input
+                                className={styles.visuallyHidden}
+                                type="file"
+                                accept={accept}
+                                multiple={maximum > 1}
+                                disabled={isUploading || !session}
+                                onChange={(event) => handleFiles(event, input, mediaValue)}
+                              />
+                            </label>
+                            {!isVideo && !isAudio && (
                               <button
                                 type="button"
-                                key={sideInput.key}
-                                className={`${styles.rangeHandle} ${styles[`rangeHandle${side[0].toUpperCase()}${side.slice(1)}`]}`}
-                                style={{ "--range-expansion": `${getExpansion(side)}px` } as CSSProperties}
-                                role="slider"
-                                tabIndex={0}
-                                aria-label={getInputTitle(sideInput, i18n.language || "en")}
-                                aria-valuemin={min}
-                                aria-valuemax={max}
-                                aria-valuenow={clampRangeValue(sideInput, values[sideInput.key])}
-                                onPointerDown={(event) => {
-                                  event.currentTarget.setPointerCapture(event.pointerId);
-                                  setDraggingSide(side);
-                                  setDragStart({
-                                    coordinate: side === "top" || side === "bottom" ? event.clientY : event.clientX,
-                                    value: clampRangeValue(sideInput, values[sideInput.key]),
-                                  });
-                                }}
-                                onPointerMove={(event) => {
-                                  if (!draggingSide || !dragStart || draggingSide !== side) return;
-                                  const squareSize = squareRef.current?.getBoundingClientRect().width || 250;
-                                  const expandableDistance = Math.max(1, (squareSize - 100) / 2);
-                                  const coordinate =
-                                    side === "top" || side === "bottom" ? event.clientY : event.clientX;
-                                  const direction = side === "top" || side === "left" ? -1 : 1;
-                                  const nextValue =
-                                    dragStart.value +
-                                    (direction * (coordinate - dragStart.coordinate) * (max - min)) /
-                                      expandableDistance;
+                                className={styles.characterSheetBox}
+                                disabled={!session || mediaValue.length >= maximum}
+                                title={t("Character sheet")}
+                                aria-label={t("Character sheet")}
+                                onClick={() => setCharacterSheetInput(input)}>
+                                <svg
+                                  width="28"
+                                  height="28"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  aria-hidden="true">
+                                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                                  <circle cx="12" cy="10" r="3" />
+                                  <path d="M6.5 18c.8-2.3 2.8-3.5 5.5-3.5s4.7 1.2 5.5 3.5" />
+                                </svg>
+                                <span className={styles.characterSheetLabel}>{t("Character sheet")}</span>
+                              </button>
+                            )}
+                            {mediaValue.length > 0 && (
+                              <div className={styles.fileList}>
+                                {mediaValue.map((fileName, fileIndex) => {
+                                  const previewUrl = previews[input.key]?.find(
+                                    (preview) => preview.fileName === fileName,
+                                  )?.showUrl;
+                                  return (
+                                    <div className={styles.fileItem} key={fileName}>
+                                      {previewUrl &&
+                                        (isAudio ? (
+                                          <audio className={styles.mediaPreview} src={previewUrl} controls />
+                                        ) : isVideo ? (
+                                          <video className={styles.mediaPreview} src={previewUrl} muted />
+                                        ) : (
+                                          <img className={styles.mediaPreview} src={previewUrl} alt={fileName} />
+                                        ))}
+                                      <img
+                                        onClick={() => {
+                                          setValues((current) => ({
+                                            ...current,
+                                            [input.key]: mediaValue.filter((_, index) => index !== fileIndex),
+                                          }));
+                                          setPreviews((current) => ({
+                                            ...current,
+                                            [input.key]: (current[input.key] ?? []).filter(
+                                              (preview) => preview.fileName !== fileName,
+                                            ),
+                                          }));
+                                          invalidateUsage();
+                                        }}
+                                        className={styles.deleteHashtag}
+                                        src="/deleteHashtag.svg"
+                                      />
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>{" "}
+                        </div>
+                      );
+                    }
+                    if (inputType === InputType.Boolean) {
+                      const booleanInputs = orderedInputs.filter(
+                        (item) => Number(item.inputType) === InputType.Boolean,
+                      );
+                      if (input.key !== booleanInputs[0]?.key) return null;
+                      return (
+                        <div className="headerandinput" key={input.key}>
+                          <legend className="headertext" style={{ textAlign: "start" }}>
+                            {t("product_Properties")}
+                          </legend>
+                          <div className={styles.Propertieslist}>
+                            {booleanInputs.map((booleanInput) => (
+                              <CheckBoxButton
+                                key={booleanInput.key}
+                                value={Boolean(values[booleanInput.key])}
+                                textlabel={`${getInputTitle(booleanInput, i18n.language || "en")}
+
+                          `}
+                                handleToggle={(event) => {
                                   setValues((current) => ({
                                     ...current,
-                                    [sideInput.key]: Number(Math.min(Math.max(nextValue, min), max).toFixed(2)),
+                                    [booleanInput.key]: event.target.checked,
                                   }));
                                   invalidateUsage();
                                 }}
-                                onPointerUp={() => {
-                                  setDraggingSide(null);
-                                  setDragStart(null);
-                                }}
-                                onPointerCancel={() => {
-                                  setDraggingSide(null);
-                                  setDragStart(null);
-                                }}
                               />
-                            );
-                          })}
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    );
-                  }
-                  if (inputType === InputType.Range || inputType === InputType.IntRange) {
-                    const { min: rangeMin, max: rangeMax } = getRangeBounds(input);
-                    const isIntegerRange = inputType === InputType.IntRange;
-                    const normalizedValue = isIntegerRange ? Math.round(Number(value)) : Number(value);
-                    const rangeValue = Math.min(
-                      Math.max(Number.isFinite(normalizedValue) ? normalizedValue : rangeMin, rangeMin),
-                      rangeMax,
-                    );
-                    return (
-                      <label className="headerandinput" key={input.key}>
-                        <span className="headerparent">
+                      );
+                    }
+                    if (inputType === InputType.EnumV1 || inputType === InputType.EnumV2) {
+                      const isAspectRatio = isAspectRatioInput(input);
+                      const isQuality = isQualityInput(input);
+                      const isSize = isSizeInput(input);
+                      const isBackground = isBackgroundInput(input);
+                      const isModeration = isModerationInput(input);
+                      const isThinkingLevel = isThinkingLevelInput(input);
+                      return (
+                        <div className="headerandinput" key={input.key}>
+                          <legend className="headertext" style={{ textAlign: "start" }}>
+                            {title}
+                          </legend>
+                          <div className={styles.optionGrid}>
+                            {options.map((option) => (
+                              <button
+                                className={String(value) === option ? styles.optionActive : styles.option}
+                                type="button"
+                                key={option}
+                                onClick={() => {
+                                  setValues((current) => ({ ...current, [input.key]: option }));
+                                  invalidateUsage();
+                                }}>
+                                <span className={styles.optionContent}>
+                                  {isAspectRatio && <AspectRatioIcon value={option} />}
+                                  {isSize && <SizeIcon value={option} />}
+                                  {isQuality && <QualityIcon value={option} />}
+                                  {isBackground && <BackgroundIcon value={option} />}
+                                  {isModeration && <ModerationIcon value={option} />}
+                                  {isThinkingLevel && <ThinkingLevelIcon value={option} />}
+                                  <span>{convertDigitsToEnglish(option)}</span>
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+                    if (shouldRenderRangeSquare) {
+                      const sideInputs = rangeInputs.map((rangeInput, rangeIndex) => ({
+                        input: rangeInput,
+                        side: getRangeSide(rangeInput, rangeIndex),
+                      }));
+                      const getSideInput = (side: RangeSide) => sideInputs.find((item) => item.side === side);
+                      const getExpansion = (side: RangeSide) => {
+                        const sideInput = getSideInput(side);
+                        if (!sideInput) return 0;
+                        const { min, max } = getRangeBounds(sideInput.input);
+                        return (
+                          ((clampRangeValue(sideInput.input, values[sideInput.input.key]) - min) / (max - min)) * 75
+                        );
+                      };
+                      return (
+                        <div className="headerandinput" key="range-square">
+                          <span className="headerparent">
+                            <span className="headertext" style={{ textAlign: "start" }}>
+                              {getInputTitle(rangeInputs[0], i18n.language || "en")}
+                            </span>
+                          </span>
+                          <div className={styles.rangeSquare} ref={squareRef}>
+                            <span
+                              className={styles.rangeExpansionFrame}
+                              style={{
+                                top: `${75 - getExpansion("top")}px`,
+                                right: `${75 - getExpansion("right")}px`,
+                                bottom: `${75 - getExpansion("bottom")}px`,
+                                left: `${75 - getExpansion("left")}px`,
+                              }}
+                              aria-hidden="true"
+                            />
+                            <div className={styles.rangeSquareInner}>
+                              {sideInputs.map(({ input: sideInput, side }) => (
+                                <output
+                                  className={`${styles.rangeValue} ${styles[`rangeValue${side[0].toUpperCase()}${side.slice(1)}`]}`}
+                                  key={sideInput.key}>
+                                  {(Number(clampRangeValue(sideInput, values[sideInput.key]).toFixed(2)) * 10).toFixed(
+                                    1,
+                                  )}
+                                </output>
+                              ))}
+                            </div>
+                            {sideInputs.map(({ input: sideInput, side }) => {
+                              const { min, max } = getRangeBounds(sideInput);
+                              return (
+                                <button
+                                  type="button"
+                                  key={sideInput.key}
+                                  className={`${styles.rangeHandle} ${styles[`rangeHandle${side[0].toUpperCase()}${side.slice(1)}`]}`}
+                                  style={{ "--range-expansion": `${getExpansion(side)}px` } as CSSProperties}
+                                  role="slider"
+                                  tabIndex={0}
+                                  aria-label={getInputTitle(sideInput, i18n.language || "en")}
+                                  aria-valuemin={min}
+                                  aria-valuemax={max}
+                                  aria-valuenow={clampRangeValue(sideInput, values[sideInput.key])}
+                                  onPointerDown={(event) => {
+                                    event.currentTarget.setPointerCapture(event.pointerId);
+                                    setDraggingSide(side);
+                                    setDragStart({
+                                      coordinate: side === "top" || side === "bottom" ? event.clientY : event.clientX,
+                                      value: clampRangeValue(sideInput, values[sideInput.key]),
+                                    });
+                                  }}
+                                  onPointerMove={(event) => {
+                                    if (!draggingSide || !dragStart || draggingSide !== side) return;
+                                    const squareSize = squareRef.current?.getBoundingClientRect().width || 250;
+                                    const expandableDistance = Math.max(1, (squareSize - 100) / 2);
+                                    const coordinate =
+                                      side === "top" || side === "bottom" ? event.clientY : event.clientX;
+                                    const direction = side === "top" || side === "left" ? -1 : 1;
+                                    const nextValue =
+                                      dragStart.value +
+                                      (direction * (coordinate - dragStart.coordinate) * (max - min)) /
+                                        expandableDistance;
+                                    setValues((current) => ({
+                                      ...current,
+                                      [sideInput.key]: Number(Math.min(Math.max(nextValue, min), max).toFixed(2)),
+                                    }));
+                                    invalidateUsage();
+                                  }}
+                                  onPointerUp={() => {
+                                    setDraggingSide(null);
+                                    setDragStart(null);
+                                  }}
+                                  onPointerCancel={() => {
+                                    setDraggingSide(null);
+                                    setDragStart(null);
+                                  }}
+                                />
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    }
+                    if (inputType === InputType.Range || inputType === InputType.IntRange) {
+                      const { min: rangeMin, max: rangeMax } = getRangeBounds(input);
+                      const isIntegerRange = inputType === InputType.IntRange;
+                      const normalizedValue = isIntegerRange ? Math.round(Number(value)) : Number(value);
+                      const rangeValue = Math.min(
+                        Math.max(Number.isFinite(normalizedValue) ? normalizedValue : rangeMin, rangeMin),
+                        rangeMax,
+                      );
+                      return (
+                        <label className="headerandinput" key={input.key}>
+                          <span className="headerparent">
+                            <span className="headertext" style={{ textAlign: "start" }}>
+                              {title}
+                            </span>
+                            <output className="headertext" style={{ textAlign: "start" }}>
+                              {isIntegerRange ? String(Math.round(rangeValue)) : rangeValue.toFixed(2)}
+                            </output>
+                          </span>
+                          <input
+                            type="range"
+                            min={rangeMin}
+                            max={rangeMax}
+                            step={isIntegerRange ? 1 : "any"}
+                            value={rangeValue}
+                            onChange={(event) => {
+                              const nextValue = isIntegerRange
+                                ? Math.round(event.currentTarget.valueAsNumber)
+                                : Number(event.currentTarget.valueAsNumber.toFixed(2));
+                              setValues((current) => ({ ...current, [input.key]: nextValue }));
+                              invalidateUsage();
+                            }}
+                          />
+                        </label>
+                      );
+                    }
+                    if (inputType === InputType.Number) {
+                      return (
+                        <label className="headerandinput" key={input.key}>
                           <span className="headertext" style={{ textAlign: "start" }}>
                             {title}
                           </span>
-                          <output className="headertext" style={{ textAlign: "start" }}>
-                            {isIntegerRange ? String(Math.round(rangeValue)) : rangeValue.toFixed(2)}
-                          </output>
-                        </span>
-                        <input
-                          type="range"
-                          min={rangeMin}
-                          max={rangeMax}
-                          step={isIntegerRange ? 1 : "any"}
-                          value={rangeValue}
-                          onChange={(event) => {
-                            const nextValue = isIntegerRange
-                              ? Math.round(event.currentTarget.valueAsNumber)
-                              : Number(event.currentTarget.valueAsNumber.toFixed(2));
-                            setValues((current) => ({ ...current, [input.key]: nextValue }));
-                            invalidateUsage();
-                          }}
-                        />
-                      </label>
-                    );
-                  }
-                  if (inputType === InputType.Number) {
+
+                          <input
+                            type="number"
+                            min={input.min}
+                            max={input.max || undefined}
+                            value={Number(value)}
+                            required={input.isRequired}
+                            onChange={(event) => {
+                              setValues((current) => ({ ...current, [input.key]: Number(event.target.value) }));
+                              invalidateUsage();
+                            }}
+                          />
+                        </label>
+                      );
+                    }
                     return (
                       <label className="headerandinput" key={input.key}>
-                        <span className="headertext" style={{ textAlign: "start" }}>
-                          {title}
-                        </span>
-
-                        <input
-                          type="number"
-                          min={input.min}
-                          max={input.max || undefined}
-                          value={Number(value)}
-                          required={input.isRequired}
+                        <div className="headerparent">
+                          <span className="headertext" style={{ textAlign: "start" }}>
+                            {title}
+                          </span>
+                          <img
+                            style={{ cursor: "pointer", width: "20px", height: "20px" }}
+                            title="ℹ️ paste"
+                            role="button"
+                            tabIndex={0}
+                            src="/copy.svg"
+                            alt="Paste"
+                            onClick={() => void pasteInputFromClipboard(input.key)}
+                            onKeyDown={(event) => {
+                              if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                void pasteInputFromClipboard(input.key);
+                              }
+                            }}
+                          />
+                        </div>
+                        <TextArea
+                          className="textArea"
+                          id={`media-input-${input.key}`}
+                          minLength={input.minTextLength || undefined}
+                          maxLength={input.maxTextLength || undefined}
+                          value={String(value ?? "")}
+                          required={input.isRequired && !allowsEmptyValue(input)}
+                          minRows={1}
+                          maxRows={4}
                           onChange={(event) => {
-                            setValues((current) => ({ ...current, [input.key]: Number(event.target.value) }));
+                            setValues((current) => ({ ...current, [input.key]: event.target.value }));
                             invalidateUsage();
                           }}
                         />
+                        {inputType === InputType.Text && input.tags && input.tags.length > 0 && (
+                          <div className={styles.optionGrid}>
+                            {input.tags.map((tag) => (
+                              <button
+                                type="button"
+                                key={tag}
+                                className={styles.option}
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  insertTag(input, tag);
+                                }}>
+                                {tag}
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </label>
                     );
-                  }
-                  return (
-                    <label className="headerandinput" key={input.key}>
-                      <div className="headerparent">
-                        <span className="headertext" style={{ textAlign: "start" }}>
-                          {title}
-                        </span>
-                        <img
-                          style={{ cursor: "pointer", width: "20px", height: "20px" }}
-                          title="ℹ️ paste"
-                          role="button"
-                          tabIndex={0}
-                          src="/copy.svg"
-                          alt="Paste"
-                          onClick={() => void pasteInputFromClipboard(input.key)}
-                          onKeyDown={(event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault();
-                              void pasteInputFromClipboard(input.key);
-                            }
-                          }}
-                        />
-                      </div>
-                      <TextArea
-                        className="textArea"
-                        id={`media-input-${input.key}`}
-                        minLength={input.minTextLength || undefined}
-                        maxLength={input.maxTextLength || undefined}
-                        value={String(value ?? "")}
-                        required={input.isRequired && !allowsEmptyValue(input)}
-                        minRows={1}
-                        maxRows={4}
-                        onChange={(event) => {
-                          setValues((current) => ({ ...current, [input.key]: event.target.value }));
-                          invalidateUsage();
-                        }}
-                      />
-                      {inputType === InputType.Text && input.tags && input.tags.length > 0 && (
-                        <div className={styles.optionGrid}>
-                          {input.tags.map((tag) => (
-                            <button
-                              type="button"
-                              key={tag}
-                              className={styles.option}
-                              onClick={(event) => {
-                                event.preventDefault();
-                                insertTag(input, tag);
-                              }}>
-                              {tag}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </label>
-                  );
-                })}
-            </div>
-          </div>,
-        )}
-      </div>
-
-      {/* create Media and Token Usage */}
-      <footer className={styles.actionBar}>
-        <div className={styles.Checktoken}>
-          {tokenUsage !== null && tokenBalance ? (
-            <div className={styles.tokenUsagePanel} onClick={() => void getImageUsage()}>
-              <div className={styles.tokenUsageProgresscolumn}>
-                <div
-                  className={styles.tokenProgress}
-                  role="progressbar"
-                  aria-label={t("Requested token usage")}
-                  aria-valuemin={0}
-                  aria-valuemax={tokenBalance.total}
-                  aria-valuenow={tokenUsage ?? 0}>
-                  <span className={styles.tokenProgressRequested} style={{ width: `${tokenUsagePercentage}%` }} />
-                </div>
-
-                <div className={styles.tokenUsageLabels}>
-                  <span>{tokenUsage === null ? "-" : formatEnglishNumber(tokenUsage)}</span>
-                  <span>{formatEnglishNumber(tokenBalance.total)}</span>
-                </div>
+                  })}
               </div>
-              <button
-                type="button"
-                className={`${styles.tokenUsageRefresh} ${usageLoading ? styles.tokenUsageRefreshLoading : ""}`}
-                disabled={usageLoading || !promptIsValid || !requiredInputsAreValid || createMediaLoading}
-                aria-label={t("TokenUsage")}
-                title={t("TokenUsage")}>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  color="currentColor"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  width="24"
-                  height="24"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path d="M12 11.5v1m1-.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7.95 1q.05-.5.05-1A9 9 0 0 0 5 6.34M3.05 11A9 9 0 0 0 19 17.66" />
-                  <path d="M8 7H7c-1.41 0-2.12 0-2.56-.44S4 5.41 4 4V3m12 14h1c1.41 0 2.12 0 2.56.44S20 18.59 20 20v1" />
-                </svg>
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              className={
-                usageLoading || !promptIsValid || !requiredInputsAreValid || createMediaLoading
-                  ? styles.tokenBalanceDisable
-                  : styles.tokenBalance
-              }
-              disabled={usageLoading || !promptIsValid || !requiredInputsAreValid || createMediaLoading}
-              onClick={getImageUsage}>
-              {usageLoading ? t("Calculating...") : t("TokenUsage")}
-            </button>
+            </div>,
           )}
         </div>
-        <button
-          type="submit"
-          className={!promptIsValid || !requiredInputsAreValid || createMediaLoading ? "disableButton" : "saveButton"}
-          disabled={!promptIsValid || !requiredInputsAreValid || createMediaLoading}>
-          {createMediaLoading ? <RingLoader /> : t(`Create ${creatorLabel.toLowerCase()}`)}
-        </button>
-      </footer>
+
+        {/* create Media and Token Usage */}
+        <footer className={styles.actionBar}>
+          <div className={styles.Checktoken}>
+            {tokenUsage !== null && tokenBalance ? (
+              <div className={styles.tokenUsagePanel} onClick={() => void getImageUsage()}>
+                <div className={styles.tokenUsageProgresscolumn}>
+                  <div
+                    className={styles.tokenProgress}
+                    role="progressbar"
+                    aria-label={t("Requested token usage")}
+                    aria-valuemin={0}
+                    aria-valuemax={tokenBalance.total}
+                    aria-valuenow={tokenUsage ?? 0}>
+                    <span className={styles.tokenProgressRequested} style={{ width: `${tokenUsagePercentage}%` }} />
+                  </div>
+
+                  <div className={styles.tokenUsageLabels}>
+                    <span>{tokenUsage === null ? "-" : formatEnglishNumber(tokenUsage)}</span>
+                    <span>{formatEnglishNumber(tokenBalance.total)}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className={`${styles.tokenUsageRefresh} ${usageLoading ? styles.tokenUsageRefreshLoading : ""}`}
+                  disabled={usageLoading || !promptIsValid || !requiredInputsAreValid || createMediaLoading}
+                  aria-label={t("TokenUsage")}
+                  title={t("TokenUsage")}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    color="currentColor"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    width="24"
+                    height="24"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M12 11.5v1m1-.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7.95 1q.05-.5.05-1A9 9 0 0 0 5 6.34M3.05 11A9 9 0 0 0 19 17.66" />
+                    <path d="M8 7H7c-1.41 0-2.12 0-2.56-.44S4 5.41 4 4V3m12 14h1c1.41 0 2.12 0 2.56.44S20 18.59 20 20v1" />
+                  </svg>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className={
+                  usageLoading || !promptIsValid || !requiredInputsAreValid || createMediaLoading
+                    ? styles.tokenBalanceDisable
+                    : styles.tokenBalance
+                }
+                disabled={usageLoading || !promptIsValid || !requiredInputsAreValid || createMediaLoading}
+                onClick={getImageUsage}>
+                {usageLoading ? t("Calculating...") : t("TokenUsage")}
+              </button>
+            )}
+          </div>
+          <button
+            type="submit"
+            className={!promptIsValid || !requiredInputsAreValid || createMediaLoading ? "disableButton" : "saveButton"}
+            disabled={!promptIsValid || !requiredInputsAreValid || createMediaLoading}>
+            {createMediaLoading ? <RingLoader /> : t(`Create ${creatorLabel.toLowerCase()}`)}
+          </button>
+        </footer>
+      </div>
       {typeof document !== "undefined" &&
         createPortal(
           <Modal

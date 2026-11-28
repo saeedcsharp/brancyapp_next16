@@ -3596,6 +3596,11 @@ export default {
     "Generated artwork and visuals": "Üretilen sanat ve görseller",
     "AI motion and clips": "Yapay zeka hareketleri ve klipleri",
     "Media type": "Medya türü",
+    "Generate and edit visuals from text or reference images":
+      "Metin veya referans görsellerden görsel oluşturun ve düzenleyin",
+    "Create animated clips from prompts or images": "Metin veya görsellerden hareketli videolar oluşturun",
+    "Produce speech, narration, and audio tracks": "Konuşma, seslendirme ve ses parçaları üretin",
+    "Build consistent visual identities for reuse": "Yeniden kullanım için tutarlı görsel kimlikler oluşturun",
 
     "Generated AI video preview": "Yapay zeka ile üretilen video önizlemesi",
 

@@ -3488,6 +3488,10 @@ export default {
     "Generated artwork and visuals": "أعمال ومرئيات مولدة",
     "AI motion and clips": "حركة ومقاطع بالذكاء الاصطناعي",
     "Media type": "نوع الوسائط",
+    "Generate and edit visuals from text or reference images": "إنشاء وتعديل الصور من النصوص أو الصور المرجعية",
+    "Create animated clips from prompts or images": "إنشاء مقاطع فيديو متحركة من النصوص أو الصور",
+    "Produce speech, narration, and audio tracks": "إنتاج الصوت والتعليق الصوتي والمقاطع الصوتية",
+    "Build consistent visual identities for reuse": "بناء هويات بصرية متسقة لإعادة الاستخدام",
 
     "Generated AI video preview": "معاينة فيديو مولد بالذكاء الاصطناعي",
 
