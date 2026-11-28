@@ -68,11 +68,6 @@ export default function InformationInstance({
     console.log("create table", html);
     console.log("create title table", tableTitle);
   };
-
-  const handleDeleteTable = () => {
-    setTableHtml("");
-    console.log("جدول حذف شد");
-  };
   const handleSuggestedDescription = async (content: string) => {
     try {
       const res = await clientFetchApi<{ contentDescription: string }, string>("/api/product/getSuggestedDescription", {
