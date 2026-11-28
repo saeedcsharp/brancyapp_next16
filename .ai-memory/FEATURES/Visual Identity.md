@@ -14,10 +14,10 @@ High when backend contracts exist; prototype only today.
 
 ## Source Of Truth
 
-- `components/page/ai/CharacterSheet.tsx`
-- `components/page/ai/CharacterSheet.module.css`
-- `components/page/ai/mediaCreator.tsx`
-- `components/page/ai/popup/CharacterSheetPicker.tsx`
+- `components/ai/CharacterSheet.tsx`
+- `components/ai/CharacterSheet.module.css`
+- `components/ai/mediaCreator.tsx`
+- `components/ai/popup/CharacterSheetPicker.tsx`
 - `app/dev/characterSheet/page.tsx`
 - `app/dev/page.tsx`
 - `app/feature/featureCatalog.ts`

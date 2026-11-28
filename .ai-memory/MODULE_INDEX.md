@@ -32,6 +32,7 @@ The module catalog is the source of truth for reading priority and impact triage
 - [authentication](MODULES/authentication.md)
 - [components-Accessibility](MODULES/components-Accessibility.md)
 - [components-advertise](MODULES/components-advertise.md)
+- [components-ai](MODULES/components-ai.md)
 - [components-confirmationStatus](MODULES/components-confirmationStatus.md)
 - [components-customerAds](MODULES/components-customerAds.md)
 - [components-dateAndTime](MODULES/components-dateAndTime.md)

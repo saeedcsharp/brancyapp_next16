@@ -2,7 +2,7 @@ import InputBox from "brancy/components/design/inputBox/inputBox";
 import SwitchButton from "brancy/components/design/switchButton/switchButton";
 import TextArea from "brancy/components/design/textArea/textArea";
 import { internalNotify, InternalResponseType, NotifType } from "brancy/components/notifications/notificationBox";
-import MediaCreator, { getUniqueModels, type MediaTab } from "brancy/components/page/ai/mediaCreator";
+import MediaCreator, { getUniqueModels, type MediaTab } from "brancy/components/ai/mediaCreator";
 import { UploadFile } from "brancy/helper/api";
 import { CharacterType, InputType } from "brancy/models/enums";
 import { IGetImageUsageRequest, IMediaCreator } from "brancy/models/interfaces";

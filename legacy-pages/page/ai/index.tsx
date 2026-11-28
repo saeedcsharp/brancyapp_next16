@@ -8,9 +8,9 @@ import {
 } from "brancy/components/notifications/notificationBox";
 import Loading from "brancy/components/notOk/loading";
 import NotFeature from "brancy/components/notOk/notFeature";
-import MediaLibrary from "brancy/components/page/ai/MediaLibrary";
-import MediaCreator, { type MediaTab } from "brancy/components/page/ai/mediaCreator";
-import CharacterSheet from "brancy/components/page/ai/CharacterSheet";
+import MediaLibrary from "brancy/components/ai/MediaLibrary";
+import MediaCreator, { type MediaTab } from "brancy/components/ai/mediaCreator";
+import CharacterSheet from "brancy/components/ai/CharacterSheet";
 import { MethodType } from "brancy/helper/api";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
 import convertFirstLetterToLowerCase from "brancy/helper/convertFirstLetterToLowerCase";
@@ -35,11 +35,11 @@ import Head from "next/head";
 import router from "next/router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./pageAI.module.css";
-import GeneratedImageModal from "brancy/components/page/ai/popup/GeneratedImageModal";
-import GeneratedVideoModal from "brancy/components/page/ai/popup/GeneratedVideoModal";
-import GeneratedAudioModal from "brancy/components/page/ai/popup/GeneratedAudioModal";
-import ImagePromptSuggestions, { ImagePromptDetail } from "brancy/components/page/ai/popup/imagePromptSuggestions";
-import { AiModelListContent } from "brancy/components/page/ai/popup/AiModelList";
+import GeneratedImageModal from "brancy/components/ai/popup/GeneratedImageModal";
+import GeneratedVideoModal from "brancy/components/ai/popup/GeneratedVideoModal";
+import GeneratedAudioModal from "brancy/components/ai/popup/GeneratedAudioModal";
+import ImagePromptSuggestions, { ImagePromptDetail } from "brancy/components/ai/popup/imagePromptSuggestions";
+import { AiModelListContent } from "brancy/components/ai/popup/AiModelList";
 type AiQueryType = "1" | "2" | "3" | "4";
 const mediaTypeByQuery: Record<AiQueryType, PendingGeneration["mediaType"]> = {
   "1": "image",
