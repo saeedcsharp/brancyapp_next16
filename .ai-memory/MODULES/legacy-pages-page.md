@@ -28,6 +28,8 @@ Execution starts from imports, route rendering, or helper calls depending on the
 
 Data enters through props, Next route params, session state, browser state, or backend API responses.
 
+Note (2026-11-28): The AI workspace legacy page previously at `legacy-pages/page/ai/` has moved to `legacy-pages/ai/` (see `MODULES/legacy-pages-ai.md`). The historical AI workspace notes below describe that module at its new `legacy-pages/ai/` location.
+
 The image creation implementation loads available image creators from `/api/mediaai/GetImageCreators` after the NextAuth session is ready, then passes the response to the shared image creator component. Failed requests expose a retry state. Generation requests create and send a stable `clientContext`; matching successful SignalR notifications open the page-owned shared `Modal` with `GeneratedImageModal` as its content, while matching failures use the notification system.
 
 The `/page/ai` landing implementation is an Image/Video segmented workspace. Image mode requests successful image history from `/api/mediaai/GetImages` with `mediaCreationStatus=2`, renders responsive preview cards, opens `GeneratedImageModal` for full details and downloads, and uses `nextMaxId` with container-based `useInfiniteScroll` to append deduplicated pages when the history list reaches its end. Video mode requests successful history from `/api/mediaai/GetVideos`, renders clickable thumbnail cards (media `imageUrl` or `/cover-video.svg` fallback), opens `GeneratedVideoModal` for native playback/details, and uses independent container-based cursor pagination through `useInfiniteScroll`. `PageAI` owns all modal close state, and the result modals share neutral timestamp/metadata formatting through `generatedMediaHelpers.ts`.

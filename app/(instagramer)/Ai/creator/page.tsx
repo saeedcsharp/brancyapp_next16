@@ -1,6 +1,6 @@
 "use client";
 
-import PageComponent from "../../../../legacy-pages/page/ai/index";
+import PageComponent from "../../../../legacy-pages/ai/index";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { useSession } from "next-auth/react";

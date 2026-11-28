@@ -26,7 +26,7 @@ Owns the AI creator UI components previously located under `components/page/ai/`
 
 ## Architecture
 
-Follows existing Next/React/TypeScript project conventions with `brancy/*` path aliases. Components are consumed by `legacy-pages/page/ai/index.tsx` (rendered by `app/(instagramer)/Ai/creator/page.tsx` and `app/dev/characterSheet/page.tsx`).
+Follows existing Next/React/TypeScript project conventions with `brancy/*` path aliases. Components are consumed by `legacy-pages/ai/index.tsx` (rendered by `app/(instagramer)/Ai/creator/page.tsx` and `app/dev/characterSheet/page.tsx`).
 
 ## Folder Structure
 
@@ -34,7 +34,7 @@ Follows existing Next/React/TypeScript project conventions with `brancy/*` path 
 
 ## Execution Flow
 
-`PageAI` (`legacy-pages/page/ai/index.tsx`) owns session checks, feature entitlement caching, media history pagination, creator lists, model selection state, SignalR notifications, and modal wrappers, passing props and callbacks into `MediaCreator`, `CharacterSheet`, `MediaLibrary`, and the popup components under `components/ai/popup/`.
+`PageAI` (`legacy-pages/ai/index.tsx`) owns session checks, feature entitlement caching, media history pagination, creator lists, model selection state, SignalR notifications, and modal wrappers, passing props and callbacks into `MediaCreator`, `CharacterSheet`, `MediaLibrary`, and the popup components under `components/ai/popup/`.
 
 ## Dependencies
 
@@ -44,7 +44,7 @@ Follows existing Next/React/TypeScript project conventions with `brancy/*` path 
 
 ## Reverse Dependencies
 
-- `legacy-pages/page/ai/index.tsx`
+- `legacy-pages/ai/index.tsx`
 - Internal imports within `components/ai/` (`CharacterSheet.tsx` -> `mediaCreator.tsx`; `mediaCreator.tsx` -> `popup/AiModelList.tsx`, `popup/CharacterSheetPicker.tsx`; modals -> `./generatedMediaHelpers`).
 
 ---

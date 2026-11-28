@@ -67,6 +67,7 @@ The module catalog is the source of truth for reading priority and impact triage
 - [i18n](MODULES/i18n.md)
 - [legacy-pages-Accessibility](MODULES/legacy-pages-Accessibility.md)
 - [legacy-pages-advertise](MODULES/legacy-pages-advertise.md)
+- [legacy-pages-ai](MODULES/legacy-pages-ai.md)
 - [legacy-pages-api](MODULES/legacy-pages-api.md)
 - [legacy-pages-customerads](MODULES/legacy-pages-customerads.md)
 - [legacy-pages-customershop](MODULES/legacy-pages-customershop.md)
