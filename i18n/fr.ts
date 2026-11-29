@@ -2330,6 +2330,7 @@ export default {
     loadingmoreproducts: "Chargement de plus de produits...",
     noMoreProducts: "Aucun produit trouvé",
     storestatistics_lasttwomonth: "Deux Derniers Mois",
+    storestatistics_salesCampaignLoyalCustomers: "Campagne de Vente (Clients Fidèles)",
     storestatistics_lastmonth: "Mois Dernier",
     storestatistics_thismonth: "Ce Mois-ci",
     storestatistics_sales: "Ventes",

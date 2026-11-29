@@ -2165,6 +2165,7 @@ export default {
     loadingmoreproducts: "تحميل المزيد من المنتجات",
     noMoreProducts: "لا توجد منتجات أخرى",
     storestatistics_lasttwomonth: "آخر شهرين",
+    storestatistics_salesCampaignLoyalCustomers: "حملة مبيعات (العملاء الأوفياء)",
     storestatistics_lastmonth: "الشهر الماضي",
     storestatistics_thismonth: "هذا الشهر",
     storestatistics_sales: "المبيعات",

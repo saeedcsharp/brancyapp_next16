@@ -2210,6 +2210,7 @@ export default {
     noMoreProducts: "Daha çox məhsul yoxdur",
 
     storestatistics_lasttwomonth: "Son İki Ay",
+    storestatistics_salesCampaignLoyalCustomers: "Satış Kampaniyası (Sadiq Müştərilər)",
     storestatistics_lastmonth: "Keçən Ay",
     storestatistics_thismonth: "Bu Ay",
     storestatistics_sales: "Satışlar",

@@ -2216,6 +2216,7 @@ export default {
 
     //store -> statistics
     storestatistics_lasttwomonth: "دو ماه گذشته",
+    storestatistics_salesCampaignLoyalCustomers: "کمپین فروش (مشتریان وفادار)",
     storestatistics_lastmonth: "ماه گذشته",
     storestatistics_thismonth: "این ماه",
     storestatistics_sales: "فروش",

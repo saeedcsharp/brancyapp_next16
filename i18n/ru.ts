@@ -2281,6 +2281,7 @@ export default {
     loadingmoreproducts: "Загрузка дополнительных продуктов...",
     noMoreProducts: "Больше продуктов не найдено",
     storestatistics_lasttwomonth: "Последние Два Месяца",
+    storestatistics_salesCampaignLoyalCustomers: "Кампания Продаж (Лояльные Клиенты)",
     storestatistics_lastmonth: "Прошлый Месяц",
     storestatistics_thismonth: "Этот Месяц",
     storestatistics_sales: "Продажи",

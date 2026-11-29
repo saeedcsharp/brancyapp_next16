@@ -2313,6 +2313,7 @@ export default {
     loadingmoreproducts: "Lade mehr Produkte...",
     noMoreProducts: "Keine weiteren Produkte gefunden",
     storestatistics_lasttwomonth: "Letzte Zwei Monate",
+    storestatistics_salesCampaignLoyalCustomers: "Verkaufskampagne (Treue Kunden)",
     storestatistics_lastmonth: "Letzter Monat",
     storestatistics_thismonth: "Dieser Monat",
     storestatistics_sales: "Verkäufe",

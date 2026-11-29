@@ -1318,6 +1318,7 @@ export enum LanguageKey {
   // store -> statistics
   // store -> statistics
   storestatistics_lasttwomonth = "storestatistics_lasttwomonth",
+  storestatistics_salesCampaignLoyalCustomers = "storestatistics_salesCampaignLoyalCustomers",
   storestatistics_lastmonth = "storestatistics_lastmonth",
   storestatistics_thismonth = "storestatistics_thismonth",
   storestatistics_sales = "storestatistics_sales",

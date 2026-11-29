@@ -2252,6 +2252,7 @@ export default {
     loadingmoreproducts: "Ürünler Yükleniyor...",
     noMoreProducts: "Yüklenebilecek daha fazla ürün yok",
     storestatistics_lasttwomonth: "Son İki Ay",
+    storestatistics_salesCampaignLoyalCustomers: "Satış Kampanyası (Sadık Müşteriler)",
     storestatistics_lastmonth: "Geçen Ay",
     storestatistics_thismonth: "Bu Ay",
     storestatistics_sales: "Satışlar",

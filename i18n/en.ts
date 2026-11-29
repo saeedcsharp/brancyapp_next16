@@ -2257,6 +2257,7 @@ export default {
     noMoreProducts: "No more products found",
     // Store -> order
     storestatistics_lasttwomonth: "Last Two Months",
+    storestatistics_salesCampaignLoyalCustomers: "Sales Campaign (Loyal Customers)",
     storestatistics_lastmonth: "Last Month",
     storestatistics_thismonth: "This Month",
     storestatistics_sales: "Sales",

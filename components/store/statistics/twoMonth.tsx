@@ -31,7 +31,7 @@ const TwoMonth = (props: { data: ISaleMonth[] }) => {
     <section className={styles.twomonth} style={gridSpan}>
       <div onClick={toggle} className="headerChild" title="↕ Resize the Card">
         <div className="circle"></div>
-        <h2 className="Title">کمپین فروش (مشتریان وفادار)</h2>
+        <h2 className="Title">{t(LanguageKey.storestatistics_salesCampaignLoyalCustomers)}</h2>
       </div>
       {hidePage && (
         <div className={styles.part}>
