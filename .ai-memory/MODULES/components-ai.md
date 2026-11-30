@@ -36,6 +36,8 @@ Follows existing Next/React/TypeScript project conventions with `brancy/*` path 
 
 `PageAI` (`legacy-pages/ai/index.tsx`) owns session checks, feature entitlement caching, media history pagination, creator lists, model selection state, SignalR notifications, and modal wrappers, passing props and callbacks into `MediaCreator`, `CharacterSheet`, `MediaLibrary`, and the popup components under `components/ai/popup/`.
 
+`MediaCreator` renders each model's `inputModelTypes` dynamically; an input's optional localized `description*` (current language, fallback `descriptionEn`) is shown via the shared `Tooltip` info icon beside its label (native `title` on `CheckBoxButton` / range-square handles).
+
 ## Dependencies
 
 - `brancy/components/design/*`, `brancy/components/notifications/notificationBox`, `brancy/components/notOk/loading`

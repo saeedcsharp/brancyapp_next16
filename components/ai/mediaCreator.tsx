@@ -29,6 +29,7 @@ import CharacterSheetPicker from "brancy/components/ai/popup/CharacterSheetPicke
 import Modal from "brancy/components/design/modal";
 import { getClientMediaBaseUrl } from "brancy/helper/apiBaseUrl";
 import { createPortal } from "react-dom";
+import Tooltip from "brancy/components/design/tooltip/tooltip";
 type InputValue = string | number | boolean | string[];
 export type MediaTab =
   | "image"
@@ -89,6 +90,27 @@ function getInputTitle(input: IMediaCreatorInput, language: string): string {
   const title =
     typeof localizedTitle === "string" && localizedTitle.trim() ? localizedTitle : input.titleEn || input.key;
   return convertDigitsToEnglish(title);
+}
+const descriptionByLanguage: Record<string, keyof IMediaCreatorInput> = {
+  en: "descriptionEn",
+  fa: "descriptionFa",
+  tr: "descriptionTr",
+  ar: "descriptionAr",
+  fr: "descriptionFr",
+  ru: "descriptionRu",
+  de: "descriptionDe",
+  gr: "descriptionDe",
+  az: "descriptionAz",
+};
+function getInputDescription(input: IMediaCreatorInput, language: string): string | undefined {
+  const languageKey = descriptionByLanguage[language.split("-")[0]] ?? "descriptionEn";
+  const localized = input[languageKey];
+  if (typeof localized === "string" && localized.trim()) return localized;
+  return input.descriptionEn?.trim() || undefined;
+}
+function InputDescriptionTooltip({ description }: { description?: string }) {
+  if (!description) return null;
+  return <Tooltip tooltipValue={description} triggerType="tooltip" onHover onClick position="bottom" />;
 }
 function getDefaultInputValue(input: IMediaCreatorInput): InputValue | null {
   if (input.defaultValue === null || input.defaultValue === undefined) return null;
@@ -847,6 +869,7 @@ export default function MediaCreator({
                     const inputType = Number(input.inputType);
                     const value = values[input.key];
                     const title = getInputTitle(input, i18n.language || "en");
+                    const tooltip = getInputDescription(input, i18n.language || "en");
                     const options = input.enumValues ?? [];
                     const rangeInputs = orderedInputs.filter((item) => Number(item.inputType) === InputType.Range);
                     const hasFourDirectionalRange =
@@ -879,6 +902,7 @@ export default function MediaCreator({
                         <div className="headerandinput" key={input.key}>
                           <legend className="headertext" style={{ textAlign: "start" }}>
                             {title}
+                            <InputDescriptionTooltip description={tooltip} />
                           </legend>
                           <div className={styles.fileContainer}>
                             <label className={styles.uploadBox}>
@@ -995,6 +1019,7 @@ export default function MediaCreator({
                               <CheckBoxButton
                                 key={booleanInput.key}
                                 value={Boolean(values[booleanInput.key])}
+                                title={getInputDescription(booleanInput, i18n.language || "en")}
                                 textlabel={`${getInputTitle(booleanInput, i18n.language || "en")}
 
                           `}
@@ -1022,6 +1047,7 @@ export default function MediaCreator({
                         <div className="headerandinput" key={input.key}>
                           <legend className="headertext" style={{ textAlign: "start" }}>
                             {title}
+                            <InputDescriptionTooltip description={tooltip} />
                           </legend>
                           <div className={styles.optionGrid}>
                             {options.map((option) => (
@@ -1067,6 +1093,9 @@ export default function MediaCreator({
                           <span className="headerparent">
                             <span className="headertext" style={{ textAlign: "start" }}>
                               {getInputTitle(rangeInputs[0], i18n.language || "en")}
+                              <InputDescriptionTooltip
+                                description={getInputDescription(rangeInputs[0], i18n.language || "en")}
+                              />
                             </span>
                           </span>
                           <div className={styles.rangeSquare} ref={squareRef}>
@@ -1102,6 +1131,7 @@ export default function MediaCreator({
                                   role="slider"
                                   tabIndex={0}
                                   aria-label={getInputTitle(sideInput, i18n.language || "en")}
+                                  title={getInputDescription(sideInput, i18n.language || "en")}
                                   aria-valuemin={min}
                                   aria-valuemax={max}
                                   aria-valuenow={clampRangeValue(sideInput, values[sideInput.key])}
@@ -1158,6 +1188,7 @@ export default function MediaCreator({
                           <span className="headerparent">
                             <span className="headertext" style={{ textAlign: "start" }}>
                               {title}
+                              <InputDescriptionTooltip description={tooltip} />
                             </span>
                             <output className="headertext" style={{ textAlign: "start" }}>
                               {isIntegerRange ? String(Math.round(rangeValue)) : rangeValue.toFixed(2)}
@@ -1185,6 +1216,7 @@ export default function MediaCreator({
                         <label className="headerandinput" key={input.key}>
                           <span className="headertext" style={{ textAlign: "start" }}>
                             {title}
+                            <InputDescriptionTooltip description={tooltip} />
                           </span>
 
                           <input
@@ -1206,6 +1238,7 @@ export default function MediaCreator({
                         <div className="headerparent">
                           <span className="headertext" style={{ textAlign: "start" }}>
                             {title}
+                            <InputDescriptionTooltip description={tooltip} />
                           </span>
                           <img
                             style={{ cursor: "pointer", width: "20px", height: "20px" }}

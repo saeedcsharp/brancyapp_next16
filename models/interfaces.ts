@@ -557,6 +557,14 @@ export interface IMediaCreatorInput {
   titleFr: string;
   titleDe: string;
   titleAz: string;
+  descriptionEn?: string | null;
+  descriptionFa?: string | null;
+  descriptionTr?: string | null;
+  descriptionAr?: string | null;
+  descriptionFr?: string | null;
+  descriptionRu?: string | null;
+  descriptionDe?: string | null;
+  descriptionAz?: string | null;
   isRequired: boolean;
   inputType: InputType;
   max: number;
