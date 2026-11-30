@@ -206,17 +206,23 @@ const Home = () => {
           onUploadProgress: undefined,
         }),
       ]);
-      if (session.user.messagePermission) dispatch({ type: "SET_LAST_MESSAGES", payload: lastMessages.value });
+      if (session.user.messagePermission)
+        dispatch({ type: "SET_LAST_MESSAGES", payload: lastMessages.succeeded ? (lastMessages.value ?? []) : [] });
       // dispatch({ type: "SET_LAST_REPLIES", payload: lastReplies.value });
-      dispatch({ type: "SET_HOMETILES", payload: hometiles.value });
-      if (session.user.insightPermission)
+      // Failed responses may carry an undefined/partial value; never store it as valid data.
+      dispatch({
+        type: "SET_HOMETILES",
+        payload:
+          hometiles.succeeded && hometiles.value ? { ...hometiles.value, items: hometiles.value.items ?? [] } : null,
+      });
+      if (session.user.insightPermission && demographic.succeeded && demographic.value)
         dispatch({
           type: "SET_DEMOGRAPHIC_INSIGHT",
           payload: demographic.value,
         });
-      dispatch({ type: "SET_ACTIVE_STORIES", payload: activeStories.value });
-      dispatch({ type: "SET_POSTS", payload: posts.value });
-      if (!pageSummary.succeeded && pageSummary.info.responseType === ResponseType.PageSummaryNotGenerated) {
+      dispatch({ type: "SET_ACTIVE_STORIES", payload: activeStories.succeeded ? (activeStories.value ?? []) : [] });
+      dispatch({ type: "SET_POSTS", payload: posts.succeeded ? (posts.value ?? []) : [] });
+      if (!pageSummary.succeeded && pageSummary.info?.responseType === ResponseType.PageSummaryNotGenerated) {
         dispatch({
           type: "SET_PAGE_SUMMARY",
           payload: {
@@ -225,7 +231,8 @@ const Home = () => {
             summary: t("Notify_PageSummaryNotGenerated"),
           },
         });
-      } else if (pageSummary.succeeded) dispatch({ type: "SET_PAGE_SUMMARY", payload: pageSummary.value });
+      } else if (pageSummary.succeeded && pageSummary.value)
+        dispatch({ type: "SET_PAGE_SUMMARY", payload: pageSummary.value });
       setIsDataLoaded(true);
     } catch (error: any) {
       dispatch({ type: "SET_ERROR", payload: { message: error.message } });
@@ -303,13 +310,15 @@ const Home = () => {
               <LastMessage
                 data={state.lastMessages}
                 repliesData={state.lastReplies}
-                unreadComments={state.hometiles.items.find((x) => x.title === "Total Unseen Comment")?.value}
+                unreadComments={state.hometiles.items?.find((x) => x.title === "Total Unseen Comment")?.value}
               />
             )}
 
             {state.hometiles?.followerCount &&
               state.hometiles?.followerCount > 100 &&
-              session.user.insightPermission && <PageDetail data={state.demographic} items={state.hometiles?.items!} />}
+              session.user.insightPermission && (
+                <PageDetail data={state.demographic} items={state.hometiles?.items ?? []} />
+              )}
             {!session.user.isShopper && !session.user.isInfluencer && state.posts && (
               <PostSummary data={state.hometiles} posts={state.posts} />
             )}

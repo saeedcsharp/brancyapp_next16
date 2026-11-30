@@ -2,6 +2,8 @@
 
 ## Known Bugs
 
+The home dashboard could crash with "Cannot read properties of undefined (reading 'find')" when `GetTiles` (or other home requests) failed or returned a value without `items`, e.g. during PWA first launch before the session was fully ready. Fixed on 2026-11-30 by only storing successful responses and guarding `items.find`. Live PWA verification pending.
+
 New Direct threads created by an incoming SignalR message showed all items as owner-sent because `GetThread` returned `sentByOwner: true` for every item at that moment. Worked around on 2026-11-06 in `directInbox.tsx` by deriving `sentByOwner` from the hook sender's `UserId`; the backend `GetThread` response for freshly created threads should still be checked.
 
 The shared DotMenu could open outside the viewport when triggered from a bottom-row automation card. Fixed on 2026-10-27 by measuring the portalled menu and clamping its fixed coordinates to an 8px viewport inset. Synthetic browser checks cover the lower-row action and keyboard Escape. The redesigned dashboard also cancels stale debounced searches instead of retaining the inbox's time-locked search behavior.
