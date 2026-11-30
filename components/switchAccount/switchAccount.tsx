@@ -94,8 +94,14 @@ function SwitchAccount(props: {
         onUploadProgress: undefined,
       });
       if (res.succeeded) {
-        await getInstagramers();
-        notify(ResponseType.Ok, NotifType.Success);
+        const bearer = (session?.user.accessToken ?? "").replace(/^Bearer\s+/i, "");
+        const params = new URLSearchParams({
+          bearer,
+          redirectUrl: "/home",
+          instagramerId: id.toString(),
+        });
+        props.removeMask();
+        window.location.href = `/directlogin?${params.toString()}`;
       } else {
         notify(res.info.responseType, NotifType.Warning);
       }
@@ -124,6 +130,8 @@ function SwitchAccount(props: {
     }
   }
   async function handleSwitchToInstagramer(instagramer: InstagramerAccountInfo, i: number) {
+    console.log("Switching to Instagramer:", instagramer);
+    console.log("Switching to Instagramer index:", i);
     props.onSwitchStart?.();
     await update({
       ...session,
@@ -287,12 +295,9 @@ function SwitchAccount(props: {
                 </div>
                 <div className="instagramid" style={{ textAlign: "start" }}>
                   @{session?.user.username}{" "}
-                  <span className="IDgray">
-                    ID:{" "}
-                    {Array.isArray(session?.user.instagramerIds)
-                      ? session?.user.instagramerIds.join(", ")
-                      : (session?.user.instagramerIds ?? "N/A")}
-                  </span>
+                  {session?.user.instagramerIds?.[session.user.currentIndex] !== undefined && (
+                    <span className="IDgray">ID: {session.user.instagramerIds[session.user.currentIndex]}</span>
+                  )}
                 </div>
                 <div className={`${styles.remainingTime}`}>
                   {t(LanguageKey.remainingTime)}:{" "}
@@ -402,13 +407,7 @@ function SwitchAccount(props: {
                                 {partner.fullName || partner.username}
                               </div>
                               <div className="instagramid" style={{ textAlign: "start" }}>
-                                @{partner.username}{" "}
-                                <span className="IDgray">
-                                  ID:{" "}
-                                  {Array.isArray(session?.user.instagramerIds)
-                                    ? session?.user.instagramerIds.join(", ")
-                                    : (session?.user.instagramerIds ?? "N/A")}
-                                </span>
+                                @{partner.username} <span className="IDgray">ID: {partner.instagramerId}</span>
                               </div>
                             </div>
                           </div>
@@ -507,12 +506,9 @@ function SwitchAccount(props: {
                                   <div className="instagramid" title={v.username}>
                                     @{v.username}
                                   </div>
-                                  <span className="IDgray">
-                                    ID:{" "}
-                                    {Array.isArray(session?.user.instagramerIds)
-                                      ? session?.user.instagramerIds.join(", ")
-                                      : (session?.user.instagramerIds ?? "N/A")}
-                                  </span>
+                                  {session?.user.instagramerIds?.[i] !== undefined && (
+                                    <span className="IDgray">ID: {session.user.instagramerIds[i]}</span>
+                                  )}
                                 </div>
                                 <div className={`${styles.remainingTime} ${timeClass}`}>
                                   {t(LanguageKey.remainingTime)}:{" "}
