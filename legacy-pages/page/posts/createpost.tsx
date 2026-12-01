@@ -25,6 +25,7 @@ import DragDrop from "brancy/components/design/dragDrop/dragDrop";
 import InputBox from "brancy/components/design/inputBox/inputBox";
 import RingLoader from "brancy/components/design/loader/ringLoder";
 import Modal from "brancy/components/design/modal";
+import SelectProduct from "brancy/components/messages/popups/selectProduct";
 import ProgressBar from "brancy/components/design/progressBar/progressBar";
 import TextArea from "brancy/components/design/textArea/textArea";
 import ToggleCheckBoxButton from "brancy/components/design/switchButton/switchButton";
@@ -62,6 +63,7 @@ import {
   IPostImageInfo,
   IPostVideoInfo,
   IPrePostInfo,
+  IProduct_ShortProduct,
   IPublishLimit,
   IShowMedia,
   IUiParameter,
@@ -496,6 +498,8 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
     customRepliesSuccessfullyDirected: [],
   });
   const [hashtagList, setHashtagList] = useState<string[]>([]);
+  const [showProductPopup, setShowProductPopup] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<IProduct_ShortProduct | null>(null);
   const [renderWidthSize, setRenderwidthSize] = useState(333);
   const [tempId, setTempId] = useState(0);
   const [draftId, setDraftId] = useState(-1);
@@ -582,12 +586,21 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
   }, [hashtags, selectedOptions, styles.option, t]);
   const handleActiveAutoComment = useMemo(() => {
     return (
-      QuickReply && (autoReply.promptId !== null || autoReply.masterFlowId !== null || autoReply.response !== null)
+      QuickReply &&
+      (autoReply.promptId !== null ||
+        autoReply.masterFlowId !== null ||
+        autoReply.response !== null ||
+        !!autoReply.productId)
     );
-  }, [QuickReply, autoReply.promptId, autoReply.masterFlowId, autoReply.response]);
+  }, [QuickReply, autoReply.promptId, autoReply.masterFlowId, autoReply.response, autoReply.productId]);
   const handlePermissionShowQuickReply = useMemo(() => {
-    return autoReply.promptId === null && autoReply.masterFlowId === null && autoReply.response === null;
-  }, [QuickReply, autoReply.promptId, autoReply.masterFlowId, autoReply.response]);
+    return (
+      autoReply.promptId === null &&
+      autoReply.masterFlowId === null &&
+      autoReply.response === null &&
+      !autoReply.productId
+    );
+  }, [QuickReply, autoReply.promptId, autoReply.masterFlowId, autoReply.response, autoReply.productId]);
   // Update hashtagList when hashtags change
   useEffect(() => {
     if (hashtags && hashtags.length > 0 && selectedOptions >= 0) {
@@ -3710,6 +3723,21 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
               if (prePostId > 0) return;
             }}
             autoReply={autoReply}
+            setShowProductPopup={() => setShowProductPopup(true)}
+            selectedProduct={selectedProduct}
+          />
+        </Modal>
+        <Modal closePopup={() => setShowProductPopup(false)} classNamePopup={"popup"} showContent={showProductPopup}>
+          <SelectProduct
+            backToAutoreply={() => {
+              setShowProductPopup(false);
+              uiDispatch({ type: "TOGGLE_QUICK_REPLY_POPUP", payload: true });
+            }}
+            removeMask={() => setShowProductPopup(false)}
+            saveSelectProduct={(product) => {
+              setShowProductPopup(false);
+              setSelectedProduct(product);
+            }}
           />
         </Modal>
         <Modal
