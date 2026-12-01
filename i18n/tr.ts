@@ -1793,7 +1793,8 @@ export default {
       "Bu seçeneği etkinleştirerek, kullanıcılar Direct’in tüm özelliklerini yedi dilde (İngilizce, Farsça, Arapça, Fransızca, Rusça, Türkçe ve Almanca) görüntüleyebilir. Sistem gerekli çevirileri akıllı bir şekilde sağlayacaktır.",
     messagesetting_ViewStoreandproducts: "Mağazayı ve Ürünleri Görüntüle",
     messagesetting_ViewStoreandproductsExplain:
-      "Bu seçenekle kullanıcılar, ürün kataloğunuzu liste veya albüm formatında, stok durumu, fiyat ve diğer ayrıntılarla birlikte görüntüleyebilir.",
+      "Mağaza ürünlerini görüntüleme, siparişleri görüntüleme ve siparişleri yönetme.",
+    messagesetting_StoreManagement: "Mağaza Yönetimi",
     messagesetting_Visityourwebsite: "Web Sitesini Görüntüle",
     messagesetting_VisityourwebsiteExplain:
       "Kullanıcılar bu seçenekle web sitenizin adresini ve özetini görüntüleyebilir ve doğrudan erişim sağlayabilir. (Sayfa yükleme hızı çok yüksek olacaktır.)",
@@ -2324,6 +2325,7 @@ export default {
     Storeorder_ITEM: "Ürün",
     Storeorder_PRICE: "Fiyat",
     Storeorder_OrderDATE: "Sipariş Tarihi",
+    Storeorder_BoxNumber: "Kutu No. {{number}}",
     copytrackingcode: "Takip Kodunu Kopyala",
     Storeorder_SentDATE: "Gönderim Tarihi",
     Storeorder_deliverdate: "Teslim Tarihi",

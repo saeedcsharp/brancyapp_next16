@@ -199,7 +199,7 @@ const SpecialPayLoadComp = React.memo(
           explain: t(LanguageKey.messagesetting_ChangeapplicationlanguageExplain),
         },
         [SpecialPayLoad.ViewShop]: {
-          title: t(LanguageKey.messagesetting_ViewStoreandproducts),
+          title: t(LanguageKey.messagesetting_StoreManagement),
           explain: t(LanguageKey.messagesetting_ViewStoreandproductsExplain),
         },
         [SpecialPayLoad.ViewWebsite]: {

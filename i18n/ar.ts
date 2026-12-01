@@ -1701,8 +1701,8 @@ export default {
     messagesetting_ChangeapplicationlanguageExplain:
       "عند تفعيل هذا الخيار، يمكن للمستخدمين عرض جميع ميزات دایرکت بسبع لغات (الإنجليزية، الفارسية، العربية، الفرنسية، الروسية، التركية، والألمانية). سيقوم النظام بترجمة المحتويات تلقائيًا.",
     messagesetting_ViewStoreandproducts: "عرض المنتجات والمتجر",
-    messagesetting_ViewStoreandproductsExplain:
-      "باستخدام هذا الخيار، يمكن للمستخدمين عرض كتالوج منتجاتك في شكل قائمة أو ألبوم، مع تفاصيل مثل التوافر والسعر والمواصفات الأخرى.",
+    messagesetting_ViewStoreandproductsExplain: "عرض منتجات المتجر، وعرض الطلبات، وكذلك إدارة الطلبات.",
+    messagesetting_StoreManagement: "إدارة المتجر",
     messagesetting_Visityourwebsite: "عرض الموقع الإلكتروني",
     messagesetting_VisityourwebsiteExplain:
       "يمكن للمستخدمين عرض عنوان موقعك الإلكتروني وملخصًا عنه، وزيارته مباشرة إذا لزم الأمر. (ستكون سرعة تحميل الصفحة عالية جدًا.)",
@@ -2237,6 +2237,7 @@ export default {
     Storeorder_ITEM: "عنصر",
     Storeorder_PRICE: "السعر",
     Storeorder_OrderDATE: "تاريخ الطلب",
+    Storeorder_BoxNumber: "الصندوق رقم {{number}}",
     copytrackingcode: "نسخ رمز التتبع",
     Storeorder_SentDATE: "تاريخ الإرسال",
     Storeorder_deliverdate: "تاريخ التسليم",

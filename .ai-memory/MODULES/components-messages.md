@@ -189,6 +189,8 @@ The selected Flow action in `popups/editAutoReplyForMedia.tsx` uses the localize
 
 The custom quick-reply response in `popups/editAutoReplyForMedia.tsx` is capped at `MAX_QUICK_REPLY_BYTES` (800 UTF-8 bytes, so Persian letters count as two). The counter shows `getTextByteLength`, and typed input and clipboard paste pass through `truncateTextToBytes`; the `TextArea` has no character-based `maxLength`.
 
+For shopper accounts, `popups/editAutoReplyForMedia.tsx` offers Product only for Feed/Reels posts whose `shopMediaProductType` is `Instance`, and Connect Product for Live, Story, and Feed/Reels posts that are not `Instance` products. `components/page/popup/quickReply.tsx` forwards optional `setShowProductPopup`/`selectedProduct`; `legacy-pages/page/posts/postinfo.tsx` and `createpost.tsx` wire a `SelectProduct` modal like the story pages, and `postinfo.tsx` loads the saved Connect Product via `/api/product/getFullProduct`. In `createpost.tsx` a non-null `productId` counts as a configured auto-reply.
+
 For message-delivery modes, the confirmation-message and must-follow-page options are omitted from the editor and both corresponding save payload flags are forced to `false`; same-comment delivery retains the existing controls and values.
 
 ## Hooks

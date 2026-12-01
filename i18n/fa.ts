@@ -1729,8 +1729,8 @@ export default {
     messagesetting_ChangeapplicationlanguageExplain:
       "با فعال‌سازی این گزینه، کاربران می‌توانند تمامی قابلیت‌های دایرکت را در هفت زبان (انگلیسی، فارسی، عربی، فرانسوی، روسی، ترکی و آلمانی) مشاهده کنند. سیستم به‌طور هوشمند ترجمه‌های لازم را انجام خواهد داد.",
     messagesetting_ViewStoreandproducts: "مشاهده محصولات فروشگاه",
-    messagesetting_ViewStoreandproductsExplain:
-      "با این گزینه، کاربران می‌توانند کاتالوگ محصولات شما را به‌صورت لیستی یا آلبومی، همراه با جزئیاتی مانند موجودی، قیمت و سایر مشخصات مشاهده کنند.",
+    messagesetting_ViewStoreandproductsExplain: "دیدن محصولات فروشگاه، دیدن سفارشات و همچنین مدیریت سفارشات.",
+    messagesetting_StoreManagement: "مدیریت فروشگاه",
     messagesetting_Visityourwebsite: "نمایش وب‌سایت",
     messagesetting_VisityourwebsiteExplain:
       "کاربران می‌توانند از طریق این گزینه آدرس وب‌سایت شما و خلاصه‌ای از آن را مشاهده کرده و در صورت نیاز مستقیماً به آن مراجعه کنند. (سرعت بارگذاری این صفحه بسیار بالا خواهد بود.)",
@@ -2288,6 +2288,7 @@ export default {
     Storeorder_ITEM: "مورد",
     Storeorder_PRICE: "قیمت",
     Storeorder_OrderDATE: "تاریخ سفارش",
+    Storeorder_BoxNumber: "شماره جعبه {{number}}",
     copytrackingcode: "کپی کد رهگیری",
     Storeorder_SentDATE: "تاریخ ارسال",
     Storeorder_deliverdate: "تاریخ تحویل",
@@ -2453,7 +2454,7 @@ export default {
     "Create and manage AI-generated images and videos.":
       "تصاویر و ویدیوهای ایجادشده با هوش مصنوعی را بسازید و مدیریت کنید.",
     Storeproduct_OutOfStandardSize: "خارج از سایز استاندارد",
-    product_box: "کارتن سایز",
+    product_box: "سایز کارتن",
     Product_Availablity: "موجودی",
     Product_maxincart: "حداکثر در سبد",
     Product_originality: "اصالت",

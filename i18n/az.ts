@@ -1723,7 +1723,8 @@ export default {
       "Bu seçimi aktivləşdirdikdə, istifadəçilər Direct funksiyalarını 7 dildə (EN, FA, AR, FR, RU, TR, DE) görə biləcəklər. Sistem lazımi tərcümələri avtomatik təmin edəcək.",
     messagesetting_ViewStoreandproducts: "Mağaza məhsullarını gör",
     messagesetting_ViewStoreandproductsExplain:
-      "İstifadəçilər məhsulları siyahı və ya albom şəklində, mövcudluq, qiymət və digər xüsusiyyətlərlə görə biləcəklər.",
+      "Mağaza məhsullarına baxmaq, sifarişlərə baxmaq və həmçinin sifarişləri idarə etmək.",
+    messagesetting_StoreManagement: "Mağaza İdarəetməsi",
     messagesetting_Visityourwebsite: "Veb-saytı göstər",
     messagesetting_VisityourwebsiteExplain:
       "İstifadəçilər bu seçimi istifadə edərək saytınızı görə və lazım gələrsə birbaşa keçid edə bilərlər. (Səhifə yüksək sürətlə yüklənəcək.)",
@@ -2281,6 +2282,7 @@ export default {
     Storeorder_ITEM: "Məhsul",
     Storeorder_PRICE: "Qiymət",
     Storeorder_OrderDATE: "Sifariş tarixi",
+    Storeorder_BoxNumber: "Qutu № {{number}}",
     copytrackingcode: "İzləmə kodunu kopyala",
     Storeorder_SentDATE: "Göndərilmə tarixi",
     Storeorder_deliverdate: "Çatdırılma tarixi",
