@@ -693,7 +693,7 @@ const Orders = () => {
   const hasFetchedRef = useRef(false);
 
   useEffect(() => {
-    if (session && !hasFetchedRef.current) {
+    if (session && session.user.currentIndex !== -1 && packageStatus(session) && !hasFetchedRef.current) {
       hasFetchedRef.current = true;
       fetchData();
     }
@@ -703,6 +703,7 @@ const Orders = () => {
     if (!session) return;
     if (session.user.currentIndex === -1) {
       router.push("/user");
+      return;
     }
     if (!packageStatus(session)) router.push("/upgrade");
   }, [session?.user.currentIndex, router]);
