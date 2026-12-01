@@ -2141,12 +2141,24 @@ export interface IAutoReplySetting {
     title: string;
     buttonText: string;
   } | null;
+  initialEngagmentTemplate: {
+    isActive: boolean;
+    updateTime: number;
+    ownerId: string;
+    title: string;
+    buttonText: string;
+  } | null;
 }
 
 export interface IMessagePanel {
   language: number;
   robotReply: boolean;
   followTemplate: {
+    isActive: boolean;
+    title: string;
+    content: string;
+  };
+  initialEngagementTemplate: {
     isActive: boolean;
     title: string;
     content: string;
@@ -3142,7 +3154,7 @@ export interface IStoryVideoInfo {
     uploadImageUrl: string | null;
     imageUri: string | null;
   } | null;
-  automaticDirectReply: IMediaUpdateAutoReply | null;
+  automaticMediaReply: IMediaUpdateAutoReply | null;
 }
 
 export interface IPreStory {
@@ -4661,6 +4673,7 @@ export interface IProduct_Media extends IUploadMedia {
   suggestedIndex?: number;
   isUploading: boolean;
   uploadProgress: number;
+  isCover?: boolean;
 }
 
 export interface IUploadMedia {
@@ -4682,6 +4695,7 @@ export interface IMediaInstanceInfo extends IMeidaInstance {
   uploadMedia: IUploadMedia | null;
   isUploading?: boolean;
   uploadProgress?: number;
+  isCover?: boolean;
 }
 
 export interface ICustomeMediaInstance {
