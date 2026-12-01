@@ -1834,7 +1834,8 @@ export default {
       "En activant cette option, les utilisateurs peuvent afficher toutes les fonctionnalités de Direct en sept langues (anglais, persan, arabe, français, russe, turc et allemand). Le système effectuera les traductions nécessaires de manière intelligente.",
     messagesetting_ViewStoreandproducts: "Voir la Boutique et les Produits",
     messagesetting_ViewStoreandproductsExplain:
-      "Avec cette option, les utilisateurs peuvent consulter votre catalogue de produits sous forme de liste ou d’album, avec des détails tels que la disponibilité, le prix et d’autres spécifications.",
+      "Voir les produits de la boutique, consulter les commandes et gérer les commandes.",
+    messagesetting_StoreManagement: "Gestion de la Boutique",
     messagesetting_Visityourwebsite: "Afficher le Site Web",
     messagesetting_VisityourwebsiteExplain:
       "Les utilisateurs peuvent voir l'adresse de votre site Web et un bref résumé, et y accéder directement si nécessaire. (La vitesse de chargement de la page sera très rapide.)",

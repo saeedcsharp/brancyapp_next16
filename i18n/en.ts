@@ -1761,8 +1761,8 @@ export default {
     messagesetting_ChangeapplicationlanguageExplain:
       "By enabling this option, users can view all Direct features in seven languages (English, Persian, Arabic, French, Russian, Turkish, and German). The system will intelligently handle the necessary translations.",
     messagesetting_ViewStoreandproducts: "View Store Products",
-    messagesetting_ViewStoreandproductsExplain:
-      "With this option, users can view your product catalog as a list or album, along with details such as stock, price, and other specifications.",
+    messagesetting_ViewStoreandproductsExplain: "View store products, view orders, and manage orders.",
+    messagesetting_StoreManagement: "Store Management",
     messagesetting_Visityourwebsite: "Visit Website",
     messagesetting_VisityourwebsiteExplain:
       "Users can use this option to see your website address and a summary of it, and if needed, directly visit the site. (The loading speed of this page will be very fast.)",

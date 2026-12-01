@@ -1591,6 +1591,7 @@ export enum LanguageKey {
   messagesetting_ChangeapplicationlanguageExplain = "messagesetting_ChangeapplicationlanguageExplain",
   messagesetting_ViewStoreandproducts = "messagesetting_ViewStoreandproducts",
   messagesetting_ViewStoreandproductsExplain = "messagesetting_ViewStoreandproductsExplain",
+  messagesetting_StoreManagement = "messagesetting_StoreManagement",
   messagesetting_Visityourwebsite = "messagesetting_Visityourwebsite",
   messagesetting_VisityourwebsiteExplain = "messagesetting_VisityourwebsiteExplain",
   messagesetting_Viewuserrolesandpermissions = "messagesetting_Viewuserrolesandpermissions",

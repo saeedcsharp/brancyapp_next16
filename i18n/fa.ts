@@ -1729,8 +1729,8 @@ export default {
     messagesetting_ChangeapplicationlanguageExplain:
       "با فعال‌سازی این گزینه، کاربران می‌توانند تمامی قابلیت‌های دایرکت را در هفت زبان (انگلیسی، فارسی، عربی، فرانسوی، روسی، ترکی و آلمانی) مشاهده کنند. سیستم به‌طور هوشمند ترجمه‌های لازم را انجام خواهد داد.",
     messagesetting_ViewStoreandproducts: "مشاهده محصولات فروشگاه",
-    messagesetting_ViewStoreandproductsExplain:
-      "با این گزینه، کاربران می‌توانند کاتالوگ محصولات شما را به‌صورت لیستی یا آلبومی، همراه با جزئیاتی مانند موجودی، قیمت و سایر مشخصات مشاهده کنند.",
+    messagesetting_ViewStoreandproductsExplain: "دیدن محصولات فروشگاه، دیدن سفارشات و همچنین مدیریت سفارشات.",
+    messagesetting_StoreManagement: "مدیریت فروشگاه",
     messagesetting_Visityourwebsite: "نمایش وب‌سایت",
     messagesetting_VisityourwebsiteExplain:
       "کاربران می‌توانند از طریق این گزینه آدرس وب‌سایت شما و خلاصه‌ای از آن را مشاهده کرده و در صورت نیاز مستقیماً به آن مراجعه کنند. (سرعت بارگذاری این صفحه بسیار بالا خواهد بود.)",
