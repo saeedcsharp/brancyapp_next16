@@ -2237,6 +2237,7 @@ export default {
     Storeorder_ITEM: "عنصر",
     Storeorder_PRICE: "السعر",
     Storeorder_OrderDATE: "تاريخ الطلب",
+    Storeorder_BoxNumber: "الصندوق رقم {{number}}",
     copytrackingcode: "نسخ رمز التتبع",
     Storeorder_SentDATE: "تاريخ الإرسال",
     Storeorder_deliverdate: "تاريخ التسليم",

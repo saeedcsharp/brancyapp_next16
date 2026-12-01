@@ -2354,6 +2354,7 @@ export default {
     Storeorder_ITEM: "Товар",
     Storeorder_PRICE: "Цена",
     Storeorder_OrderDATE: "Дата Заказа",
+    Storeorder_BoxNumber: "Коробка № {{number}}",
     copytrackingcode: "Копировать код отслеживания",
     Storeorder_SentDATE: "Дата Отправки",
     Storeorder_deliverdate: "Дата Доставки",

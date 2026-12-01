@@ -2282,6 +2282,7 @@ export default {
     Storeorder_ITEM: "Məhsul",
     Storeorder_PRICE: "Qiymət",
     Storeorder_OrderDATE: "Sifariş tarixi",
+    Storeorder_BoxNumber: "Qutu № {{number}}",
     copytrackingcode: "İzləmə kodunu kopyala",
     Storeorder_SentDATE: "Göndərilmə tarixi",
     Storeorder_deliverdate: "Çatdırılma tarixi",

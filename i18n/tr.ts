@@ -2325,6 +2325,7 @@ export default {
     Storeorder_ITEM: "Ürün",
     Storeorder_PRICE: "Fiyat",
     Storeorder_OrderDATE: "Sipariş Tarihi",
+    Storeorder_BoxNumber: "Kutu No. {{number}}",
     copytrackingcode: "Takip Kodunu Kopyala",
     Storeorder_SentDATE: "Gönderim Tarihi",
     Storeorder_deliverdate: "Teslim Tarihi",

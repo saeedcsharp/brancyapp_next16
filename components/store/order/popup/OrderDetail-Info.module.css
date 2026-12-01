@@ -1,0 +1,242 @@
+.root {
+  flex-shrink: 0;
+}
+.partyCard {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-10);
+  padding: var(--padding-10) var(--padding-12);
+  border-radius: var(--br15);
+  background-color: var(--color-gray10);
+}
+.partyPhone {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-5);
+  padding: var(--padding-5) var(--padding-10);
+  border-radius: var(--br50);
+  background-color: var(--color-white);
+  color: var(--text-h1);
+  font-size: var(--font-14);
+  font-weight: var(--weight-500);
+}
+.sections {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-10);
+  width: 100%;
+}
+.section {
+  flex-shrink: 0;
+  width: 100%;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br15);
+  background-color: var(--color-white);
+  transition: var(--transition2);
+}
+.section[open] {
+  border-color: var(--color-dark-blue30);
+}
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-10);
+  padding: var(--padding-10) var(--padding-12);
+  border-radius: var(--br15);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: var(--transition2);
+}
+.sectionHeader::-webkit-details-marker {
+  display: none;
+}
+.sectionHeader:hover {
+  background-color: var(--color-gray10);
+}
+.sectionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--br10);
+  background-color: var(--color-dark-blue10);
+}
+.sectionIcon > svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-dark-blue);
+}
+.sectionTitle {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-h1);
+  font-size: var(--font-14);
+  font-weight: var(--weight-600);
+}
+.chevron {
+  color: var(--text-h2);
+  transition: var(--transition2);
+}
+.section[open] .chevron {
+  transform: rotate(180deg);
+}
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-10);
+  padding: var(--padding-5) var(--padding-12) var(--padding-12);
+  animation: var(--fadeIn3);
+}
+.tagList {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--gap-8);
+  width: 100%;
+}
+.tag {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--gap-5);
+  max-width: 100%;
+  padding: var(--padding-5) var(--padding-8);
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  background-color: var(--color-gray10);
+  color: var(--text-h1);
+  font-size: var(--font-14);
+  font-weight: var(--weight-500);
+}
+.tagWide {
+  width: 100%;
+  align-items: flex-start;
+}
+.tagLabel {
+  flex-shrink: 0;
+  color: var(--text-h2);
+  font-size: var(--font-14);
+  font-weight: var(--weight-400);
+}
+.tagValue {
+  min-width: 0;
+  color: var(--text-h1);
+  font-size: var(--font-14);
+  font-weight: var(--weight-500);
+  overflow-wrap: anywhere;
+}
+.tagWide > .tagValue {
+  flex: 1;
+}
+.copyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 4px;
+  border: none;
+  border-radius: var(--br8);
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition2);
+}
+.copyButton:hover {
+  background-color: var(--color-gray30);
+}
+.chip {
+  padding: 2px var(--padding-8);
+  border-radius: var(--br50);
+  background-color: var(--color-gray10);
+  color: var(--text-h2);
+  font-size: var(--font-12);
+  font-weight: var(--weight-500);
+}
+.mapLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-5);
+  padding: var(--padding-8);
+  border-radius: var(--br10);
+  border: 1px dashed var(--color-dark-blue60);
+  color: var(--color-dark-blue);
+  font-size: var(--font-14);
+  font-weight: var(--weight-500);
+  text-decoration: none;
+  transition: var(--transition2);
+}
+.mapLink:hover {
+  background-color: var(--color-dark-blue10);
+}
+.mapLink > svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-dark-blue);
+}
+.coupon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-10);
+  padding: var(--padding-10) var(--padding-12);
+  border: 1px dashed var(--color-dark-blue60);
+  border-radius: var(--br10);
+  background-color: var(--color-dark-blue10);
+  color: var(--color-dark-blue);
+  font-size: var(--font-16);
+  letter-spacing: 1px;
+}
+.bill {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br10);
+}
+.billRow,
+.billTotal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-8);
+  padding: var(--padding-10) var(--padding-12);
+}
+.billRow + .billRow,
+.billRow + .billTotal {
+  border-top: 1px dashed var(--color-gray30);
+}
+.billTotal {
+  border-radius: 0 0 var(--br10) var(--br10);
+  background-color: var(--color-gray10);
+  color: var(--text-h1);
+  font-size: var(--font-14);
+}
+.subInvoiceInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gap-8);
+  min-width: 0;
+}
+.subInvoiceInfo > strong {
+  color: var(--text-h1);
+  font-size: var(--font-14);
+  font-weight: var(--weight-500);
+}
+
+@media (max-width: 480px) {
+  .tag,
+  .tagLabel,
+  .tagValue,
+  .sectionTitle {
+    font-size: var(--font-12);
+  }
+}

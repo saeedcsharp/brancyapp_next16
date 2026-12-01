@@ -2288,6 +2288,7 @@ export default {
     Storeorder_ITEM: "مورد",
     Storeorder_PRICE: "قیمت",
     Storeorder_OrderDATE: "تاریخ سفارش",
+    Storeorder_BoxNumber: "شماره جعبه {{number}}",
     copytrackingcode: "کپی کد رهگیری",
     Storeorder_SentDATE: "تاریخ ارسال",
     Storeorder_deliverdate: "تاریخ تحویل",
@@ -2453,7 +2454,7 @@ export default {
     "Create and manage AI-generated images and videos.":
       "تصاویر و ویدیوهای ایجادشده با هوش مصنوعی را بسازید و مدیریت کنید.",
     Storeproduct_OutOfStandardSize: "خارج از سایز استاندارد",
-    product_box: "کارتن سایز",
+    product_box: "سایز کارتن",
     Product_Availablity: "موجودی",
     Product_maxincart: "حداکثر در سبد",
     Product_originality: "اصالت",

@@ -2403,6 +2403,7 @@ export default {
     Storeorder_ITEM: "Article",
     Storeorder_PRICE: "Prix",
     Storeorder_OrderDATE: "Date de Commande",
+    Storeorder_BoxNumber: "Boîte n° {{number}}",
     copytrackingcode: "Copier le Code de Suivi",
     Storeorder_SentDATE: "Date d'Envoi",
     Storeorder_deliverdate: "Date de Livraison",

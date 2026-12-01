@@ -1260,6 +1260,7 @@ export enum LanguageKey {
   Storeorder_ITEM = "Storeorder_ITEM",
   Storeorder_PRICE = "Storeorder_PRICE",
   Storeorder_OrderDATE = "Storeorder_OrderDATE",
+  Storeorder_BoxNumber = "Storeorder_BoxNumber",
   copytrackingcode = "copytrackingcode",
   Storeorder_SentDATE = "Storeorder_SentDATE",
   Storeorder_DELIVERY = "Storeorder_DELIVERY",

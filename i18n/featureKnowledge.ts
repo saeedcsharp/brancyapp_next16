@@ -147,7 +147,7 @@ const recordsEn = {
   parcelTracking: {
     title: "Parcel tracking and order detail",
     description:
-      "Open a seller order to view its full detail and the parcel-log timeline returned by the shipment information endpoint.",
+      "Open a seller order to view its full detail (order summary, delivery address with map link, coupon code, invoice with sub-invoice breakdown, and box dimensions) and the parcel-log timeline returned by the shipment information endpoint.",
   },
   buyerDiscovery: {
     title: "Buyer business discovery",

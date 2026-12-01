@@ -2386,6 +2386,7 @@ export default {
     Storeorder_ITEM: "Artikel",
     Storeorder_PRICE: "Preis",
     Storeorder_OrderDATE: "Bestelldatum",
+    Storeorder_BoxNumber: "Karton Nr. {{number}}",
     copytrackingcode: "Sendungsverfolgungscode kopieren",
     Storeorder_SentDATE: "Versanddatum",
     Storeorder_deliverdate: "Lieferdatum",

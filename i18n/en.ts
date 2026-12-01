@@ -2328,6 +2328,7 @@ export default {
     Storeorder_ITEM: "Item",
     Storeorder_PRICE: "Price",
     Storeorder_OrderDATE: "Order Date",
+    Storeorder_BoxNumber: "Box No. {{number}}",
     copytrackingcode: "Copy Tracking Code",
     Storeorder_SentDATE: "Sent Date",
     Storeorder_deliverdate: "Deliver Date",
