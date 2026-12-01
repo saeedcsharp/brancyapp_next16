@@ -18,33 +18,32 @@ function Messages() {
   });
   if (session && session!.user.currentIndex > -1) router.push("/");
   return (
-    session?.user.currentIndex === -1 && (
-      <>
-        {/* head for SEO */}
-        <Head>
-          {" "}
-          <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
-          <title>Bran.cy ▸ {t(LanguageKey.navbar_Ticket)}</title>
-          <meta name="description" content="Advanced Instagram post management tool" />
-          <meta name="theme-color"></meta>
-          <meta
-            name="keywords"
-            content="instagram, manage, tools, Brancy,post create , story create , Lottery , insight , Graph , like , share, comment , view , tag , hashtag , "
-          />
-          <meta name="robots" content="index, follow" />
-          <link rel="canonical" href="https://www.Brancy.app/page/posts" />
-          {/* Add other meta tags as needed */}
-        </Head>
-        {/* head for SEO */}
-        <main>
-          <div className={styles.header}>
-            <div className="title">{t(LanguageKey.userpanel_TicketSupport)}</div>
-            <div className="title">{t(LanguageKey.userpanel_TicketSupportExplain)}</div>
-          </div>
-          <UserPanelDirectInbox />
-        </main>
-      </>
-    )
+    // session?.user.currentIndex === -1 &&
+    <>
+      {/* head for SEO */}
+      <Head>
+        {" "}
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+        <title>Bran.cy ▸ {t(LanguageKey.navbar_Ticket)}</title>
+        <meta name="description" content="Advanced Instagram post management tool" />
+        <meta name="theme-color"></meta>
+        <meta
+          name="keywords"
+          content="instagram, manage, tools, Brancy,post create , story create , Lottery , insight , Graph , like , share, comment , view , tag , hashtag , "
+        />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://www.Brancy.app/page/posts" />
+        {/* Add other meta tags as needed */}
+      </Head>
+      {/* head for SEO */}
+      <main>
+        <div className={styles.header}>
+          <div className="title">{t(LanguageKey.userpanel_TicketSupport)}</div>
+          <div className="title">{t(LanguageKey.userpanel_TicketSupportExplain)}</div>
+        </div>
+        <UserPanelDirectInbox />
+      </main>
+    </>
   );
 }
 

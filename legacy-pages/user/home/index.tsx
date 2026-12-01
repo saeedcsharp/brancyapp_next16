@@ -206,282 +206,277 @@ function Markets() {
     updateMessage();
     return () => clearTimeout(timeoutId);
   }, [isNewUser, t, userInfo?.fullName]);
-  useEffect(() => {
-    if (session && session.user.currentIndex > -1) router.replace("/");
-  }, [router, session]);
+  // useEffect(() => {
+  //   if (session && session.user.currentIndex > -1) router.replace("/");
+  // }, [router, session]);
   return (
-    session?.user.currentIndex === -1 && (
-      <>
-        {/* head for SEO */}
-        <Head>
-          {" "}
-          <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
-          <title>Bran.cy ▸ {t(LanguageKey.Dashboard)}</title>
-          <meta name="description" content="Advanced Instagram post management tool" />
-          <meta name="theme-color"></meta>
-          <meta
-            name="keywords"
-            content="instagram, manage, tools, Brancy,post create , story create , Lottery , insight , Graph , like , share, comment , view , tag , hashtag , "
-          />
-          <meta name="robots" content="index, follow" />
-          <link rel="canonical" href="https://www.Brancy.app" />
-          {/* Add other meta tags as needed */}
-        </Head>
-        {/* head for SEO */}
-        <main id="mainContent">
-          <header className={styles.header} role="banner">
-            <span>{t(LanguageKey.welcomeToBrancy)}</span>
-            {greetingMessage && <span>{greetingMessage}</span>}
-          </header>
-          <section className={styles.pinContainer}>
-            {loading && <Loading />}
-            {!loading && (
-              <>
-                {" "}
-                <div className={styles.dashboard}>
-                  <div className={styles.content}>
-                    <div className={styles.status}>
-                      <div className={styles.profile}>
-                        <div className="instagramprofile" role="contentinfo">
-                          <img
-                            loading="lazy"
-                            decoding="async"
-                            className="instagramimage"
-                            alt="Instagram profile"
-                            src={userInfo ? baseMediaUrl + userInfo.profileUrl : "/no-profile.svg"}
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = "/no-profile.svg";
-                            }}
-                          />
-                          <div className={styles.instagramprofile}>
-                            {userInfo?.fullName && <div className={styles.instagramname}>{userInfo?.fullName}</div>}
-                            <div className="instagramid">
-                              {userInfo !== undefined && userInfo?.username ? `@${userInfo?.username}` : ""}{" "}
-                              <span className="IDgray">
-                                ID:{" "}
-                                {Array.isArray(session?.user.instagramerIds)
-                                  ? session?.user.instagramerIds.join(", ")
-                                  : (session?.user.instagramerIds ?? "N/A")}
-                              </span>
-                            </div>
-                            <div className="explain translate">+{userInfo?.phoneNumber}</div>
+    // session?.user.currentIndex === -1 &&
+    <>
+      {/* head for SEO */}
+      <Head>
+        {" "}
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+        <title>Bran.cy ▸ {t(LanguageKey.Dashboard)}</title>
+        <meta name="description" content="Advanced Instagram post management tool" />
+        <meta name="theme-color"></meta>
+        <meta
+          name="keywords"
+          content="instagram, manage, tools, Brancy,post create , story create , Lottery , insight , Graph , like , share, comment , view , tag , hashtag , "
+        />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://www.Brancy.app" />
+        {/* Add other meta tags as needed */}
+      </Head>
+      {/* head for SEO */}
+      <main id="mainContent">
+        <header className={styles.header} role="banner">
+          <span>{t(LanguageKey.welcomeToBrancy)}</span>
+          {greetingMessage && <span>{greetingMessage}</span>}
+        </header>
+        <section className={styles.pinContainer}>
+          {loading && <Loading />}
+          {!loading && (
+            <>
+              {" "}
+              <div className={styles.dashboard}>
+                <div className={styles.content}>
+                  <div className={styles.status}>
+                    <div className={styles.profile}>
+                      <div className="instagramprofile" role="contentinfo">
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          className="instagramimage"
+                          alt="Instagram profile"
+                          src={userInfo ? baseMediaUrl + userInfo.profileUrl : "/no-profile.svg"}
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = "/no-profile.svg";
+                          }}
+                        />
+                        <div className={styles.instagramprofile}>
+                          {userInfo?.fullName && <div className={styles.instagramname}>{userInfo?.fullName}</div>}
+                          <div className="instagramid">
+                            {userInfo !== undefined && userInfo?.username ? `@${userInfo?.username}` : ""}{" "}
+                            <span className="IDgray">
+                              ID:{" "}
+                              {Array.isArray(session?.user.instagramerIds)
+                                ? session?.user.instagramerIds.join(", ")
+                                : (session?.user.instagramerIds ?? "N/A")}
+                            </span>
                           </div>
+                          <div className="explain translate">+{userInfo?.phoneNumber}</div>
                         </div>
                       </div>
-                      <div className={styles.quickmenu}>
-                        <div className={styles.path}></div>
-                        <div className="explain">{t(LanguageKey.userpanel_yourorders)}</div>
-                        <Slider className={styles.swiper} freeMode spaceBetween={5} navigation={false}>
-                          {orderSteps.map((step, index) => (
-                            <button type="button" key={index} className={styles.orderstep} onClick={step.onClick}>
-                              {step.icon}
-                              <div className="headerandinput">
-                                <span className={styles.step}>{t(step.label)}</span>
-                                <div className="title">{step.count}</div>
-                              </div>
-                            </button>
-                          ))}
-                        </Slider>
-                      </div>
                     </div>
-                    <div className={styles.savedItems}>
-                      <div className="explain">{t(LanguageKey.userpanel_SavedProducts)}</div>
-                      {saved.items.length > 0 ? (
-                        <Slider className={styles.swiper} freeMode spaceBetween={15} navigation={false}>
-                          {saved.items.map((saved, index) => (
-                            <button
-                              type="button"
-                              key={index}
-                              className={styles.saved}
-                              onClick={() => {
-                                router.push(
-                                  `/user/business/shop/${saved.businessProfile.instagramerId}/product/${saved.product?.favoriteCardCount?.productId}`,
-                                );
-                              }}>
-                              <img
-                                loading="lazy"
-                                decoding="async"
-                                title={`ℹ️ ${saved.product?.shortProduct.title}`}
-                                src={
-                                  saved.product?.shortProduct.thumbnailMediaUrl
-                                    ? baseMediaUrl + saved.product.shortProduct.thumbnailMediaUrl
-                                    : "/no-profile.svg"
-                                }
-                                alt={saved.product?.shortProduct.title ?? undefined}
-                              />
-                              <div className={styles.productdetail}>
-                                <div className="headerandinput">
-                                  <div className="title" style={{ fontSize: "var(--font-14)" }}>
-                                    {saved.product?.shortProduct.title}
-                                  </div>
-
-                                  <span className={styles.step}>
-                                    {saved.product?.shortProduct.priceType !== undefined && (
-                                      <PriceFormater
-                                        pricetype={saved.product.shortProduct.priceType}
-                                        fee={
-                                          saved.product?.shortProduct.minDiscountPrice ??
-                                          saved.product?.shortProduct.maxPrice ??
-                                          0
-                                        }
-                                        className={PriceFormaterClassName.PostPrice}
-                                      />
-                                    )}
-                                  </span>
+                    <div className={styles.quickmenu}>
+                      <div className={styles.path}></div>
+                      <div className="explain">{t(LanguageKey.userpanel_yourorders)}</div>
+                      <Slider className={styles.swiper} freeMode spaceBetween={5} navigation={false}>
+                        {orderSteps.map((step, index) => (
+                          <button type="button" key={index} className={styles.orderstep} onClick={step.onClick}>
+                            {step.icon}
+                            <div className="headerandinput">
+                              <span className={styles.step}>{t(step.label)}</span>
+                              <div className="title">{step.count}</div>
+                            </div>
+                          </button>
+                        ))}
+                      </Slider>
+                    </div>
+                  </div>
+                  <div className={styles.savedItems}>
+                    <div className="explain">{t(LanguageKey.userpanel_SavedProducts)}</div>
+                    {saved.items.length > 0 ? (
+                      <Slider className={styles.swiper} freeMode spaceBetween={15} navigation={false}>
+                        {saved.items.map((saved, index) => (
+                          <button
+                            type="button"
+                            key={index}
+                            className={styles.saved}
+                            onClick={() => {
+                              router.push(
+                                `/user/business/shop/${saved.businessProfile.instagramerId}/product/${saved.product?.favoriteCardCount?.productId}`,
+                              );
+                            }}>
+                            <img
+                              loading="lazy"
+                              decoding="async"
+                              title={`ℹ️ ${saved.product?.shortProduct.title}`}
+                              src={
+                                saved.product?.shortProduct.thumbnailMediaUrl
+                                  ? baseMediaUrl + saved.product.shortProduct.thumbnailMediaUrl
+                                  : "/no-profile.svg"
+                              }
+                              alt={saved.product?.shortProduct.title ?? undefined}
+                            />
+                            <div className={styles.productdetail}>
+                              <div className="headerandinput">
+                                <div className="title" style={{ fontSize: "var(--font-14)" }}>
+                                  {saved.product?.shortProduct.title}
                                 </div>
-                                <div className={styles.store}>
-                                  <img
-                                    loading="lazy"
-                                    decoding="async"
-                                    className={styles.storepicture}
-                                    title={""}
-                                    src={baseMediaUrl + saved.businessProfile.profileUrl}
-                                    alt={"Store"}
-                                  />
-                                  <div className="explain">{saved.businessProfile.username}</div>
-                                  {/* {saved.shopInfo.fullName && (
+
+                                <span className={styles.step}>
+                                  {saved.product?.shortProduct.priceType !== undefined && (
+                                    <PriceFormater
+                                      pricetype={saved.product.shortProduct.priceType}
+                                      fee={
+                                        saved.product?.shortProduct.minDiscountPrice ??
+                                        saved.product?.shortProduct.maxPrice ??
+                                        0
+                                      }
+                                      className={PriceFormaterClassName.PostPrice}
+                                    />
+                                  )}
+                                </span>
+                              </div>
+                              <div className={styles.store}>
+                                <img
+                                  loading="lazy"
+                                  decoding="async"
+                                  className={styles.storepicture}
+                                  title={""}
+                                  src={baseMediaUrl + saved.businessProfile.profileUrl}
+                                  alt={"Store"}
+                                />
+                                <div className="explain">{saved.businessProfile.username}</div>
+                                {/* {saved.shopInfo.fullName && (
                                     <div className="explain">
                                       {saved.shopInfo.fullName}
                                     </div>
                                   )} */}
-                                </div>
                               </div>
-                            </button>
-                          ))}
-                        </Slider>
-                      ) : (
-                        <div className={styles.emptySwiper}>{t(LanguageKey.userpanel_NoSavedProducts)}</div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className={styles.explore}>
-                    <div className={styles.exploreheaderparent}>
-                      <div className={styles.exploreHeader}>
-                        <div className="title">{t(LanguageKey.userpanel_Startexplore)}</div>
-                        <div className={styles.gradientText}>{t(LanguageKey.userpanel_Startexploreexplain)}</div>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label={t(LanguageKey.userpanel_Startexplore)}
-                        onClick={() => {
-                          router.push("/user/business");
-                        }}
-                        className={styles.uiverse}>
-                        <div className={styles.wrapper}>
-                          {[...Array(5)].map((_, index) => (
-                            <div key={index} className={styles[`circle${index + 1}`]} />
-                          ))}
-                          <svg
-                            width="24"
-                            height="20"
-                            viewBox="0 0 24 20"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path
-                              d="M23 10H2m12-9s9 5 9 9-9 8-9 8"
-                              stroke="#fff"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </div>
-                      </button>
-                    </div>
-                    <Slider className={styles.swiper} freeMode spaceBetween={10} navigation={false}>
-                      {explore.map((explore, index) => (
-                        <button
-                          type="button"
-                          key={index}
-                          className={styles.exploreitem}
-                          onClick={() => router.push(`/user/business/shop/${explore.instagramerId}`)}>
-                          <img
-                            loading="lazy"
-                            decoding="async"
-                            style={{
-                              aspectRatio: "1/1",
-                              height: "150px",
-                              width: "150px",
-                              borderRadius: "var(--br15)",
-                              objectFit: "cover",
-                              display: "block",
-                            }}
-                            title={`ℹ️ ${explore.username}`}
-                            src={explore.bannerUrl ? baseMediaUrl + explore.bannerUrl : "/no-profile.svg"}
-                            alt={explore.username}
-                          />
-                          <div className={styles.productdetail}>
-                            <div className={styles.store}>
-                              <img
-                                loading="lazy"
-                                decoding="async"
-                                className={styles.storepicture}
-                                title={""}
-                                src={baseMediaUrl + explore.profileUrl}
-                                alt={"Store"}
-                                style={{ border: "1.5px solid var(--color-gray30)" }}
-                              />
-                              {explore.fullName && (
-                                <div
-                                  className="title"
-                                  style={{
-                                    overflow: "hidden",
-                                    textOverflow: "ellipsis",
-                                    whiteSpace: "nowrap",
-                                    maxWidth: "110px",
-                                    fontSize: "13px",
-                                    fontWeight: 600,
-                                  }}>
-                                  {explore.fullName}
-                                </div>
-                              )}
                             </div>
-                            {explore.fullShop?.shortShop.productCount != null && (
-                              <span
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  gap: "4px",
-                                  fontSize: "11px",
-                                  fontWeight: 600,
-                                  color: "var(--text-h2)",
-                                  background: "var(--color-gray10)",
-                                  borderRadius: "20px",
-                                  padding: "3px 10px",
-                                  alignSelf: "center",
-                                  whiteSpace: "nowrap",
-                                }}>
-                                {explore.fullShop.shortShop.productCount} {t(LanguageKey.navbar_Products)}
-                              </span>
-                            )}
-                          </div>
-                        </button>
-                      ))}
-                    </Slider>
+                          </button>
+                        ))}
+                      </Slider>
+                    ) : (
+                      <div className={styles.emptySwiper}>{t(LanguageKey.userpanel_NoSavedProducts)}</div>
+                    )}
                   </div>
                 </div>
-                <aside className={styles.upgradeBox} aria-label="Upgrade Options">
-                  <div className={styles.upgradeBoxsvg} />
 
-                  <span className={styles.upgradespan}>{t(LanguageKey.userpanel_UseInstagram)}</span>
-                  <div className={styles.upgradeflex}>
-                    <Link href={"/user/instagramerLogin"} className={`${styles.upgradebtn} translate`}>
-                      {Array.from({ length: 6 }).map((_, i) => (
-                        <div key={i} className={`${styles.hover} ${styles[`bt${i + 1}`]}`}></div>
-                      ))}
-                      <button className={styles.button} style={{ color: "var(--color-firoze)" }}>
-                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+                <div className={styles.explore}>
+                  <div className={styles.exploreheaderparent}>
+                    <div className={styles.exploreHeader}>
+                      <div className="title">{t(LanguageKey.userpanel_Startexplore)}</div>
+                      <div className={styles.gradientText}>{t(LanguageKey.userpanel_Startexploreexplain)}</div>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={t(LanguageKey.userpanel_Startexplore)}
+                      onClick={() => {
+                        router.push("/user/business");
+                      }}
+                      className={styles.uiverse}>
+                      <div className={styles.wrapper}>
+                        {[...Array(5)].map((_, index) => (
+                          <div key={index} className={styles[`circle${index + 1}`]} />
+                        ))}
+                        <svg width="24" height="20" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path
-                            d="M47 29a22 22 0 0 1-16-16l-1-3-1 3a22 22 0 0 1-16 16l-3 1 3 1a22 22 0 0 1 16 16l1 3 1-3a22 22 0 0 1 16-16l3-1z"
-                            fill="var(--color-firoze)"
+                            d="M23 10H2m12-9s9 5 9 9-9 8-9 8"
+                            stroke="#fff"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
                           />
                         </svg>
-                        {t(LanguageKey.userpanel_FreeProPanel)}
+                      </div>
+                    </button>
+                  </div>
+                  <Slider className={styles.swiper} freeMode spaceBetween={10} navigation={false}>
+                    {explore.map((explore, index) => (
+                      <button
+                        type="button"
+                        key={index}
+                        className={styles.exploreitem}
+                        onClick={() => router.push(`/user/business/shop/${explore.instagramerId}`)}>
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          style={{
+                            aspectRatio: "1/1",
+                            height: "150px",
+                            width: "150px",
+                            borderRadius: "var(--br15)",
+                            objectFit: "cover",
+                            display: "block",
+                          }}
+                          title={`ℹ️ ${explore.username}`}
+                          src={explore.bannerUrl ? baseMediaUrl + explore.bannerUrl : "/no-profile.svg"}
+                          alt={explore.username}
+                        />
+                        <div className={styles.productdetail}>
+                          <div className={styles.store}>
+                            <img
+                              loading="lazy"
+                              decoding="async"
+                              className={styles.storepicture}
+                              title={""}
+                              src={baseMediaUrl + explore.profileUrl}
+                              alt={"Store"}
+                              style={{ border: "1.5px solid var(--color-gray30)" }}
+                            />
+                            {explore.fullName && (
+                              <div
+                                className="title"
+                                style={{
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                  maxWidth: "110px",
+                                  fontSize: "13px",
+                                  fontWeight: 600,
+                                }}>
+                                {explore.fullName}
+                              </div>
+                            )}
+                          </div>
+                          {explore.fullShop?.shortShop.productCount != null && (
+                            <span
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "4px",
+                                fontSize: "11px",
+                                fontWeight: 600,
+                                color: "var(--text-h2)",
+                                background: "var(--color-gray10)",
+                                borderRadius: "20px",
+                                padding: "3px 10px",
+                                alignSelf: "center",
+                                whiteSpace: "nowrap",
+                              }}>
+                              {explore.fullShop.shortShop.productCount} {t(LanguageKey.navbar_Products)}
+                            </span>
+                          )}
+                        </div>
                       </button>
-                    </Link>
+                    ))}
+                  </Slider>
+                </div>
+              </div>
+              <aside className={styles.upgradeBox} aria-label="Upgrade Options">
+                <div className={styles.upgradeBoxsvg} />
 
-                    {/* <div className={`${styles.upgradebtn} translate`}>
+                <span className={styles.upgradespan}>{t(LanguageKey.userpanel_UseInstagram)}</span>
+                <div className={styles.upgradeflex}>
+                  <Link href={"/user/instagramerLogin"} className={`${styles.upgradebtn} translate`}>
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <div key={i} className={`${styles.hover} ${styles[`bt${i + 1}`]}`}></div>
+                    ))}
+                    <button className={styles.button} style={{ color: "var(--color-firoze)" }}>
+                      <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+                        <path
+                          d="M47 29a22 22 0 0 1-16-16l-1-3-1 3a22 22 0 0 1-16 16l-3 1 3 1a22 22 0 0 1 16 16l1 3 1-3a22 22 0 0 1 16-16l3-1z"
+                          fill="var(--color-firoze)"
+                        />
+                      </svg>
+                      {t(LanguageKey.userpanel_FreeProPanel)}
+                    </button>
+                  </Link>
+
+                  {/* <div className={`${styles.upgradebtn} translate`}>
                   {Array.from({ length: 6 }).map((_, i) => (
                     <div
                       key={i}
@@ -506,24 +501,23 @@ function Markets() {
                     {t(LanguageKey.userpanel_Premiumaccount)}
                   </button>
                 </div> */}
-                  </div>
-                  <div className={styles.freeexplain}>
-                    <span>{t(LanguageKey.userpanel_daysFreePremium)} </span>
-                    <span>{t(LanguageKey.userpanel_LimitedOffer)}</span>
-                  </div>
+                </div>
+                <div className={styles.freeexplain}>
+                  <span>{t(LanguageKey.userpanel_daysFreePremium)} </span>
+                  <span>{t(LanguageKey.userpanel_LimitedOffer)}</span>
+                </div>
 
-                  <div className={`${styles.space} translate`}>
-                    {[...Array(7)].map((_, i) => (
-                      <span key={i} className={styles[`star${i + 1}`]}></span>
-                    ))}
-                  </div>
-                </aside>
-              </>
-            )}
-          </section>
-        </main>
-      </>
-    )
+                <div className={`${styles.space} translate`}>
+                  {[...Array(7)].map((_, i) => (
+                    <span key={i} className={styles[`star${i + 1}`]}></span>
+                  ))}
+                </div>
+              </aside>
+            </>
+          )}
+        </section>
+      </main>
+    </>
   );
 }
 

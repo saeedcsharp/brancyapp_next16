@@ -40,7 +40,7 @@ function SwitchAccount(props: {
       },
     });
     props.removeMask();
-    router.push("/");
+    router.push("/user");
   }
   async function getInstagramers() {
     try {

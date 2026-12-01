@@ -203,11 +203,11 @@ const ProductsPage = () => {
 
     fetchProducts();
   }, [shopId, session]);
-  useEffect(() => {
-    if (sessionStatus === "authenticated" && session.user.currentIndex > -1) {
-      router.push("/");
-    }
-  }, [router, session, sessionStatus]);
+  // useEffect(() => {
+  //   if (sessionStatus === "authenticated" && session.user.currentIndex > -1) {
+  //     router.push("/");
+  //   }
+  // }, [router, session, sessionStatus]);
   useEffect(() => {
     if (isBannerAutoplay && business?.banners && business.banners.length > 1) {
       const interval = setInterval(() => {
@@ -994,215 +994,212 @@ const ProductsPage = () => {
     );
   else
     return (
-      session?.user.currentIndex === -1 && (
-        <>
-          <Head>
-            <title>{`${shopInfo.name} | ${t(LanguageKey.filter_all_products)}`}</title>
-            <meta name="description" content={`مشاهده و خرید محصولات ${shopInfo.name}`} />
-          </Head>
+      // session?.user.currentIndex === -1 &&
+      <>
+        <Head>
+          <title>{`${shopInfo.name} | ${t(LanguageKey.filter_all_products)}`}</title>
+          <meta name="description" content={`مشاهده و خرید محصولات ${shopInfo.name}`} />
+        </Head>
 
-          <>
-            {loading && <Loading />}
-            {!loading && (
-              <>
-                <div className={styles.stickyNavigation}>
-                  <Link href="/user/business" className={styles.businessLink}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 36 36"
-                      width="32"
-                      height="32"
-                      style={{ cursor: "pointer" }}>
-                      <path
-                        stroke="#06F"
-                        strokeWidth="3"
-                        d="m32 12.6-9.8-9A6 6 0 0 0 18 2a6 6 0 0 0-4.2 1.6l-9.7 9Q2 14.6 2 17.3V29q0 2 1.6 3.5Q5 34 7.3 34h3.2q.8 0 1.4-.5t.6-1.4V25a4 4 0 0 1 1.3-3q1.4-1 3.2-1.1h2q1.8 0 3.2 1.2a4 4 0 0 1 1.3 2.9v7a2 2 0 0 0 .6 1.4 2 2 0 0 0 1.4.5h3.2q2.1 0 3.7-1.5Q34 31.1 34 29V17.3a6 6 0 0 0-2-4.7Z"
-                      />
-                    </svg>
-                  </Link>
-                  /
-                  <div className="instagramprofile" style={{ height: "32px" }}>
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      className="instagramimage"
-                      alt="instagram profile picture"
-                      src={baseMediaUrl + business!.profileUrl}
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/no-profile.svg";
-                      }}
+        <>
+          {loading && <Loading />}
+          {!loading && (
+            <>
+              <div className={styles.stickyNavigation}>
+                <Link href="/user/business" className={styles.businessLink}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 36 36"
+                    width="32"
+                    height="32"
+                    style={{ cursor: "pointer" }}>
+                    <path
+                      stroke="#06F"
+                      strokeWidth="3"
+                      d="m32 12.6-9.8-9A6 6 0 0 0 18 2a6 6 0 0 0-4.2 1.6l-9.7 9Q2 14.6 2 17.3V29q0 2 1.6 3.5Q5 34 7.3 34h3.2q.8 0 1.4-.5t.6-1.4V25a4 4 0 0 1 1.3-3q1.4-1 3.2-1.1h2q1.8 0 3.2 1.2a4 4 0 0 1 1.3 2.9v7a2 2 0 0 0 .6 1.4 2 2 0 0 0 1.4.5h3.2q2.1 0 3.7-1.5Q34 31.1 34 29V17.3a6 6 0 0 0-2-4.7Z"
                     />
-                    <div className="instagramprofiledetail" style={{ gap: "0px" }}>
-                      <span className="instagramusername translate">@{business?.username}</span>
-                      <span className="instagramname">{business?.fullName}</span>
-                    </div>
+                  </svg>
+                </Link>
+                /
+                <div className="instagramprofile" style={{ height: "32px" }}>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    className="instagramimage"
+                    alt="instagram profile picture"
+                    src={baseMediaUrl + business!.profileUrl}
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = "/no-profile.svg";
+                    }}
+                  />
+                  <div className="instagramprofiledetail" style={{ gap: "0px" }}>
+                    <span className="instagramusername translate">@{business?.username}</span>
+                    <span className="instagramname">{business?.fullName}</span>
                   </div>
                 </div>
-                <div className={styles.container}>
-                  <div className={styles.PageHeader}>
-                    <div className={styles.bannerSlider}>
-                      {business?.banners && business.banners.length > 0 && (
-                        <div className={styles.bannerContainer}>
-                          {/* Desktop/Tablet Advanced Carousel (>720px) */}
-                          <div className={styles.bannerAdvancedCarousel}>
-                            <ul className={styles.bannerCarouselList} data-count={business.banners.length}>
-                              {business.banners.map((banner, index) => (
-                                <li
-                                  key={banner.orderId}
-                                  className={styles.bannerCarouselItem}
-                                  data-active={index === activeBannerIndex}
-                                  onClick={() => handleBannerClick(index)}>
+              </div>
+              <div className={styles.container}>
+                <div className={styles.PageHeader}>
+                  <div className={styles.bannerSlider}>
+                    {business?.banners && business.banners.length > 0 && (
+                      <div className={styles.bannerContainer}>
+                        {/* Desktop/Tablet Advanced Carousel (>720px) */}
+                        <div className={styles.bannerAdvancedCarousel}>
+                          <ul className={styles.bannerCarouselList} data-count={business.banners.length}>
+                            {business.banners.map((banner, index) => (
+                              <li
+                                key={banner.orderId}
+                                className={styles.bannerCarouselItem}
+                                data-active={index === activeBannerIndex}
+                                onClick={() => handleBannerClick(index)}>
+                                <img
+                                  className={styles.bannerImage}
+                                  src={baseMediaUrl + banner.url}
+                                  alt={`Banner ${banner.orderId}`}
+                                  loading={index === 0 ? "eager" : "lazy"}
+                                  sizes="(max-width: 720px) 100vw, (max-width: 1200px) 80vw, 70vw"
+                                />
+                              </li>
+                            ))}
+                          </ul>
+
+                          {business?.banners.length > 1 && (
+                            <div className={styles.bannerCarouselNav}>
+                              <button className={styles.bannerPrev} onClick={prevBanner} aria-label="Previous Banner">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                  <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                                </svg>
+                              </button>
+
+                              <button
+                                className={styles.bannerPlayPause}
+                                onClick={toggleBannerAutoplay}
+                                aria-label={isBannerAutoplay ? "Pause Autoplay" : "Play Autoplay"}>
+                                {isBannerAutoplay ? (
+                                  <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                                  </svg>
+                                ) : (
+                                  <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z" />
+                                  </svg>
+                                )}
+                              </button>
+                              <button className={styles.bannerNext} onClick={nextBanner} aria-label="Next Banner">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                  <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
+                                </svg>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Mobile Simple Carousel (≤720px) */}
+                        <div className={styles.bannerSimpleCarousel}>
+                          <div
+                            className={styles.bannerTrack}
+                            onTouchStart={handleTouchStart}
+                            onTouchMove={handleTouchMove}
+                            onTouchEnd={handleTouchEnd}>
+                            <div
+                              className={styles.bannerSlides}
+                              style={{
+                                transform: `translateX(-${activeBannerIndex * 100}%)`,
+                                transition: "transform 0.3s ease-in-out",
+                              }}>
+                              {business?.banners.map((banner, index) => (
+                                <div key={banner.orderId} className={styles.bannerSlide}>
                                   <img
-                                    className={styles.bannerImage}
+                                    className={styles.bannerImageSimple}
                                     src={baseMediaUrl + banner.url}
                                     alt={`Banner ${banner.orderId}`}
                                     loading={index === 0 ? "eager" : "lazy"}
-                                    sizes="(max-width: 720px) 100vw, (max-width: 1200px) 80vw, 70vw"
+                                    draggable={false}
                                   />
-                                </li>
+                                </div>
                               ))}
-                            </ul>
-
-                            {business?.banners.length > 1 && (
-                              <div className={styles.bannerCarouselNav}>
-                                <button className={styles.bannerPrev} onClick={prevBanner} aria-label="Previous Banner">
-                                  <svg width="24" height="24" viewBox="0 0 24 24">
-                                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-                                  </svg>
-                                </button>
-
-                                <button
-                                  className={styles.bannerPlayPause}
-                                  onClick={toggleBannerAutoplay}
-                                  aria-label={isBannerAutoplay ? "Pause Autoplay" : "Play Autoplay"}>
-                                  {isBannerAutoplay ? (
-                                    <svg width="24" height="24" viewBox="0 0 24 24">
-                                      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-                                    </svg>
-                                  ) : (
-                                    <svg width="24" height="24" viewBox="0 0 24 24">
-                                      <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                  )}
-                                </button>
-                                <button className={styles.bannerNext} onClick={nextBanner} aria-label="Next Banner">
-                                  <svg width="24" height="24" viewBox="0 0 24 24">
-                                    <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
-                                  </svg>
-                                </button>
-                              </div>
-                            )}
+                            </div>
                           </div>
 
-                          {/* Mobile Simple Carousel (≤720px) */}
-                          <div className={styles.bannerSimpleCarousel}>
-                            <div
-                              className={styles.bannerTrack}
-                              onTouchStart={handleTouchStart}
-                              onTouchMove={handleTouchMove}
-                              onTouchEnd={handleTouchEnd}>
-                              <div
-                                className={styles.bannerSlides}
-                                style={{
-                                  transform: `translateX(-${activeBannerIndex * 100}%)`,
-                                  transition: "transform 0.3s ease-in-out",
-                                }}>
-                                {business?.banners.map((banner, index) => (
-                                  <div key={banner.orderId} className={styles.bannerSlide}>
-                                    <img
-                                      className={styles.bannerImageSimple}
-                                      src={baseMediaUrl + banner.url}
-                                      alt={`Banner ${banner.orderId}`}
-                                      loading={index === 0 ? "eager" : "lazy"}
-                                      draggable={false}
-                                    />
-                                  </div>
+                          {business?.banners.length > 1 && (
+                            <>
+                              <button
+                                className={styles.bannerSimplePrev}
+                                onClick={prevBanner}
+                                aria-label="Previous Banner">
+                                <svg width="20" height="20" viewBox="0 0 24 24">
+                                  <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                                </svg>
+                              </button>
+                              <button className={styles.bannerSimpleNext} onClick={nextBanner} aria-label="Next Banner">
+                                <svg width="20" height="20" viewBox="0 0 24 24">
+                                  <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
+                                </svg>
+                              </button>
+
+                              {/* Dots indicator for mobile */}
+                              <div className={styles.bannerDots}>
+                                {business.banners.map((_, index) => (
+                                  <button
+                                    key={index}
+                                    className={`${styles.bannerDot} ${
+                                      index === activeBannerIndex ? styles.bannerDotActive : ""
+                                    }`}
+                                    onClick={() => handleBannerClick(index)}
+                                    aria-label={`Go to banner ${index + 1}`}
+                                  />
                                 ))}
                               </div>
-                            </div>
-
-                            {business?.banners.length > 1 && (
-                              <>
-                                <button
-                                  className={styles.bannerSimplePrev}
-                                  onClick={prevBanner}
-                                  aria-label="Previous Banner">
-                                  <svg width="20" height="20" viewBox="0 0 24 24">
-                                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-                                  </svg>
-                                </button>
-                                <button
-                                  className={styles.bannerSimpleNext}
-                                  onClick={nextBanner}
-                                  aria-label="Next Banner">
-                                  <svg width="20" height="20" viewBox="0 0 24 24">
-                                    <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
-                                  </svg>
-                                </button>
-
-                                {/* Dots indicator for mobile */}
-                                <div className={styles.bannerDots}>
-                                  {business.banners.map((_, index) => (
-                                    <button
-                                      key={index}
-                                      className={`${styles.bannerDot} ${
-                                        index === activeBannerIndex ? styles.bannerDotActive : ""
-                                      }`}
-                                      onClick={() => handleBannerClick(index)}
-                                      aria-label={`Go to banner ${index + 1}`}
-                                    />
-                                  ))}
-                                </div>
-                              </>
-                            )}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <div
-                      className={styles.featuresContainer}
-                      ref={featuresContainerRef}
-                      style={{
-                        overflowX: "auto",
-                        overflowY: "hidden",
-                        whiteSpace: "nowrap",
-                        cursor: isDragging ? "grabbing" : "grab",
-                        userSelect: "none",
-                        WebkitOverflowScrolling: "touch",
-                        msOverflowStyle: "none",
-                        scrollbarWidth: "none",
-                      }}
-                      onMouseDown={handleMouseDown}
-                      onMouseLeave={handleMouseLeave}
-                      onMouseUp={handleMouseUp}
-                      onMouseMove={handleMouseMove}>
-                      {/* مخفی کردن اسکرول‌بار با CSS */}
-                      <style jsx>{`
-                        .${styles.featuresContainer}::-webkit-scrollbar {
-                          display: none;
-                        }
-                      `}</style>
-                      <div
-                        className={category === -1 ? styles.activeFeature : styles.featureCard}
-                        onClick={() => handleCategoryClick(-1)}>
-                        {t(LanguageKey.AllProducts)}
-                        <div className={styles.featurecount}>
-                          {business?.fullShop?.categories.reduce((sum, category) => sum + category.count, 0) || 0}
+                            </>
+                          )}
                         </div>
                       </div>
-                      {business?.fullShop?.categories.map((feature) => (
-                        <div
-                          key={feature.categoryId}
-                          className={category === feature.categoryId ? styles.activeFeature : styles.featureCard}
-                          onClick={() => handleCategoryClick(feature.categoryId)}>
-                          {feature.langValue}
-                          <div className={styles.featurecount}>{feature.count}</div>
-                        </div>
-                      ))}
+                    )}
+                  </div>
+
+                  <div
+                    className={styles.featuresContainer}
+                    ref={featuresContainerRef}
+                    style={{
+                      overflowX: "auto",
+                      overflowY: "hidden",
+                      whiteSpace: "nowrap",
+                      cursor: isDragging ? "grabbing" : "grab",
+                      userSelect: "none",
+                      WebkitOverflowScrolling: "touch",
+                      msOverflowStyle: "none",
+                      scrollbarWidth: "none",
+                    }}
+                    onMouseDown={handleMouseDown}
+                    onMouseLeave={handleMouseLeave}
+                    onMouseUp={handleMouseUp}
+                    onMouseMove={handleMouseMove}>
+                    {/* مخفی کردن اسکرول‌بار با CSS */}
+                    <style jsx>{`
+                      .${styles.featuresContainer}::-webkit-scrollbar {
+                        display: none;
+                      }
+                    `}</style>
+                    <div
+                      className={category === -1 ? styles.activeFeature : styles.featureCard}
+                      onClick={() => handleCategoryClick(-1)}>
+                      {t(LanguageKey.AllProducts)}
+                      <div className={styles.featurecount}>
+                        {business?.fullShop?.categories.reduce((sum, category) => sum + category.count, 0) || 0}
+                      </div>
                     </div>
-                    {/* {!showSearch.searchMode && (
+                    {business?.fullShop?.categories.map((feature) => (
+                      <div
+                        key={feature.categoryId}
+                        className={category === feature.categoryId ? styles.activeFeature : styles.featureCard}
+                        onClick={() => handleCategoryClick(feature.categoryId)}>
+                        {feature.langValue}
+                        <div className={styles.featurecount}>{feature.count}</div>
+                      </div>
+                    ))}
+                  </div>
+                  {/* {!showSearch.searchMode && (
                       <div
                         className={styles.featuresContainer}
                         ref={featuresContainerRef}
@@ -1245,59 +1242,152 @@ const ProductsPage = () => {
                         ))}
                       </div>
                     )} */}
-                    <div className="headerandinput">
-                      <div className={styles.serachparent}>
-                        <div className={`${styles.serachchild} ${isSearchFocused ? styles.focused : ""}`}>
-                          <svg
-                            width="40"
-                            stroke="var(--text-h1)"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 42 42">
-                            <path
-                              opacity=".4"
-                              d="M14.5 5.3h14.8c5.1 0 8.3 3.6 8.3 8.7v14c0 5.1-3.2 8.8-8.3 8.8H14.5C9.3 36.8 6 33 6 28V14c0-5.1 3.2-8.7 8.4-8.7"
-                            />
-                            <path d="M21.1 27.3a7.1 7.1 0 1 0 0-14.3 7.1 7.1 0 0 0 0 14.3m7.9.7-1.5-1.5" />
-                          </svg>
-                          <input
-                            ref={searchInputRef}
-                            title="ℹ️ search product"
-                            id="shop-search-input"
-                            name="searchQuery"
-                            type="text"
-                            className={styles.serachMenuorigin}
-                            placeholder={t(LanguageKey.search)}
-                            onChange={handleSearchQuery}
-                            onFocus={() => setIsSearchFocused(true)}
-                            onBlur={() => setIsSearchFocused(false)}
-                            value={searchQuery}
+                  <div className="headerandinput">
+                    <div className={styles.serachparent}>
+                      <div className={`${styles.serachchild} ${isSearchFocused ? styles.focused : ""}`}>
+                        <svg
+                          width="40"
+                          stroke="var(--text-h1)"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 42 42">
+                          <path
+                            opacity=".4"
+                            d="M14.5 5.3h14.8c5.1 0 8.3 3.6 8.3 8.7v14c0 5.1-3.2 8.8-8.3 8.8H14.5C9.3 36.8 6 33 6 28V14c0-5.1 3.2-8.7 8.4-8.7"
                           />
-                          {searchQuery && (
-                            <>
-                              <img
-                                role="button"
-                                title={t(LanguageKey.filter_reset)}
-                                onClick={clearSearchQuery}
-                                style={{
-                                  cursor: "pointer",
-                                  width: "30px",
-                                  height: "30px",
-                                }}
-                                src="/close-box.svg"
+                          <path d="M21.1 27.3a7.1 7.1 0 1 0 0-14.3 7.1 7.1 0 0 0 0 14.3m7.9.7-1.5-1.5" />
+                        </svg>
+                        <input
+                          ref={searchInputRef}
+                          title="ℹ️ search product"
+                          id="shop-search-input"
+                          name="searchQuery"
+                          type="text"
+                          className={styles.serachMenuorigin}
+                          placeholder={t(LanguageKey.search)}
+                          onChange={handleSearchQuery}
+                          onFocus={() => setIsSearchFocused(true)}
+                          onBlur={() => setIsSearchFocused(false)}
+                          value={searchQuery}
+                        />
+                        {searchQuery && (
+                          <>
+                            <img
+                              role="button"
+                              title={t(LanguageKey.filter_reset)}
+                              onClick={clearSearchQuery}
+                              style={{
+                                cursor: "pointer",
+                                width: "30px",
+                                height: "30px",
+                              }}
+                              src="/close-box.svg"
+                            />
+                          </>
+                        )}
+                      </div>
+                    </div>
+                    {!showSearch.searchMode && (filter?.topHashtags?.length ?? 0) > 0 && (
+                      <div className={styles.hashtagListContainer}>
+                        <div
+                          className={`${styles.hashtagList} ${isHashtagsExpanded ? styles.expanded : ""}`}
+                          onClick={toggleHashtagsExpanded}>
+                          <div className="headerparent">
+                            <svg
+                              width="40"
+                              stroke="var(--text-h1)"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                              viewBox="0 0 42 42">
+                              <path
+                                opacity=".4"
+                                d="M14.5 5.3h14.8c5.1 0 8.3 3.6 8.3 8.7v14c0 5.1-3.2 8.8-8.3 8.8H14.5C9.3 36.8 6 33 6 28V14c0-5.1 3.2-8.7 8.4-8.7"
                               />
-                            </>
-                          )}
+                              <path d="m17.7 27.7 1.7-13.4m5 13.4 1.7-13.4m3 3.4H15.2m13.1 6.6H14.7" />
+                            </svg>
+                            <span className="title">{t(LanguageKey.pageToolspopup_hashtags)}</span>
+                            <div className={styles.expandIndicator}></div>
+                            {selectedHashtag !== null && (
+                              <div
+                                className={styles.resetFilterButton}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  resetHashtagSelection();
+                                }}
+                                title="Reset hashtag selection">
+                                {t(LanguageKey.filter_reset)}
+
+                                {/* <img
+                                  style={{
+                                    cursor: "pointer",
+                                    width: "20px",
+                                    height: "20px",
+                                    alignSelf: "end",
+                                  }}
+                                  title="ℹ️ close"
+                                  src="/iconbox-close.svg"
+                                /> */}
+                              </div>
+                            )}
+                            <svg
+                              width="30"
+                              height="30"
+                              viewBox="0 0 22 22"
+                              fill="none"
+                              style={{
+                                transform: isHashtagsExpanded ? "rotate(-90deg)" : "rotate(90deg)",
+                                transition: "transform 0.3s ease",
+                              }}>
+                              <path
+                                stroke="var(--text-h2)"
+                                d="M11 21a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
+                                opacity=".5"
+                              />
+                              <path
+                                fill="var(--text-h1)"
+                                d="M10 14.6q-.4 0-.6-.2a1 1 0 0 1 0-1l2.1-2.2.2-.4-.2-.4-2.1-2.1a1 1 0 0 1 0-1q.5-.5 1 0l2.1 2q.6.8.6 1.5 0 .8-.6 1.5l-2 2.1z"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+
+                        <div className={`${styles.hashtagListExpanded} ${isHashtagsExpanded ? styles.show : ""}`}>
+                          <div className={styles.hashtagListItem}>
+                            {filter?.topHashtags.map((h) => (
+                              <div
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleSelectHashtag(h);
+                                }}
+                                key={h.hashtagId}
+                                className={`${styles.tagHashtag} ${
+                                  /[\u0600-\u06FF]/.test(h.hashtag) ? styles.rtlTag : ""
+                                }`}>
+                                <img
+                                  className={styles.hashtagicon}
+                                  title="ℹ️ hashtag"
+                                  alt="#"
+                                  src={selectedHashtag === h.hashtagId ? "/deleteHashtag.svg" : "/icon-hashtag.svg"}
+                                />
+                                <span>{h.hashtag}</span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                      {!showSearch.searchMode && (filter?.topHashtags?.length ?? 0) > 0 && (
-                        <div className={styles.hashtagListContainer}>
+                    )}
+                    {!showSearch.searchMode && (
+                      <div className={styles.filterListContainer}>
+                        {!showSearch.searchMode && (
                           <div
-                            className={`${styles.hashtagList} ${isHashtagsExpanded ? styles.expanded : ""}`}
-                            onClick={toggleHashtagsExpanded}>
+                            className={`${styles.filterList} ${isFiltersExpanded ? styles.expanded : ""}`}
+                            onClick={toggleFiltersExpanded}>
                             <div className="headerparent">
                               <svg
                                 width="40"
@@ -1310,32 +1400,36 @@ const ProductsPage = () => {
                                 viewBox="0 0 42 42">
                                 <path
                                   opacity=".4"
-                                  d="M14.5 5.3h14.8c5.1 0 8.3 3.6 8.3 8.7v14c0 5.1-3.2 8.8-8.3 8.8H14.5C9.3 36.8 6 33 6 28V14c0-5.1 3.2-8.7 8.4-8.7"
+                                  d="M13.6 5.3h14.8c5.1 0 8.4 3.6 8.4 8.7v14c0 5.1-3.3 8.8-8.4 8.8H13.6c-5.1 0-8.3-3.7-8.3-8.8V14c0-5.1 3.2-8.7 8.3-8.7"
                                 />
-                                <path d="m17.7 27.7 1.7-13.4m5 13.4 1.7-13.4m3 3.4H15.2m13.1 6.6H14.7" />
+                                <path
+                                  clipRule="evenodd"
+                                  d="M21 16a2.5 2.5 0 1 0-2.5 2.4h0q2.3-.1 2.5-2.4m0 10a2.5 2.5 0 1 0 2.5-2.4h0c-1.4 0-2.5 1-2.5 2.4"
+                                />
+                                <path d="M13.7 26H21m5 0h2.3m0-10H21m-5 0h-2.3" />
                               </svg>
-                              <span className="title">{t(LanguageKey.pageToolspopup_hashtags)}</span>
+                              <span className="title">{t(LanguageKey.filter_sortby)}</span>
                               <div className={styles.expandIndicator}></div>
-                              {selectedHashtag !== null && (
+                              {isFiltersActive && (
                                 <div
                                   className={styles.resetFilterButton}
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    resetHashtagSelection();
+                                    resetAllFilters();
                                   }}
-                                  title="Reset hashtag selection">
+                                  title="Reset all filters">
                                   {t(LanguageKey.filter_reset)}
 
                                   {/* <img
-                                  style={{
-                                    cursor: "pointer",
-                                    width: "20px",
-                                    height: "20px",
-                                    alignSelf: "end",
-                                  }}
-                                  title="ℹ️ close"
-                                  src="/iconbox-close.svg"
-                                /> */}
+                                    style={{
+                                      cursor: "pointer",
+                                      width: "20px",
+                                      height: "20px",
+                                      alignSelf: "end",
+                                    }}
+                                    title="ℹ️ close"
+                                    src="/iconbox-close.svg"
+                                  /> */}
                                 </div>
                               )}
                               <svg
@@ -1344,7 +1438,7 @@ const ProductsPage = () => {
                                 viewBox="0 0 22 22"
                                 fill="none"
                                 style={{
-                                  transform: isHashtagsExpanded ? "rotate(-90deg)" : "rotate(90deg)",
+                                  transform: isFiltersExpanded ? "rotate(-90deg)" : "rotate(90deg)",
                                   transition: "transform 0.3s ease",
                                 }}>
                                 <path
@@ -1359,119 +1453,22 @@ const ProductsPage = () => {
                               </svg>
                             </div>
                           </div>
+                        )}
 
-                          <div className={`${styles.hashtagListExpanded} ${isHashtagsExpanded ? styles.show : ""}`}>
-                            <div className={styles.hashtagListItem}>
-                              {filter?.topHashtags.map((h) => (
-                                <div
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleSelectHashtag(h);
-                                  }}
-                                  key={h.hashtagId}
-                                  className={`${styles.tagHashtag} ${
-                                    /[\u0600-\u06FF]/.test(h.hashtag) ? styles.rtlTag : ""
-                                  }`}>
-                                  <img
-                                    className={styles.hashtagicon}
-                                    title="ℹ️ hashtag"
-                                    alt="#"
-                                    src={selectedHashtag === h.hashtagId ? "/deleteHashtag.svg" : "/icon-hashtag.svg"}
-                                  />
-                                  <span>{h.hashtag}</span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                      {!showSearch.searchMode && (
-                        <div className={styles.filterListContainer}>
-                          {!showSearch.searchMode && (
-                            <div
-                              className={`${styles.filterList} ${isFiltersExpanded ? styles.expanded : ""}`}
-                              onClick={toggleFiltersExpanded}>
-                              <div className="headerparent">
-                                <svg
-                                  width="40"
-                                  stroke="var(--text-h1)"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  viewBox="0 0 42 42">
-                                  <path
-                                    opacity=".4"
-                                    d="M13.6 5.3h14.8c5.1 0 8.4 3.6 8.4 8.7v14c0 5.1-3.3 8.8-8.4 8.8H13.6c-5.1 0-8.3-3.7-8.3-8.8V14c0-5.1 3.2-8.7 8.3-8.7"
-                                  />
-                                  <path
-                                    clipRule="evenodd"
-                                    d="M21 16a2.5 2.5 0 1 0-2.5 2.4h0q2.3-.1 2.5-2.4m0 10a2.5 2.5 0 1 0 2.5-2.4h0c-1.4 0-2.5 1-2.5 2.4"
-                                  />
-                                  <path d="M13.7 26H21m5 0h2.3m0-10H21m-5 0h-2.3" />
-                                </svg>
-                                <span className="title">{t(LanguageKey.filter_sortby)}</span>
-                                <div className={styles.expandIndicator}></div>
-                                {isFiltersActive && (
-                                  <div
-                                    className={styles.resetFilterButton}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      resetAllFilters();
-                                    }}
-                                    title="Reset all filters">
-                                    {t(LanguageKey.filter_reset)}
-
-                                    {/* <img
-                                    style={{
-                                      cursor: "pointer",
-                                      width: "20px",
-                                      height: "20px",
-                                      alignSelf: "end",
-                                    }}
-                                    title="ℹ️ close"
-                                    src="/iconbox-close.svg"
-                                  /> */}
-                                  </div>
-                                )}
-                                <svg
-                                  width="30"
-                                  height="30"
-                                  viewBox="0 0 22 22"
-                                  fill="none"
-                                  style={{
-                                    transform: isFiltersExpanded ? "rotate(-90deg)" : "rotate(90deg)",
-                                    transition: "transform 0.3s ease",
-                                  }}>
-                                  <path
-                                    stroke="var(--text-h2)"
-                                    d="M11 21a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
-                                    opacity=".5"
-                                  />
-                                  <path
-                                    fill="var(--text-h1)"
-                                    d="M10 14.6q-.4 0-.6-.2a1 1 0 0 1 0-1l2.1-2.2.2-.4-.2-.4-2.1-2.1a1 1 0 0 1 0-1q.5-.5 1 0l2.1 2q.6.8.6 1.5 0 .8-.6 1.5l-2 2.1z"
-                                  />
-                                </svg>
+                        {!showSearch.searchMode && (
+                          <div className={`${styles.filterListExpanded} ${isFiltersExpanded ? styles.show : ""}`}>
+                            <div className={styles.sortby}>
+                              <div className="headerandinput">
+                                <div className="headertext"> {t(LanguageKey.filter_price)}</div>
+                                <DragDrop
+                                  key={`price-${filtersResetKey}`}
+                                  data={priceSortOptions}
+                                  handleOptionSelect={handlePriceSortOptionChange}
+                                  item={selectedPriceSortOption}
+                                  isRefresh={false}
+                                />
                               </div>
-                            </div>
-                          )}
-
-                          {!showSearch.searchMode && (
-                            <div className={`${styles.filterListExpanded} ${isFiltersExpanded ? styles.show : ""}`}>
-                              <div className={styles.sortby}>
-                                <div className="headerandinput">
-                                  <div className="headertext"> {t(LanguageKey.filter_price)}</div>
-                                  <DragDrop
-                                    key={`price-${filtersResetKey}`}
-                                    data={priceSortOptions}
-                                    handleOptionSelect={handlePriceSortOptionChange}
-                                    item={selectedPriceSortOption}
-                                    isRefresh={false}
-                                  />
-                                </div>
-                                {/* <div className={`${styles.sortby} headerandinput`}>
+                              {/* <div className={`${styles.sortby} headerandinput`}>
                             <div className="headertext">product sort</div>
                             <DragDrop
                               key={`discount-${filtersResetKey}`}
@@ -1483,58 +1480,58 @@ const ProductsPage = () => {
                               isRefresh={false}
                             />
                           </div> */}
+                              <div className="headerandinput">
+                                <div className="headertext"> {t(LanguageKey.Storeproduct_stock)} </div>
+                                <DragDrop
+                                  key={`availability-${filtersResetKey}`}
+                                  data={availabilityOptions}
+                                  handleOptionSelect={handleAvailabilityOptionChange}
+                                  item={selectedAvailabilityOption}
+                                  isRefresh={availableRefresh}
+                                />
+                              </div>
+
+                              {filter && filter.priceRange !== null && priceRange && (
                                 <div className="headerandinput">
-                                  <div className="headertext"> {t(LanguageKey.Storeproduct_stock)} </div>
-                                  <DragDrop
-                                    key={`availability-${filtersResetKey}`}
-                                    data={availabilityOptions}
-                                    handleOptionSelect={handleAvailabilityOptionChange}
-                                    item={selectedAvailabilityOption}
-                                    isRefresh={availableRefresh}
+                                  <h3 className="headertext">{t(LanguageKey.Pricerange)}</h3>
+
+                                  <PriceSlider
+                                    handleChangePrice={(min, max) => {
+                                      setPriceRange([min, max]);
+                                      handleChangePrice(min, max);
+                                    }}
+                                    price={{
+                                      max: priceRange[1],
+                                      min: priceRange[0],
+                                    }}
+                                    maxPrice={maxPriceRange}
+                                    minPrice={minPriceRange}
                                   />
                                 </div>
-
-                                {filter && filter.priceRange !== null && priceRange && (
-                                  <div className="headerandinput">
-                                    <h3 className="headertext">{t(LanguageKey.Pricerange)}</h3>
-
-                                    <PriceSlider
-                                      handleChangePrice={(min, max) => {
-                                        setPriceRange([min, max]);
-                                        handleChangePrice(min, max);
-                                      }}
-                                      price={{
-                                        max: priceRange[1],
-                                        min: priceRange[0],
-                                      }}
-                                      maxPrice={maxPriceRange}
-                                      minPrice={minPriceRange}
-                                    />
-                                  </div>
-                                )}
-                              </div>
+                              )}
                             </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
-                  {!showSearch.searchMode && (
-                    <div className={styles.scrollableProducts}>
-                      {productsLoading && (
-                        <div
-                          style={{
-                            minHeight: 200,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                          }}>
-                          <Loading />
-                        </div>
-                      )}
-                      {!productsLoading && (
-                        <>
-                          {/* <div className={styles.productsHeader}>
+                </div>
+                {!showSearch.searchMode && (
+                  <div className={styles.scrollableProducts}>
+                    {productsLoading && (
+                      <div
+                        style={{
+                          minHeight: 200,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}>
+                        <Loading />
+                      </div>
+                    )}
+                    {!productsLoading && (
+                      <>
+                        {/* <div className={styles.productsHeader}>
                         <h2 className={styles.productsTitle}>
                           {activeCategory === "All Products"
                             ? "همه محصولات"
@@ -1546,278 +1543,274 @@ const ProductsPage = () => {
                         </div>
                       </div> */}
 
-                          {(filteredProducts.products?.length ?? 0) === 0 ? (
-                            <div className={styles.noSearchResults}>
-                              <svg
-                                fill="none"
-                                width="300"
-                                strokeWidth="2.5"
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 250 200">
-                                <path
-                                  d="M63 134h91q.8 0 1.5-.2.7.2 1.5.2h52a7 7 0 1 0 0-14h-6a7 7 0 1 1 0-14h19a7 7 0 1 0 0-14h-22a7 7 0 1 0 0-14h-64a7 7 0 1 0 0-14H79a7 7 0 1 0 0 14H39a7 7 0 1 0 0 14h25a7 7 0 1 1 0 14H24a7 7 0 1 0 0 14h39a7 7 0 1 0 0 14m163 0a7 7 0 1 0 0-14 7 7 0 0 0 0 14"
-                                  fill="var(--color-dark-blue30)"
-                                />
-                                <path
-                                  d="M167 148h22.4M64 148h21.5zm-12.9 0H58zm143 0h2.9zM98 43.3l11.1 12.5m41-12.5L139 55.8zM124 39v16.8z"
-                                  stroke="var(--color-dark-blue)"
-                                />
-                                <path
-                                  d="M92.8 71h62.6l-5.6 8.4 7.5 5.6H90.9l8.4-5.6z"
-                                  fill="var(--color-dark-blue10)"
-                                />
-                                <rect x="89" y="83" width="71" height="75" rx="2" fill="var(--color-white)" />
-                                <path
-                                  d="M93.6 124V89.7a2.6 2.6 0 0 1 2.6-2.6l61 64a3.4 3.4 0 0 1-3.4 3.5H97a3.4 3.4 0 0 1-3.4-3.4zm0 7.5v-3.9z"
-                                  fill="var(--color-dark-blue10)"
-                                />
-                                <path
-                                  d="M90 124.5V86.9c0-1.5 1.3-2.8 2.8-2.8h65q1.7.1 1.8 1.9v68.2a3.7 3.7 0 0 1-3.7 3.7H93.7a3.7 3.7 0 0 1-3.7-3.7v-17.8m0-3.8v-4.2M91.9 84V73c0-1 .7-1.9 1.6-1.9h62.1q1.6.1 1.7 1.9v11"
-                                  stroke="var(--color-dark-blue)"
-                                />
-                                <path
-                                  d="M139.5 103.7a15 15 0 1 1-29.9 0M93 71.9l6.5 6.5a1 1 0 0 1-.2 1.6L92 84m64.5-12-6.3 6.4a1 1 0 0 0 .3 1.6l7.5 4"
-                                  stroke="var(--color-dark-blue)"
-                                />
-                              </svg>
-                              <span className="title">محصولی با فیلتر های انتخاب شده یافت نشد</span>
-                            </div>
-                          ) : (
-                            <>
-                              <div className={styles.productsGrid}>
-                                {filteredProducts.products.map((product) => {
-                                  const maxDiscountPrice = product.shortProduct.maxDiscountPrice;
-                                  const minDiscountPrice = product.shortProduct.minDiscountPrice;
-                                  const hasDiscount =
-                                    maxDiscountPrice !== null && product.shortProduct.maxPrice - maxDiscountPrice !== 0;
-                                  const finalPrice = hasDiscount
-                                    ? maxDiscountPrice
-                                    : (minDiscountPrice ?? product.shortProduct.maxPrice);
+                        {(filteredProducts.products?.length ?? 0) === 0 ? (
+                          <div className={styles.noSearchResults}>
+                            <svg
+                              fill="none"
+                              width="300"
+                              strokeWidth="2.5"
+                              xmlns="http://www.w3.org/2000/svg"
+                              viewBox="0 0 250 200">
+                              <path
+                                d="M63 134h91q.8 0 1.5-.2.7.2 1.5.2h52a7 7 0 1 0 0-14h-6a7 7 0 1 1 0-14h19a7 7 0 1 0 0-14h-22a7 7 0 1 0 0-14h-64a7 7 0 1 0 0-14H79a7 7 0 1 0 0 14H39a7 7 0 1 0 0 14h25a7 7 0 1 1 0 14H24a7 7 0 1 0 0 14h39a7 7 0 1 0 0 14m163 0a7 7 0 1 0 0-14 7 7 0 0 0 0 14"
+                                fill="var(--color-dark-blue30)"
+                              />
+                              <path
+                                d="M167 148h22.4M64 148h21.5zm-12.9 0H58zm143 0h2.9zM98 43.3l11.1 12.5m41-12.5L139 55.8zM124 39v16.8z"
+                                stroke="var(--color-dark-blue)"
+                              />
+                              <path d="M92.8 71h62.6l-5.6 8.4 7.5 5.6H90.9l8.4-5.6z" fill="var(--color-dark-blue10)" />
+                              <rect x="89" y="83" width="71" height="75" rx="2" fill="var(--color-white)" />
+                              <path
+                                d="M93.6 124V89.7a2.6 2.6 0 0 1 2.6-2.6l61 64a3.4 3.4 0 0 1-3.4 3.5H97a3.4 3.4 0 0 1-3.4-3.4zm0 7.5v-3.9z"
+                                fill="var(--color-dark-blue10)"
+                              />
+                              <path
+                                d="M90 124.5V86.9c0-1.5 1.3-2.8 2.8-2.8h65q1.7.1 1.8 1.9v68.2a3.7 3.7 0 0 1-3.7 3.7H93.7a3.7 3.7 0 0 1-3.7-3.7v-17.8m0-3.8v-4.2M91.9 84V73c0-1 .7-1.9 1.6-1.9h62.1q1.6.1 1.7 1.9v11"
+                                stroke="var(--color-dark-blue)"
+                              />
+                              <path
+                                d="M139.5 103.7a15 15 0 1 1-29.9 0M93 71.9l6.5 6.5a1 1 0 0 1-.2 1.6L92 84m64.5-12-6.3 6.4a1 1 0 0 0 .3 1.6l7.5 4"
+                                stroke="var(--color-dark-blue)"
+                              />
+                            </svg>
+                            <span className="title">محصولی با فیلتر های انتخاب شده یافت نشد</span>
+                          </div>
+                        ) : (
+                          <>
+                            <div className={styles.productsGrid}>
+                              {filteredProducts.products.map((product) => {
+                                const maxDiscountPrice = product.shortProduct.maxDiscountPrice;
+                                const minDiscountPrice = product.shortProduct.minDiscountPrice;
+                                const hasDiscount =
+                                  maxDiscountPrice !== null && product.shortProduct.maxPrice - maxDiscountPrice !== 0;
+                                const finalPrice = hasDiscount
+                                  ? maxDiscountPrice
+                                  : (minDiscountPrice ?? product.shortProduct.maxPrice);
 
-                                  return (
-                                    <div
-                                      className={styles.productCard}
-                                      key={product.shortProduct.productId}
-                                      onClick={() =>
-                                        router.push(
-                                          `/user/business/shop/${shopId}/product/${product.shortProduct.productId}`,
-                                        )
-                                      }>
-                                      <img
-                                        title={product.shortProduct.title ?? ""}
-                                        className={styles.productImage}
-                                        loading="lazy"
-                                        decoding="async"
-                                        alt={product.shortProduct.title ?? ""}
-                                        src={baseMediaUrl + product.shortProduct.thumbnailMediaUrl}
-                                      />
-                                      <div className={styles.likesCounters}>
-                                        <svg
-                                          xmlns="http://www.w3.org/2000/svg"
-                                          width="18 "
-                                          height="18"
-                                          viewBox="0 0 24 24"
-                                          fill="var(--text-h1)">
-                                          <path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.5 4.4 3 7.5 3A6 6 0 0 1 12 5a6 6 0 0 1 4.5-2c3 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.5 11.5z" />
-                                        </svg>
-                                        <span>{product.shortProduct.likeCount}</span>
-                                      </div>
+                                return (
+                                  <div
+                                    className={styles.productCard}
+                                    key={product.shortProduct.productId}
+                                    onClick={() =>
+                                      router.push(
+                                        `/user/business/shop/${shopId}/product/${product.shortProduct.productId}`,
+                                      )
+                                    }>
+                                    <img
+                                      title={product.shortProduct.title ?? ""}
+                                      className={styles.productImage}
+                                      loading="lazy"
+                                      decoding="async"
+                                      alt={product.shortProduct.title ?? ""}
+                                      src={baseMediaUrl + product.shortProduct.thumbnailMediaUrl}
+                                    />
+                                    <div className={styles.likesCounters}>
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="18 "
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="var(--text-h1)">
+                                        <path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.5 4.4 3 7.5 3A6 6 0 0 1 12 5a6 6 0 0 1 4.5-2c3 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.5 11.5z" />
+                                      </svg>
+                                      <span>{product.shortProduct.likeCount}</span>
+                                    </div>
 
-                                      <div className={styles.productDetails}>
-                                        <h1 className={styles.productName} title={product.shortProduct.title ?? ""}>
-                                          {product.shortProduct.title}
-                                        </h1>
+                                    <div className={styles.productDetails}>
+                                      <h1 className={styles.productName} title={product.shortProduct.title ?? ""}>
+                                        {product.shortProduct.title}
+                                      </h1>
 
-                                        <div className={styles.productaction}>
-                                          <div className={styles.productPriceparent}>
-                                            {hasDiscount && (
-                                              <div className={styles.priceTop}>
-                                                <div className={styles.originalPrice}>
-                                                  <PriceFormater
-                                                    pricetype={product.shortProduct.priceType}
-                                                    fee={product.shortProduct.maxPrice}
-                                                    className={PriceFormaterClassName.PostPrice}
-                                                  />
-                                                </div>
-                                                <span className={styles.discountBadge}>
-                                                  {Math.round(
-                                                    ((product.shortProduct.maxPrice - maxDiscountPrice) /
-                                                      product.shortProduct.maxPrice) *
-                                                      100 *
-                                                      100,
-                                                  ) / 100}
-                                                  %
-                                                </span>
-                                              </div>
-                                            )}
-                                            <div className={styles.finalPrice}>
-                                              {product.shortProduct.availabilityStatus ===
-                                              AvailabilityStatus.Available ? (
+                                      <div className={styles.productaction}>
+                                        <div className={styles.productPriceparent}>
+                                          {hasDiscount && (
+                                            <div className={styles.priceTop}>
+                                              <div className={styles.originalPrice}>
                                                 <PriceFormater
                                                   pricetype={product.shortProduct.priceType}
-                                                  fee={finalPrice}
+                                                  fee={product.shortProduct.maxPrice}
                                                   className={PriceFormaterClassName.PostPrice}
                                                 />
-                                              ) : (
-                                                <>--</>
-                                              )}
+                                              </div>
+                                              <span className={styles.discountBadge}>
+                                                {Math.round(
+                                                  ((product.shortProduct.maxPrice - maxDiscountPrice) /
+                                                    product.shortProduct.maxPrice) *
+                                                    100 *
+                                                    100,
+                                                ) / 100}
+                                                %
+                                              </span>
                                             </div>
+                                          )}
+                                          <div className={styles.finalPrice}>
+                                            {product.shortProduct.availabilityStatus ===
+                                            AvailabilityStatus.Available ? (
+                                              <PriceFormater
+                                                pricetype={product.shortProduct.priceType}
+                                                fee={finalPrice}
+                                                className={PriceFormaterClassName.PostPrice}
+                                              />
+                                            ) : (
+                                              <>--</>
+                                            )}
                                           </div>
-                                          <div className={styles.productstatus}>
-                                            {renderAvailabilityStatus(product.shortProduct.availabilityStatus)}
-                                          </div>
+                                        </div>
+                                        <div className={styles.productstatus}>
+                                          {renderAvailabilityStatus(product.shortProduct.availabilityStatus)}
                                         </div>
                                       </div>
                                     </div>
-                                  );
-                                })}
-                              </div>
-
-                              <div ref={loaderRef} className={styles.loadMore}>
-                                {loadingMore && (
-                                  <>
-                                    <div className={styles.spinner} />
-                                    <span>{t(LanguageKey.loadingmoreproducts)}</span>
-                                  </>
-                                )}
-                                {!loadingMore && !hasMoreProducts && products.products.length > 0 && (
-                                  <>{t(LanguageKey.noMoreProducts)}</>
-                                )}
-                              </div>
-                            </>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  )}
-                  {showSearch.loading && <Loading />}
-                  {showSearch.noResult && (
-                    <div className={styles.noSearchResults}>
-                      <svg
-                        fill="none"
-                        width="300"
-                        strokeWidth="2.5"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 250 200">
-                        <path
-                          d="M63 134h91q.8 0 1.5-.2.7.2 1.5.2h52a7 7 0 1 0 0-14h-6a7 7 0 1 1 0-14h19a7 7 0 1 0 0-14h-22a7 7 0 1 0 0-14h-64a7 7 0 1 0 0-14H79a7 7 0 1 0 0 14H39a7 7 0 1 0 0 14h25a7 7 0 1 1 0 14H24a7 7 0 1 0 0 14h39a7 7 0 1 0 0 14m163 0a7 7 0 1 0 0-14 7 7 0 0 0 0 14"
-                          fill="var(--color-dark-blue30)"
-                        />
-                        <path
-                          d="M167 148h22.4M64 148h21.5zm-12.9 0H58zm143 0h2.9zM98 43.3l11.1 12.5m41-12.5L139 55.8zM124 39v16.8z"
-                          stroke="var(--color-dark-blue)"
-                        />
-                        <path d="M92.8 71h62.6l-5.6 8.4 7.5 5.6H90.9l8.4-5.6z" fill="var(--color-dark-blue10)" />
-                        <rect x="89" y="83" width="71" height="75" rx="2" fill="var(--color-white)" />
-                        <path
-                          d="M93.6 124V89.7a2.6 2.6 0 0 1 2.6-2.6l61 64a3.4 3.4 0 0 1-3.4 3.5H97a3.4 3.4 0 0 1-3.4-3.4zm0 7.5v-3.9z"
-                          fill="var(--color-dark-blue10)"
-                        />
-                        <path
-                          d="M90 124.5V86.9c0-1.5 1.3-2.8 2.8-2.8h65q1.7.1 1.8 1.9v68.2a3.7 3.7 0 0 1-3.7 3.7H93.7a3.7 3.7 0 0 1-3.7-3.7v-17.8m0-3.8v-4.2M91.9 84V73c0-1 .7-1.9 1.6-1.9h62.1q1.6.1 1.7 1.9v11"
-                          stroke="var(--color-dark-blue)"
-                        />
-                        <path
-                          d="M139.5 103.7a15 15 0 1 1-29.9 0M93 71.9l6.5 6.5a1 1 0 0 1-.2 1.6L92 84m64.5-12-6.3 6.4a1 1 0 0 0 .3 1.6l7.5 4"
-                          stroke="var(--color-dark-blue)"
-                        />
-                      </svg>
-                      <span className="title">{t(LanguageKey.Storeproduct_noitemfounded)}</span>
-                    </div>
-                  )}
-                  {showSearch.searchMode && searchQuery && searchResults.length > 0 && (
-                    <div className={styles.productsGrid}>
-                      {searchResults.map((product) => {
-                        const maxDiscountPrice = product.shortProduct.maxDiscountPrice;
-                        const minDiscountPrice = product.shortProduct.minDiscountPrice;
-                        const hasDiscount =
-                          maxDiscountPrice !== null && product.shortProduct.maxPrice - maxDiscountPrice !== 0;
-                        const finalPrice = hasDiscount
-                          ? maxDiscountPrice
-                          : (minDiscountPrice ?? product.shortProduct.maxPrice);
-
-                        return (
-                          <div
-                            className={styles.productCard}
-                            key={product.shortProduct.productId}
-                            onClick={() =>
-                              router.push(`/user/business/shop/${shopId}/product/${product.shortProduct.productId}`)
-                            }>
-                            <img
-                              title={product.shortProduct.title ?? ""}
-                              className={styles.productImage}
-                              loading="lazy"
-                              decoding="async"
-                              alt={product.shortProduct.title ?? ""}
-                              src={baseMediaUrl + product.shortProduct.thumbnailMediaUrl}
-                            />
-                            <div className={styles.likesCounters}>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="18 "
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="var(--text-h1)">
-                                <path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.5 4.4 3 7.5 3A6 6 0 0 1 12 5a6 6 0 0 1 4.5-2c3 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.5 11.5z" />
-                              </svg>
-                              <span>{product.shortProduct.likeCount}</span>
+                                  </div>
+                                );
+                              })}
                             </div>
 
-                            <div className={styles.productDetails}>
-                              <h1 className={styles.productName} title={product.shortProduct.title ?? undefined}>
-                                {product.shortProduct.title}
-                              </h1>
+                            <div ref={loaderRef} className={styles.loadMore}>
+                              {loadingMore && (
+                                <>
+                                  <div className={styles.spinner} />
+                                  <span>{t(LanguageKey.loadingmoreproducts)}</span>
+                                </>
+                              )}
+                              {!loadingMore && !hasMoreProducts && products.products.length > 0 && (
+                                <>{t(LanguageKey.noMoreProducts)}</>
+                              )}
+                            </div>
+                          </>
+                        )}
+                      </>
+                    )}
+                  </div>
+                )}
+                {showSearch.loading && <Loading />}
+                {showSearch.noResult && (
+                  <div className={styles.noSearchResults}>
+                    <svg
+                      fill="none"
+                      width="300"
+                      strokeWidth="2.5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 250 200">
+                      <path
+                        d="M63 134h91q.8 0 1.5-.2.7.2 1.5.2h52a7 7 0 1 0 0-14h-6a7 7 0 1 1 0-14h19a7 7 0 1 0 0-14h-22a7 7 0 1 0 0-14h-64a7 7 0 1 0 0-14H79a7 7 0 1 0 0 14H39a7 7 0 1 0 0 14h25a7 7 0 1 1 0 14H24a7 7 0 1 0 0 14h39a7 7 0 1 0 0 14m163 0a7 7 0 1 0 0-14 7 7 0 0 0 0 14"
+                        fill="var(--color-dark-blue30)"
+                      />
+                      <path
+                        d="M167 148h22.4M64 148h21.5zm-12.9 0H58zm143 0h2.9zM98 43.3l11.1 12.5m41-12.5L139 55.8zM124 39v16.8z"
+                        stroke="var(--color-dark-blue)"
+                      />
+                      <path d="M92.8 71h62.6l-5.6 8.4 7.5 5.6H90.9l8.4-5.6z" fill="var(--color-dark-blue10)" />
+                      <rect x="89" y="83" width="71" height="75" rx="2" fill="var(--color-white)" />
+                      <path
+                        d="M93.6 124V89.7a2.6 2.6 0 0 1 2.6-2.6l61 64a3.4 3.4 0 0 1-3.4 3.5H97a3.4 3.4 0 0 1-3.4-3.4zm0 7.5v-3.9z"
+                        fill="var(--color-dark-blue10)"
+                      />
+                      <path
+                        d="M90 124.5V86.9c0-1.5 1.3-2.8 2.8-2.8h65q1.7.1 1.8 1.9v68.2a3.7 3.7 0 0 1-3.7 3.7H93.7a3.7 3.7 0 0 1-3.7-3.7v-17.8m0-3.8v-4.2M91.9 84V73c0-1 .7-1.9 1.6-1.9h62.1q1.6.1 1.7 1.9v11"
+                        stroke="var(--color-dark-blue)"
+                      />
+                      <path
+                        d="M139.5 103.7a15 15 0 1 1-29.9 0M93 71.9l6.5 6.5a1 1 0 0 1-.2 1.6L92 84m64.5-12-6.3 6.4a1 1 0 0 0 .3 1.6l7.5 4"
+                        stroke="var(--color-dark-blue)"
+                      />
+                    </svg>
+                    <span className="title">{t(LanguageKey.Storeproduct_noitemfounded)}</span>
+                  </div>
+                )}
+                {showSearch.searchMode && searchQuery && searchResults.length > 0 && (
+                  <div className={styles.productsGrid}>
+                    {searchResults.map((product) => {
+                      const maxDiscountPrice = product.shortProduct.maxDiscountPrice;
+                      const minDiscountPrice = product.shortProduct.minDiscountPrice;
+                      const hasDiscount =
+                        maxDiscountPrice !== null && product.shortProduct.maxPrice - maxDiscountPrice !== 0;
+                      const finalPrice = hasDiscount
+                        ? maxDiscountPrice
+                        : (minDiscountPrice ?? product.shortProduct.maxPrice);
 
-                              <div className={styles.productaction}>
-                                <div className={styles.productPriceparent}>
-                                  {hasDiscount && (
-                                    <div className={styles.priceTop}>
-                                      <div className={styles.originalPrice}>
-                                        <PriceFormater
-                                          pricetype={product.shortProduct.priceType}
-                                          fee={product.shortProduct.maxPrice}
-                                          className={PriceFormaterClassName.PostPrice}
-                                        />
-                                      </div>
-                                      <span className={styles.discountBadge}>
-                                        {Math.round(
-                                          ((product.shortProduct.maxPrice - maxDiscountPrice) /
-                                            product.shortProduct.maxPrice) *
-                                            100 *
-                                            100,
-                                        ) / 100}
-                                        %
-                                      </span>
-                                    </div>
-                                  )}
-                                  <div className={styles.finalPrice}>
-                                    {product.shortProduct.availabilityStatus === AvailabilityStatus.Available ? (
+                      return (
+                        <div
+                          className={styles.productCard}
+                          key={product.shortProduct.productId}
+                          onClick={() =>
+                            router.push(`/user/business/shop/${shopId}/product/${product.shortProduct.productId}`)
+                          }>
+                          <img
+                            title={product.shortProduct.title ?? ""}
+                            className={styles.productImage}
+                            loading="lazy"
+                            decoding="async"
+                            alt={product.shortProduct.title ?? ""}
+                            src={baseMediaUrl + product.shortProduct.thumbnailMediaUrl}
+                          />
+                          <div className={styles.likesCounters}>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="18 "
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="var(--text-h1)">
+                              <path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.5 4.4 3 7.5 3A6 6 0 0 1 12 5a6 6 0 0 1 4.5-2c3 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.5 11.5z" />
+                            </svg>
+                            <span>{product.shortProduct.likeCount}</span>
+                          </div>
+
+                          <div className={styles.productDetails}>
+                            <h1 className={styles.productName} title={product.shortProduct.title ?? undefined}>
+                              {product.shortProduct.title}
+                            </h1>
+
+                            <div className={styles.productaction}>
+                              <div className={styles.productPriceparent}>
+                                {hasDiscount && (
+                                  <div className={styles.priceTop}>
+                                    <div className={styles.originalPrice}>
                                       <PriceFormater
                                         pricetype={product.shortProduct.priceType}
-                                        fee={finalPrice}
+                                        fee={product.shortProduct.maxPrice}
                                         className={PriceFormaterClassName.PostPrice}
                                       />
-                                    ) : (
-                                      <>--</>
-                                    )}
+                                    </div>
+                                    <span className={styles.discountBadge}>
+                                      {Math.round(
+                                        ((product.shortProduct.maxPrice - maxDiscountPrice) /
+                                          product.shortProduct.maxPrice) *
+                                          100 *
+                                          100,
+                                      ) / 100}
+                                      %
+                                    </span>
                                   </div>
+                                )}
+                                <div className={styles.finalPrice}>
+                                  {product.shortProduct.availabilityStatus === AvailabilityStatus.Available ? (
+                                    <PriceFormater
+                                      pricetype={product.shortProduct.priceType}
+                                      fee={finalPrice}
+                                      className={PriceFormaterClassName.PostPrice}
+                                    />
+                                  ) : (
+                                    <>--</>
+                                  )}
                                 </div>
-                                <div className={styles.productstatus}>
-                                  {renderAvailabilityStatus(product.shortProduct.availabilityStatus)}
-                                </div>
+                              </div>
+                              <div className={styles.productstatus}>
+                                {renderAvailabilityStatus(product.shortProduct.availabilityStatus)}
                               </div>
                             </div>
                           </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-          </>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </>
+          )}
         </>
-      )
+      </>
     );
 };
 

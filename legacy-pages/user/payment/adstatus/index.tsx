@@ -12,10 +12,9 @@ export default function AdPayment() {
   });
   if (session && session!.user.currentIndex > -1) router.push("/");
   return (
-    session?.user.currentIndex === -1 && (
-      <div>
-        <h1>Ad_Payment</h1>
-      </div>
-    )
+    // session?.user.currentIndex === -1 &&
+    <div>
+      <h1>Ad_Payment</h1>
+    </div>
   );
 }

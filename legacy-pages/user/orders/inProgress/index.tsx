@@ -382,167 +382,166 @@ const InProgress = () => {
   }, []);
 
   return (
-    session?.user.currentIndex === -1 && (
-      <>
-        {loading && <Loading />}
-        {!loading && (
-          <div className={styles.orderstepcontent}>
-            <div
-              onScroll={handleScroll}
-              className={styles.tableContainer}
-              onMouseDown={handleMouseDown}
-              onMouseLeave={() => setIsDragging(false)}
-              onMouseUp={() => setIsDragging(false)}
-              ref={tableContainerRef}>
-              {/* نمایش پاپ‌آپ در صورت انتخاب شدن یک یا چند چک‌باکس */}
+    // session?.user.currentIndex === -1 &&
+    <>
+      {loading && <Loading />}
+      {!loading && (
+        <div className={styles.orderstepcontent}>
+          <div
+            onScroll={handleScroll}
+            className={styles.tableContainer}
+            onMouseDown={handleMouseDown}
+            onMouseLeave={() => setIsDragging(false)}
+            onMouseUp={() => setIsDragging(false)}
+            ref={tableContainerRef}>
+            {/* نمایش پاپ‌آپ در صورت انتخاب شدن یک یا چند چک‌باکس */}
 
-              <table className={styles.table}>
-                <thead className={styles.headertable}>
-                  <tr>
-                    <th style={{ minWidth: "50px" }}>#</th>
-                    <th style={{ minWidth: "95px" }}>
-                      {labels.orderId}
-                      {isSomeSelected && (
-                        <div className={styles.selectedmenu}>
-                          <p>
-                            {t(LanguageKey.messagesetting_selectedwords)} ( <strong>{state.selectedOrders.size}</strong>{" "}
-                            )
-                          </p>
-                          <img
-                            onClick={() => dispatch({ type: "DESELECT_ALL" })}
-                            style={{
-                              cursor: "pointer",
-                              width: "30px",
-                              height: "30px",
-                              padding: "var(--padding-5)",
-                            }}
-                            title="ℹ️ close"
-                            src="/deleteHashtag.svg"
-                          />
-                          <img
-                            onClick={() => {
-                              handleRejectOrder(state.selectedOrders);
-                            }}
-                            style={{
-                              cursor: "pointer",
-                              width: "30px",
-                              height: "30px",
-                              padding: "var(--padding-5)",
-                            }}
-                            title="ℹ️ approve"
-                            src="/click-hashtag.svg"
-                          />
-                        </div>
-                      )}
-                    </th>
-                    <th style={{ minWidth: "160px" }}>{labels.customer}</th>
-                    <th style={{ minWidth: "100px" }}>{labels.status}</th>
-                    <th style={{ minWidth: "50px" }}>{labels.items}</th>
-                    <th style={{ minWidth: "100px" }}>{labels.price}</th>
-                    <th style={{ minWidth: "85px" }}>{labels.orderDate}</th>
-                    <th style={{ minWidth: "75px" }}>{labels.delivery}</th>
-                    <th style={{ minWidth: "110px" }}>{labels.destination}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {orders.items.map((order, index) => (
-                    <tr
-                      onClick={() => handleRowClick(order.order.id, order.businessProfile?.instagramerId)}
-                      key={index}
-                      className={styles.row}>
-                      <td style={{ minWidth: "50px" }} title={`order-${order.order.id}`}>{`${index + 1}`}</td>
-                      <td
-                        style={{ minWidth: "90px" }}
-                        className={
-                          state.clickedOrders.has(order.order.id) ? styles.ordernumberviewed : styles.ordernumber
-                        }>
-                        {order.order.id}
-                        {/* {clickedOrders.has(order.id) && <span> ✓</span>} */}
-                      </td>
-
-                      <td style={{ minWidth: "160px" }} className={styles.customer}>
+            <table className={styles.table}>
+              <thead className={styles.headertable}>
+                <tr>
+                  <th style={{ minWidth: "50px" }}>#</th>
+                  <th style={{ minWidth: "95px" }}>
+                    {labels.orderId}
+                    {isSomeSelected && (
+                      <div className={styles.selectedmenu}>
+                        <p>
+                          {t(LanguageKey.messagesetting_selectedwords)} ( <strong>{state.selectedOrders.size}</strong> )
+                        </p>
                         <img
-                          loading="lazy"
-                          decoding="async"
-                          src={order.businessProfile ? basePictureUrl + order.businessProfile!.profileUrl : ""}
-                          alt="profile"
-                          className="instagramimage"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = "/no-profile.svg";
+                          onClick={() => dispatch({ type: "DESELECT_ALL" })}
+                          style={{
+                            cursor: "pointer",
+                            width: "30px",
+                            height: "30px",
+                            padding: "var(--padding-5)",
                           }}
+                          title="ℹ️ close"
+                          src="/deleteHashtag.svg"
                         />
-                        <div className="instagramprofiledetail">
-                          <div className="instagramusername">
-                            {order.businessProfile ? order.businessProfile!.fullName : ""}
-                          </div>
-                          <div className="instagramid translate">
-                            {order.businessProfile ? "@" + order.businessProfile!.username : ""}
-                          </div>
-                        </div>
-                      </td>
-                      <td
-                        style={{ minWidth: "150px" }}
-                        className={`${styles.status} ${
-                          order.order.status === OrderStep.Paid
-                            ? styles.pickupRequest
-                            : order.order.status === OrderStep.InstagramerAccepted
-                              ? styles.pickedup
-                              : ""
-                        }`}>
-                        {order.order.status === OrderStep.Paid && (
-                          <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 25">
-                            <path
-                              d="m9 8.94 3-3.01m0 0 3 3m-3-3v8.02m-6 2a19 19 0 0 0 12 0M9 22h6c5 0 7-2 7-7V9c0-5-2-7-7-7H9C4 2 2 4 2 9v6c0 5 2 7 7 7"
-                              stroke="var(--color-purple)"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        )}
-                        {order.order.status === OrderStep.InstagramerAccepted && (
-                          <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 20">
-                            <path
-                              d="m6.78 4.7 6.48 3.75v2.28m-9.98-4 6.48 3.74 6.47-3.75M9.76 18v-7.54m6.76-2.7v5.46c0 .73-.39 1.4-1.01 1.76l-4.74 2.73c-.62.36-1.4.36-2.02 0L4 14.98a2 2 0 0 1-1-1.76V7.76c0-.73.39-1.4 1.01-1.76l4.74-2.73c.62-.36 1.4-.36 2.02 0L15.51 6a2 2 0 0 1 1.01 1.76"
-                              stroke="var(--color-firoze)"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        )}
-                        <span>
-                          {order.order.status === OrderStep.Paid
-                            ? t(LanguageKey.Storeorder_requestedpickup)
-                            : order.order.status === OrderStep.InstagramerAccepted
-                              ? t(LanguageKey.Storeorder_Pickedup)
-                              : ""}
-                        </span>
-                      </td>
-                      <td style={{ minWidth: "50px" }} className={styles.items}>
-                        {order.order.itemCount}
-                      </td>
+                        <img
+                          onClick={() => {
+                            handleRejectOrder(state.selectedOrders);
+                          }}
+                          style={{
+                            cursor: "pointer",
+                            width: "30px",
+                            height: "30px",
+                            padding: "var(--padding-5)",
+                          }}
+                          title="ℹ️ approve"
+                          src="/click-hashtag.svg"
+                        />
+                      </div>
+                    )}
+                  </th>
+                  <th style={{ minWidth: "160px" }}>{labels.customer}</th>
+                  <th style={{ minWidth: "100px" }}>{labels.status}</th>
+                  <th style={{ minWidth: "50px" }}>{labels.items}</th>
+                  <th style={{ minWidth: "100px" }}>{labels.price}</th>
+                  <th style={{ minWidth: "85px" }}>{labels.orderDate}</th>
+                  <th style={{ minWidth: "75px" }}>{labels.delivery}</th>
+                  <th style={{ minWidth: "110px" }}>{labels.destination}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.items.map((order, index) => (
+                  <tr
+                    onClick={() => handleRowClick(order.order.id, order.businessProfile?.instagramerId)}
+                    key={index}
+                    className={styles.row}>
+                    <td style={{ minWidth: "50px" }} title={`order-${order.order.id}`}>{`${index + 1}`}</td>
+                    <td
+                      style={{ minWidth: "90px" }}
+                      className={
+                        state.clickedOrders.has(order.order.id) ? styles.ordernumberviewed : styles.ordernumber
+                      }>
+                      {order.order.id}
+                      {/* {clickedOrders.has(order.id) && <span> ✓</span>} */}
+                    </td>
 
-                      <td style={{ minWidth: "100px" }} className={styles.fee}>
-                        <PriceFormater
-                          fee={order.order.totalPrice}
-                          pricetype={order.order.priceType}
-                          className={PriceFormaterClassName.PostPrice}
-                        />
-                      </td>
-                      <td style={{ minWidth: "85px" }} className={styles.date}>
-                        {new DateObject({
-                          date: order.order.createdTime * 1000,
-                          calendar: initialzedTime().calendar,
-                          locale: initialzedTime().locale,
-                        }).format("MM/DD/YYYY ")}
-                        <br />
-                        {new DateObject({
-                          date: order.order.createdTime * 1000,
-                          calendar: initialzedTime().calendar,
-                          locale: initialzedTime().locale,
-                        }).format(" hh:mm A")}
-                        {/* <span className={styles.day}>
+                    <td style={{ minWidth: "160px" }} className={styles.customer}>
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={order.businessProfile ? basePictureUrl + order.businessProfile!.profileUrl : ""}
+                        alt="profile"
+                        className="instagramimage"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = "/no-profile.svg";
+                        }}
+                      />
+                      <div className="instagramprofiledetail">
+                        <div className="instagramusername">
+                          {order.businessProfile ? order.businessProfile!.fullName : ""}
+                        </div>
+                        <div className="instagramid translate">
+                          {order.businessProfile ? "@" + order.businessProfile!.username : ""}
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      style={{ minWidth: "150px" }}
+                      className={`${styles.status} ${
+                        order.order.status === OrderStep.Paid
+                          ? styles.pickupRequest
+                          : order.order.status === OrderStep.InstagramerAccepted
+                            ? styles.pickedup
+                            : ""
+                      }`}>
+                      {order.order.status === OrderStep.Paid && (
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 25">
+                          <path
+                            d="m9 8.94 3-3.01m0 0 3 3m-3-3v8.02m-6 2a19 19 0 0 0 12 0M9 22h6c5 0 7-2 7-7V9c0-5-2-7-7-7H9C4 2 2 4 2 9v6c0 5 2 7 7 7"
+                            stroke="var(--color-purple)"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      )}
+                      {order.order.status === OrderStep.InstagramerAccepted && (
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 20">
+                          <path
+                            d="m6.78 4.7 6.48 3.75v2.28m-9.98-4 6.48 3.74 6.47-3.75M9.76 18v-7.54m6.76-2.7v5.46c0 .73-.39 1.4-1.01 1.76l-4.74 2.73c-.62.36-1.4.36-2.02 0L4 14.98a2 2 0 0 1-1-1.76V7.76c0-.73.39-1.4 1.01-1.76l4.74-2.73c.62-.36 1.4-.36 2.02 0L15.51 6a2 2 0 0 1 1.01 1.76"
+                            stroke="var(--color-firoze)"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      )}
+                      <span>
+                        {order.order.status === OrderStep.Paid
+                          ? t(LanguageKey.Storeorder_requestedpickup)
+                          : order.order.status === OrderStep.InstagramerAccepted
+                            ? t(LanguageKey.Storeorder_Pickedup)
+                            : ""}
+                      </span>
+                    </td>
+                    <td style={{ minWidth: "50px" }} className={styles.items}>
+                      {order.order.itemCount}
+                    </td>
+
+                    <td style={{ minWidth: "100px" }} className={styles.fee}>
+                      <PriceFormater
+                        fee={order.order.totalPrice}
+                        pricetype={order.order.priceType}
+                        className={PriceFormaterClassName.PostPrice}
+                      />
+                    </td>
+                    <td style={{ minWidth: "85px" }} className={styles.date}>
+                      {new DateObject({
+                        date: order.order.createdTime * 1000,
+                        calendar: initialzedTime().calendar,
+                        locale: initialzedTime().locale,
+                      }).format("MM/DD/YYYY ")}
+                      <br />
+                      {new DateObject({
+                        date: order.order.createdTime * 1000,
+                        calendar: initialzedTime().calendar,
+                        locale: initialzedTime().locale,
+                      }).format(" hh:mm A")}
+                      {/* <span className={styles.day}>
                     {new DateObject(v.date).format("YYYY")}
                   </span>
                   /
@@ -561,34 +560,33 @@ const InProgress = () => {
                   <span className={styles.hour}>
                     {new DateObject(v.date).format("mm A")}
                   </span> */}
-                      </td>
+                    </td>
 
-                      <td
-                        style={{ minWidth: "75px" }}
-                        className={`${styles.delivery} ${styles[specifyLogistic(order.order.logesticId)]}`}>
-                        {specifyLogistic(order.order.logesticId)}
-                      </td>
-                      <td style={{ minWidth: "110px" }} className={styles.destination}>
-                        {order.order.city ? order.order.city : "--"}
-                      </td>
-                    </tr>
-                  ))}
-                  {loadingMore && <RingLoader />}
-                </tbody>
-              </table>
-            </div>
+                    <td
+                      style={{ minWidth: "75px" }}
+                      className={`${styles.delivery} ${styles[specifyLogistic(order.order.logesticId)]}`}>
+                      {specifyLogistic(order.order.logesticId)}
+                    </td>
+                    <td style={{ minWidth: "110px" }} className={styles.destination}>
+                      {order.order.city ? order.order.city : "--"}
+                    </td>
+                  </tr>
+                ))}
+                {loadingMore && <RingLoader />}
+              </tbody>
+            </table>
           </div>
-        )}
-        {orderDetailId && (
-          <OrderDetail
-            removeMask={() => setOrderDetailId(null)}
-            orderDetail={orderDetailId!}
-            handleRejectOrder={(orderId: string) => handleRejectOrder(new Set([orderId]))}
-          />
-        )}
-        {ticketTitle && <TicketTitle removeMask={() => setTicketTitle(null)} orderId={ticketTitle} />}
-      </>
-    )
+        </div>
+      )}
+      {orderDetailId && (
+        <OrderDetail
+          removeMask={() => setOrderDetailId(null)}
+          orderDetail={orderDetailId!}
+          handleRejectOrder={(orderId: string) => handleRejectOrder(new Set([orderId]))}
+        />
+      )}
+      {ticketTitle && <TicketTitle removeMask={() => setTicketTitle(null)} orderId={ticketTitle} />}
+    </>
   );
 };
 

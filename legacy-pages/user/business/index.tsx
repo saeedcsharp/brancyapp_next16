@@ -39,28 +39,24 @@ export default function Business() {
     },
   });
 
-  if (session && session.user.currentIndex > -1) {
-    router.push("/");
-    return null;
-  }
+  // if (session && session.user.currentIndex > -1) {
+  //   router.push("/");
+  //   return null;
+  // }
 
   return (
-    session?.user.currentIndex === -1 && (
-      <div className={styles.container}>
-        <div className={styles.typeGrid}>
-          {typeCards.map((card) => (
-            <Link
-              key={card.slug}
-              href={`/user/business/${card.slug}`}
-              className={`${styles.typeCard} ${card.cardClass}`}>
-              <div className={`${styles.typeCardIcon} ${card.iconClass}`}>{card.icon}</div>
-              <p className={styles.typeCardTitle}>{card.label}</p>
-              <p className={styles.typeCardDesc}>{card.description}</p>
-              <span className={styles.typeCardArrow}>→</span>
-            </Link>
-          ))}
-        </div>
+    // session?.user.currentIndex === -1 &&
+    <div className={styles.container}>
+      <div className={styles.typeGrid}>
+        {typeCards.map((card) => (
+          <Link key={card.slug} href={`/user/business/${card.slug}`} className={`${styles.typeCard} ${card.cardClass}`}>
+            <div className={`${styles.typeCardIcon} ${card.iconClass}`}>{card.icon}</div>
+            <p className={styles.typeCardTitle}>{card.label}</p>
+            <p className={styles.typeCardDesc}>{card.description}</p>
+            <span className={styles.typeCardArrow}>→</span>
+          </Link>
+        ))}
       </div>
-    )
+    </div>
   );
 }

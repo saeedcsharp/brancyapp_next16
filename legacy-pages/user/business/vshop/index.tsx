@@ -121,44 +121,43 @@ export default function BusinessVShop() {
     fetchDelay: 0,
   });
 
-  if (session && session.user.currentIndex > -1) {
-    router.push("/");
-    return null;
-  }
+  // if (session && session.user.currentIndex > -1) {
+  //   router.push("/");
+  //   return null;
+  // }
 
   return (
-    session?.user.currentIndex === -1 && (
-      <>
-        <Head>
-          <title>Brancy ▸ Business › VShop</title>
-          <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        </Head>
-        <div className={styles.container} ref={containerRef}>
-          <Link href="/user/business" className={styles.backBtn}>
-            ← Back
-          </Link>
-          {loading && items.length === 0 ? (
-            <div className={styles.loadingWrap}>
-              <div className={styles.spinner} />
+    // session?.user.currentIndex === -1 &&
+    <>
+      <Head>
+        <title>Brancy ▸ Business › VShop</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+      </Head>
+      <div className={styles.container} ref={containerRef}>
+        <Link href="/user/business" className={styles.backBtn}>
+          ← Back
+        </Link>
+        {loading && items.length === 0 ? (
+          <div className={styles.loadingWrap}>
+            <div className={styles.spinner} />
+          </div>
+        ) : items.length === 0 ? (
+          <p className={styles.empty}>No VShops found.</p>
+        ) : (
+          <>
+            <div className={styles.grid}>
+              {items.map((item) => (
+                <BusinessCard key={item.instagramerId} item={item} />
+              ))}
             </div>
-          ) : items.length === 0 ? (
-            <p className={styles.empty}>No VShops found.</p>
-          ) : (
-            <>
-              <div className={styles.grid}>
-                {items.map((item) => (
-                  <BusinessCard key={item.instagramerId} item={item} />
-                ))}
+            {isLoadingMore && (
+              <div className={styles.loadingWrap}>
+                <div className={styles.spinner} />
               </div>
-              {isLoadingMore && (
-                <div className={styles.loadingWrap}>
-                  <div className={styles.spinner} />
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      </>
-    )
+            )}
+          </>
+        )}
+      </div>
+    </>
   );
 }

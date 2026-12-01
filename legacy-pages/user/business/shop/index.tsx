@@ -66,25 +66,24 @@ export default function BusinessShop() {
     fetchData();
   }, [session]);
 
-  if (session && session.user.currentIndex > -1) {
-    router.push("/");
-    return null;
-  }
+  // if (session && session.user.currentIndex > -1) {
+  //   router.push("/");
+  //   return null;
+  // }
 
   return (
-    session?.user.currentIndex === -1 && (
-      <>
-        <Head>
-          <title>Brancy ▸ Business › Shop</title>
-          <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        </Head>
-        <div className={styles.container}>
-          <Link href="/user/business" className={styles.backBtn}>
-            ← Back
-          </Link>
-          {loading ? <Loading /> : <ShopPage fetchStorewData={fetchStorewData} data={storeMarkets} />}
-        </div>
-      </>
-    )
+    // session?.user.currentIndex === -1 &&
+    <>
+      <Head>
+        <title>Brancy ▸ Business › Shop</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+      </Head>
+      <div className={styles.container}>
+        <Link href="/user/business" className={styles.backBtn}>
+          ← Back
+        </Link>
+        {loading ? <Loading /> : <ShopPage fetchStorewData={fetchStorewData} data={storeMarkets} />}
+      </div>
+    </>
   );
 }

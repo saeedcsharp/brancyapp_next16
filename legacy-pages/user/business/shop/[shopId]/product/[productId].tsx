@@ -969,7 +969,7 @@ export default function Product() {
     fetchData();
     hasFetched.current = true;
   }, [session]);
-  if (session && session.user.currentIndex > -1) router.push("/");
+  // if (session && session.user.currentIndex > -1) router.push("/");
 
   // useEffect(() => {
   //   if (loadinQuery) return;
@@ -1112,9 +1112,9 @@ export default function Product() {
     hasFetched.current = true;
   }, [session, fetchData]);
 
-  useEffect(() => {
-    if (session && session.user.currentIndex > -1) router.push("/");
-  }, [session, router]);
+  // useEffect(() => {
+  //   if (session && session.user.currentIndex > -1) router.push("/");
+  // }, [session, router]);
 
   // Auto-deselect unavailable selections with proper memoization
   useEffect(() => {
@@ -1175,7 +1175,7 @@ export default function Product() {
   else
     return (
       session &&
-      session.user.currentIndex === -1 &&
+      // session.user.currentIndex === -1 &&
       (loading ? (
         <Loading />
       ) : (
