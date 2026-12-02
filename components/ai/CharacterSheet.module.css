@@ -394,48 +394,6 @@
   margin: 0;
 }
 
-.modeControl {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-10);
-  padding: 10px;
-  border: 1px solid var(--color-gray30);
-  border-radius: var(--br8);
-  background: var(--color-gray10);
-}
-
-.modeCopy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.modeCopy strong {
-  color: var(--text-h1);
-  font-size: var(--font-12);
-}
-
-.modeCopy small {
-  color: var(--text-h2);
-  font-size: var(--font-10);
-}
-
-.modeSwitch {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-8);
-  color: var(--text-h2);
-  font-size: var(--font-10);
-  white-space: nowrap;
-}
-
-.modeSwitch span:last-child {
-  color: var(--color-dark-blue);
-  font-weight: var(--weight-700);
-}
-
 .referenceUpload:focus-within,
 .referenceRemove:focus-visible {
   outline: 2px solid var(--color-dark-blue);
@@ -457,61 +415,6 @@
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.referenceSlotGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: var(--gap-10);
-}
-
-.referenceSlot {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--gap-10);
-  padding: 10px;
-  border: 1px solid var(--color-gray30);
-  border-radius: var(--br8);
-  background: var(--color-gray10);
-}
-
-.referenceSlotHeader {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--gap-10);
-}
-
-.referenceSlotHeader > div {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.referenceSlotHeader strong {
-  color: var(--text-h1);
-  font-size: var(--font-12);
-}
-
-.referenceSlotHeader small {
-  color: var(--text-h2);
-  font-size: var(--font-10);
-  line-height: 1.5;
-}
-
-.referenceSlotHeader > span {
-  display: grid;
-  min-width: 24px;
-  height: 24px;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--color-dark-blue);
-  background: var(--color-dark-blue10);
-  font-size: var(--font-10);
-  font-weight: var(--weight-700);
 }
 
 .labeledControl {
@@ -681,15 +584,6 @@
 
   .jsonPromptHeader small {
     text-align: start;
-  }
-
-  .modeControl {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .modeSwitch {
-    justify-content: space-between;
   }
 
   .topActions,

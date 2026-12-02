@@ -1,5 +1,4 @@
 import InputBox from "brancy/components/design/inputBox/inputBox";
-import SwitchButton from "brancy/components/design/switchButton/switchButton";
 import TextArea from "brancy/components/design/textArea/textArea";
 import { internalNotify, InternalResponseType, NotifType } from "brancy/components/notifications/notificationBox";
 import MediaCreator, { getUniqueModels } from "brancy/components/ai/mediaCreator";
@@ -13,23 +12,14 @@ import styles from "./CharacterSheet.module.css";
 import creatorStyles from "./mediaCreator.module.css";
 
 type IdentityType = "human" | "product" | "animal";
-type CharacterSheetMode = "auto" | "advanced";
 type SectionKey = "type" | "settings";
 
 interface ReferenceItem {
   id: string;
   name: string;
   url: string;
-  slotId: string;
-  slotLabel: string;
   // null while the upload is in progress
   fileName: string | null;
-}
-
-interface ReferenceSlot {
-  id: string;
-  label: string;
-  description: string;
 }
 
 interface CharacterSheetProps {
@@ -55,52 +45,6 @@ const IDENTITY_TYPES: Array<{ id: IdentityType; label: string; description: stri
   { id: "human", label: "Human", description: "People, characters, faces, clothing, and poses" },
   { id: "animal", label: "Animal", description: "Animals, anatomy, fur, and markings" },
 ];
-const REFERENCE_SLOTS: Record<IdentityType, ReferenceSlot[]> = {
-  human: [
-    { id: "face", label: "Face", description: "Clear front and 3/4 face references with visible features." },
-    { id: "full-body", label: "Full body", description: "Head-to-toe view for proportions and silhouette." },
-    { id: "style", label: "Style and clothing", description: "Outfit, styling, colors, and clothing details." },
-    { id: "hair", label: "Hair and makeup", description: "Hair shape, color, texture, and makeup details." },
-    { id: "body", label: "Body and proportions", description: "Clear body shape, posture, and proportion references." },
-    { id: "accessories", label: "Accessories", description: "Glasses, jewelry, bags, shoes, or signature items." },
-    { id: "details", label: "Distinctive details", description: "Scars, tattoos, marks, or other identity details." },
-  ],
-  product: [
-    { id: "front", label: "Front view", description: "Primary product view with the full silhouette visible." },
-    { id: "back-sides", label: "Back and sides", description: "Back, side, and construction details." },
-    { id: "logo-branding", label: "Brand and logo", description: "Logo, brand mark, typography, and placement." },
-    { id: "packaging", label: "Packaging", description: "Packaging shape, labels, and printed details." },
-    {
-      id: "material",
-      label: "Material and surface",
-      description: "Texture, finish, reflectivity, and material response.",
-    },
-    {
-      id: "scale",
-      label: "Scale and dimensions",
-      description: "Product scale beside a hand, person, or known object.",
-    },
-    {
-      id: "details",
-      label: "Product details",
-      description: "Buttons, ports, seams, caps, and distinctive components.",
-    },
-    { id: "components", label: "Components", description: "Separate parts, attachments, and construction details." },
-    {
-      id: "distinctive-details",
-      label: "Distinctive details",
-      description: "Any feature that must remain recognizable.",
-    },
-  ],
-  animal: [
-    { id: "face", label: "Face and eyes", description: "Clear face, eyes, muzzle, and expression references." },
-    { id: "full-body", label: "Full body", description: "Head-to-tail view for anatomy and proportions." },
-    { id: "fur-markings", label: "Fur and markings", description: "Fur texture, colors, patterns, and markings." },
-    { id: "profile", label: "Profile and ears", description: "Profile, ears, tail, and species-defining shape." },
-    { id: "pose", label: "Pose and movement", description: "Natural standing, sitting, or movement references." },
-    { id: "accessories", label: "Accessories", description: "Collar, tags, clothing, or identification details." },
-  ],
-};
 const TYPE_PROMPTS: Record<IdentityType, string> = {
   human:
     "Create a consistent human character sheet with stable facial features, body proportions, clothing, expressions, and poses across every view.",
@@ -203,7 +147,6 @@ export default function CharacterSheet({
   const { t } = useTranslation();
   const { data: session } = useSession();
   const [identityType, setIdentityType] = useState<IdentityType>("human");
-  const [characterSheetMode, setCharacterSheetMode] = useState<CharacterSheetMode>("auto");
   const [identityName, setIdentityName] = useState("");
   const [description, setDescription] = useState("");
   const [references, setReferences] = useState<ReferenceItem[]>([]);
@@ -241,8 +184,6 @@ export default function CharacterSheet({
       .join(",") || "image/*";
   const isUploading = uploadProgress !== null;
   const canAddReference = !!referenceInput && !!session && !isUploading && references.length < maxReferences;
-  const selectedType = IDENTITY_TYPES.find((item) => item.id === identityType) ?? IDENTITY_TYPES[0];
-  const referenceSlots = REFERENCE_SLOTS[identityType];
 
   useEffect(() => {
     try {
@@ -250,7 +191,6 @@ export default function CharacterSheet({
       if (!rawDraft) return;
       const draft = JSON.parse(rawDraft) as {
         identityType?: IdentityType | "object" | "custom";
-        characterSheetMode?: CharacterSheetMode;
         identityName?: string;
         description?: string;
         openSections?: SectionKey[];
@@ -259,9 +199,6 @@ export default function CharacterSheet({
         setIdentityType("product");
       } else if (draft.identityType && IDENTITY_TYPES.some((option) => option.id === draft.identityType)) {
         setIdentityType(draft.identityType);
-      }
-      if (draft.characterSheetMode === "auto" || draft.characterSheetMode === "advanced") {
-        setCharacterSheetMode(draft.characterSheetMode);
       }
       if (typeof draft.identityName === "string") setIdentityName(draft.identityName);
       if (typeof draft.description === "string") setDescription(draft.description);
@@ -282,7 +219,6 @@ export default function CharacterSheet({
         CHARACTER_SHEET_DRAFT_KEY,
         JSON.stringify({
           identityType,
-          characterSheetMode,
           identityName,
           description,
           openSections: Array.from(openSections),
@@ -291,7 +227,7 @@ export default function CharacterSheet({
     } catch {
       // Storage can fail in privacy mode or on quota errors; keep state in memory only.
     }
-  }, [characterSheetMode, description, identityName, identityType, openSections]);
+  }, [description, identityName, identityType, openSections]);
 
   // MediaCreator clears its prompt on model change, so the type template is re-applied per model.
   useEffect(() => {
@@ -334,11 +270,7 @@ export default function CharacterSheet({
     setReferences((current) => current.filter((item) => item.id !== reference.id));
   };
 
-  const handleReferenceFiles = async (
-    event: ChangeEvent<HTMLInputElement>,
-    slotId = "general",
-    slotLabel = "General reference",
-  ) => {
+  const handleReferenceFiles = async (event: ChangeEvent<HTMLInputElement>) => {
     const requestedFiles = Array.from(event.target.files ?? []);
     event.target.value = "";
     const capacity = Math.max(0, maxReferences - references.length);
@@ -355,8 +287,6 @@ export default function CharacterSheet({
         id: `reference-${referenceIdRef.current}`,
         name: file.name,
         url,
-        slotId,
-        slotLabel,
         fileName: null,
       };
       return { file, reference };
@@ -379,7 +309,7 @@ export default function CharacterSheet({
     setUploadProgress(null);
   };
 
-  const renderAddReferenceButton = (label: string, slotId?: string, slotLabel?: string) => (
+  const renderAddReferenceButton = (label: string) => (
     <label
       className={`${creatorStyles.uploadBox} ${styles.referenceUpload} ${!canAddReference ? styles.referenceUploadDisabled : ""}`}>
       <img src="/icon-plus2.svg" width="40" alt="" />
@@ -396,9 +326,9 @@ export default function CharacterSheet({
         type="file"
         accept={referenceAccept}
         multiple={maxReferences > 1}
-        onChange={(event) => void handleReferenceFiles(event, slotId, slotLabel)}
+        onChange={(event) => void handleReferenceFiles(event)}
         disabled={!canAddReference}
-        aria-label={slotLabel ? `${label}: ${t(slotLabel)}` : label}
+        aria-label={label}
       />
     </label>
   );
@@ -408,7 +338,7 @@ export default function CharacterSheet({
       <div
         className={`${creatorStyles.fileItem} ${reference.fileName ? "" : "fadeDiv"}`}
         key={reference.id}
-        title={`${t(reference.slotLabel)}: ${reference.name}`}>
+        title={reference.name}>
         <img className={creatorStyles.mediaPreview} src={reference.url} alt={reference.name} />
         <button
           type="button"
@@ -474,24 +404,6 @@ export default function CharacterSheet({
             </button>
           ))}
         </div>
-
-        <div className={styles.modeControl}>
-          <div className={styles.modeCopy}>
-            <strong>{t("Reference mode")}</strong>
-            <small>{t("Advanced groups reference images into type-specific slots.")}</small>
-          </div>
-          <div className={styles.modeSwitch}>
-            <span>{t("Auto")}</span>
-            <SwitchButton
-              name="character-sheet-mode"
-              checked={characterSheetMode === "advanced"}
-              handleToggle={(event) => setCharacterSheetMode(event.target.checked ? "advanced" : "auto")}
-              role="switch"
-              aria-label={t("Reference mode")}
-            />
-            <span>{t("Advanced")}</span>
-          </div>
-        </div>
       </AccordionSection>
     </>
   );
@@ -499,32 +411,9 @@ export default function CharacterSheet({
   const referenceSettings = referenceInput && (
     <div className="headerandinput">
       <div className="headertext">{t("Add reference images")}</div>
-      {characterSheetMode === "advanced" && (
-        <div className={styles.referenceSlotGrid}>
-          {referenceSlots.map((slot) => (
-            <article className={styles.referenceSlot} key={slot.id}>
-              <div className={styles.referenceSlotHeader}>
-                <div>
-                  <strong>{t(slot.label)}</strong>
-                  <small>{t(slot.description)}</small>
-                </div>
-                <span>{references.filter((reference) => reference.slotId === slot.id).length}</span>
-              </div>
-              <div className={creatorStyles.fileContainer}>
-                {renderAddReferenceButton(t("Add reference"), slot.id, slot.label)}
-                {renderReferencePreviews(references.filter((reference) => reference.slotId === slot.id))}
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
       <div className={creatorStyles.fileContainer}>
-        {renderAddReferenceButton(t(characterSheetMode === "advanced" ? "Add other references" : "Add images"))}
-        {renderReferencePreviews(
-          characterSheetMode === "advanced"
-            ? references.filter((reference) => !referenceSlots.some((slot) => slot.id === reference.slotId))
-            : references,
-        )}
+        {renderAddReferenceButton(t("Add images"))}
+        {renderReferencePreviews(references)}
       </div>
       {references.length > maxReferences && (
         <p className={styles.selectionHint}>

@@ -10,7 +10,7 @@ Character Sheet shows identity name, description and prompt before the subject-t
 
 Character Sheet identity name, description and prompt are always visible instead of appearing in a collapsible prompt section; saved prompt accordion state is ignored.
 
-Character Sheet reference images are now added inside Settings using the video creator's upload and preview styling; Advanced reference categories remain available and the selected model still controls accepted types and capacity.
+Character Sheet reference images are added inside Settings using the video creator's upload and preview styling, and the selected model still controls accepted types and capacity; the Auto/Advanced reference mode toggle and type-specific reference slots have been removed.
 
 Character Sheet lists Product, Human and Animal; Object and Custom are merged into Product, which retains shared reference guidance and is sent as `CharacterType.Product`. Human remains the default, and existing Object/Custom local drafts restore as Product.
 
