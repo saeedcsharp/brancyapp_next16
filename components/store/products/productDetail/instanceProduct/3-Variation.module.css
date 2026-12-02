@@ -267,7 +267,6 @@
   flex-direction: row;
   align-items: center;
   gap: var(--gap-20);
-  z-index: -1;
 }
 .addnewbtn {
   padding: var(--padding-5) var(--padding-10);

@@ -76,6 +76,8 @@ function IntanceVariation({
   const [refresh, setRefresh] = useState(false);
   const [selectedSubForDiscount, setSelectedSubForDiscount] = useState<IDiscount_ForClient | null>(null);
   const [repeatedSub, setRepeatedSub] = useState<number[][]>([]);
+  const hasAnyProperty =
+    titleVariation.length > 0 || !!productInstance.isColorVariation || !!productInstance.customVariation;
   // Add new state for deletion confirmation
   const [deleteConfirmation, setDeleteConfirmation] = useState<{
     show: boolean;
@@ -768,9 +770,9 @@ function IntanceVariation({
           ))}
           <div className={styles.addnewvariation}>
             <button
-              disabled={titleVariation.length === 0}
+              disabled={!hasAnyProperty}
               onClick={AddNewSubproduct}
-              className={`${styles.addnewbtn} ${titleVariation.length === 0 && "fadeDiv"}`}>
+              className={`${styles.addnewbtn} ${!hasAnyProperty && "fadeDiv"}`}>
               <svg width="25" height="25" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 20">
                 <path
                   d="M4.87 7.08a2.7 2.7 0 1 0 0-5.41 2.7 2.7 0 0 0 0 5.41m-.2 11.25a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5m11.66 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"
