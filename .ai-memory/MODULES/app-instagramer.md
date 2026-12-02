@@ -22,7 +22,7 @@ Follows existing Next/React/TypeScript project conventions.
 
 ## Execution Flow
 
-Execution starts from imports, route rendering, or helper calls depending on the module. The Instagramer group layout waits for NextAuth `status === "authenticated"` before rendering its sidebar, navbar, children, or session-dependent overlays; unauthenticated users are redirected to `/` by the session guard. AI routes are grouped under `/Ai`, with `/Ai` redirecting to `/Ai/creator` and the Flow and Agent workspace available at `/Ai/FlowandAgent`.
+Execution starts from imports, route rendering, or helper calls depending on the module. The Instagramer group layout waits for NextAuth `status === "authenticated"` before rendering its sidebar, navbar, children, or session-dependent overlays; unauthenticated users are redirected to `/` by the session guard. It also suppresses rendering when `session.user.currentIndex === -1` (redirecting to `/user` if not already switching) or while `SwitchAccount` is switching accounts (`onSwitchStart`), preventing child pages from remounting and firing Instagramer API calls during NextAuth `update()` transitions. AI routes are grouped under `/Ai`, with `/Ai` redirecting to `/Ai/creator` and the Flow and Agent workspace available at `/Ai/FlowandAgent`.
 
 ## Data Flow
 

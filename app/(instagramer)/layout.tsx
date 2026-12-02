@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import { MouseEvent, useRef, useState } from "react";
+import { MouseEvent, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import LeftHamMenue from "brancy/components/hambergurMenu/leftHamMenu";
 import NavbarHeader from "brancy/components/navbar/instagramerNavbar/navbarHeader";
@@ -30,6 +30,7 @@ export default function InstagramerGroupLayout({ children }: { children: React.R
   const [showLeftHamMenu, setShowLeftHamMenu] = useState(false);
   const [showSignOut, setShowSignOut] = useState(false);
   const [showSwitch, setShowSwitch] = useState(false);
+  const [isSwitchingAccount, setIsSwitchingAccount] = useState(false);
   const [showInvalidIp, setShowInvalidIp] = useState(false);
   const [invalidIpExpireTime, setInvalidIpExpireTime] = useState(0);
   const invalidIpContinueRef = useRef<(() => Promise<void>) | null>(null);
@@ -120,7 +121,13 @@ export default function InstagramerGroupLayout({ children }: { children: React.R
     setShowInvalidIp(false);
   };
 
-  if (status !== "authenticated") return null;
+  useEffect(() => {
+    if (status === "authenticated" && session?.user.currentIndex === -1 && !isSwitchingAccount) {
+      router.replace("/user");
+    }
+  }, [status, session?.user.currentIndex, isSwitchingAccount, router]);
+
+  if (status !== "authenticated" || !session || session.user.currentIndex === -1 || isSwitchingAccount) return null;
 
   return (
     <main className="marketAdsCart" onClick={handleOutsideClick}>
@@ -157,7 +164,13 @@ export default function InstagramerGroupLayout({ children }: { children: React.R
       )}
       {session?.user?.loginByInsta === false && <NotLogin removeMask={removeMask} onInvalidIp={handleInvalidIp} />}
       {showSignOut && <SignOut removeMask={removeMask} />}
-      {showSwitch && <SwitchAccount removeMask={removeMask} onInvalidIp={handleInvalidIp} />}
+      {showSwitch && (
+        <SwitchAccount
+          removeMask={removeMask}
+          onSwitchStart={() => setIsSwitchingAccount(true)}
+          onInvalidIp={handleInvalidIp}
+        />
+      )}
       <Modal
         closePopup={handleInvalidIpClose}
         classNamePopup="popupMini"

@@ -236,22 +236,30 @@ export default function InstanceProductDetail({
     else setCurrentStep(Steps.Specification);
   }
   function upadteCteateFromSetting(isNext: boolean, setting: IProduct_Setting) {
+    const limitBox = setting.maxSize?.limitBox;
     const errors = [
-      setting.deliveryType !== ParcelPocketDeliveryType.None && setting.weight! <= 0,
+      isNext &&
+        (setting.deliveryType === undefined ||
+          setting.deliveryType === null ||
+          setting.deliveryType === ParcelPocketDeliveryType.NotSet),
+      setting.deliveryType !== ParcelPocketDeliveryType.None &&
+        setting.deliveryType !== ParcelPocketDeliveryType.NotSet &&
+        setting.weight! <= 0,
       setting.deliveryType === ParcelPocketDeliveryType.PostBox &&
-        setting.productBox &&
-        (setting.productBox.length <= 0 ||
+        (!limitBox ||
+          !setting.productBox ||
+          setting.productBox.length <= 0 ||
           setting.productBox.width <= 0 ||
           setting.productBox.height <= 0 ||
-          setting.productBox.length > setting.maxSize?.limitBox.length! ||
-          setting.productBox.width > setting.maxSize?.limitBox.width! ||
-          setting.productBox.height > setting.maxSize?.limitBox.height! ||
-          setting.weight! > setting.maxSize?.limitBox.weight!),
+          setting.productBox.length > limitBox.length ||
+          setting.productBox.width > limitBox.width ||
+          setting.productBox.height > limitBox.height ||
+          setting.weight! > limitBox.weight),
       setting.deliveryType === ParcelPocketDeliveryType.PostEnvelope &&
         setting.envelopeAvailableCount &&
         (setting.envelopeAvailableCount <= 0 || setting.weight! > setting.maxSize?.maxEnvelopeWeight!),
     ];
-    if (errors[0] || errors[1] || errors[2]) return;
+    if (errors.some(Boolean)) return;
     setSetting(setting);
     if (isNext) handleUpdateProductInstance(setting);
     else setCurrentStep(Steps.Media);
