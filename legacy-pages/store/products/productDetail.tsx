@@ -239,10 +239,11 @@ const ProductDetail = ({ tempId }: { tempId: string }) => {
           onUploadProgress: undefined,
         });
         if (res.succeeded) {
-          router.push(`/store/products/productDetail?tempId=${res.value.tempId}`);
           setState((prev) => ({
             ...prev,
             shortProduct: res.value,
+            fullproduct: undefined,
+            postInfo: undefined,
             loadingStatus: {
               notShopper: false,
               notBusiness: false,
@@ -253,8 +254,8 @@ const ProductDetail = ({ tempId }: { tempId: string }) => {
               ok: false,
             },
           }));
-          if (res.value.productInId) getFullProductAndPostInfo(res.value.productId, res.value.postId);
-          else getPostInfo(res.value.postId);
+          // Route change triggers useEffect -> getShortProduct (GetProductByTempId) which provides the real postId
+          router.push(`/store/products/productDetail?tempId=${res.value.tempId}`);
         } else if (res.info.responseType === ResponseType.NotFoundAnyNextProduct) {
           setState((prev) => ({
             ...prev,
@@ -268,7 +269,7 @@ const ProductDetail = ({ tempId }: { tempId: string }) => {
         notify(ResponseType.Unexpected, NotifType.Error);
       }
     },
-    [session, state.shortProduct, state.lastTempId, getFullProductAndPostInfo, getPostInfo],
+    [session, state.shortProduct],
   );
   const handlePreviousProduct = useCallback(
     async (tempId: number) => {
@@ -289,10 +290,12 @@ const ProductDetail = ({ tempId }: { tempId: string }) => {
           },
         );
         if (res.succeeded) {
-          router.push(`/store/products/productDetail?tempId=${res.value.tempId}`);
           setState((prev) => ({
             ...prev,
             shortProduct: res.value,
+            fullproduct: undefined,
+            postInfo: undefined,
+            deactiveBackTemp: tempId === 1 ? true : prev.deactiveBackTemp,
             loadingStatus: {
               notShopper: false,
               notBusiness: false,
@@ -303,13 +306,8 @@ const ProductDetail = ({ tempId }: { tempId: string }) => {
               ok: false,
             },
           }));
-          if (tempId === 1)
-            setState((prev) => ({
-              ...prev,
-              deactiveBackTemp: true,
-            }));
-          if (res.value.productInId) getFullProductAndPostInfo(res.value.productId, res.value.postId);
-          else getPostInfo(res.value.postId);
+          // Route change triggers useEffect -> getShortProduct (GetProductByTempId) which provides the real postId
+          router.push(`/store/products/productDetail?tempId=${res.value.tempId}`);
         } else if (res.info.responseType === ResponseType.NotFoundAnyPreviousProduct) {
           notify(res.info.responseType, NotifType.Warning);
           setState((prev) => ({
@@ -324,7 +322,7 @@ const ProductDetail = ({ tempId }: { tempId: string }) => {
         notify(ResponseType.Unexpected, NotifType.Error);
       }
     },
-    [session, state.shortProduct, getFullProductAndPostInfo, getPostInfo],
+    [session, state.shortProduct],
   );
   useEffect(() => {
     if (!session || session!.user.currentIndex === -1) return;
