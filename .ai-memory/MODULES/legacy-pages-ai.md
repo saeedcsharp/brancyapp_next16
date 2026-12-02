@@ -13,6 +13,8 @@ Owns the Brancy AI media-creation workspace (`PageAI`) for generating and managi
 - `legacy-pages/ai/index.tsx`: `PageAI` controller (session/entitlement checks with `sessionStorage` caching, creator loading, media history fetching and cursor pagination, pending generations, SignalR push handling, model-picker and generated-media modals).
 - `legacy-pages/ai/pageAI.module.css`: Two-column workspace layout styles.
 
+Selecting an image, video, audio, or character-sheet creator also selects its corresponding history filter and lazy-loads that history if needed. The history filter can still be changed independently.
+
 ## Architecture
 
 Moved from `legacy-pages/page/ai/` on 2026-11-28 to align with the top-level `/Ai` route. Rendered by App Router wrappers `app/(instagramer)/Ai/creator/page.tsx` and `app/dev/characterSheet/page.tsx`, consuming UI components from `components/ai/`.

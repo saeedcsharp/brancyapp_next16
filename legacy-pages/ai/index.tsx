@@ -27,6 +27,7 @@ import {
   IImagePrompt,
   IMediaCreator,
   PendingGeneration,
+  PendingMediaType,
   PushNotif,
 } from "brancy/models/interfaces";
 import { t } from "i18next";
@@ -630,6 +631,10 @@ export default function PageAI({
     },
     [activeTab],
   );
+  const handleMediaTypeChange = (mediaType: PendingMediaType) => {
+    setActiveTab(mediaType);
+    setLibraryTab(mediaType);
+  };
   const openModelList = useCallback(() => setShowModelList(true), []);
   if (initialLibraryLoading) {
     return <Loading />;
@@ -671,7 +676,7 @@ export default function PageAI({
             modelSelection={characterSheetModelSelection}
             onModelSelectionChange={setCharacterSheetModelSelection}
             onOpenModelList={openModelList}
-            setActiveTab={characterSheet ? undefined : setActiveTab}
+            setActiveTab={characterSheet ? undefined : handleMediaTypeChange}
           />
         ) : (
           (activeTab === "image" || activeTab === "video" || activeTab === "audio") && (
@@ -683,7 +688,7 @@ export default function PageAI({
               }
               onCreateMedia={onCreateMedia}
               createMediaLoading={createMediaLoading}
-              setActiveTab={setActiveTab}
+              setActiveTab={handleMediaTypeChange}
               activeTab={creatorTab}
               modelSelection={modelSelection}
               onModelSelectionChange={handleModelSelectionChange}

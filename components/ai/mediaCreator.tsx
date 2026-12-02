@@ -17,9 +17,10 @@ import {
   IMediaCreator,
   IMediaCreatorInput,
   IMediaCreatorModel,
+  PendingMediaType,
 } from "brancy/models/interfaces";
 import { useSession } from "next-auth/react";
-import { ChangeEvent, CSSProperties, Dispatch, ReactNode, SetStateAction, useEffect, useRef, useState } from "react";
+import { ChangeEvent, CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./mediaCreator.module.css";
 import Loading from "brancy/components/notOk/loading";
@@ -54,7 +55,7 @@ interface MediaCreatorProps {
   onRetry?: () => void;
   onCreateMedia?: (request: IGetImageUsageRequest, count: number) => Promise<boolean>;
   createMediaLoading?: boolean;
-  setActiveTab: Dispatch<SetStateAction<MediaTab>>;
+  setActiveTab: (tab: PendingMediaType) => void;
   activeTab: MediaTab;
   onOpenImagePrompts?: () => void;
   promptToUse?: { key: string; text: string } | null;
@@ -62,7 +63,8 @@ interface MediaCreatorProps {
   onModelSelectionChange: (selection: { creatorKey: string; modelName: string }) => void;
   onOpenModelList: () => void;
   hideMediaTabs?: boolean;
-  headerContent?: ReactNode;
+  afterPromptContent?: ReactNode;
+  settingsContent?: ReactNode;
   externalMediaValues?: Record<string, string[]>;
   requestExtras?: Pick<IGetImageUsageRequest, "characterType" | "characterName" | "characterDescription">;
   extraFieldsAreValid?: boolean;
@@ -453,7 +455,8 @@ export default function MediaCreator({
   onModelSelectionChange,
   onOpenModelList,
   hideMediaTabs = false,
-  headerContent,
+  afterPromptContent,
+  settingsContent,
   externalMediaValues,
   requestExtras,
   extraFieldsAreValid = true,
@@ -513,7 +516,6 @@ export default function MediaCreator({
                 <strong>{option.label}</strong>
                 <small>{option.description}</small>
               </span>
-              <span className={styles.mediaTypeSelectionMark} aria-hidden="true" />
             </button>
           );
         })}
@@ -753,6 +755,13 @@ export default function MediaCreator({
   const wrapPrompt = (content: ReactNode) => (renderPromptSection ? renderPromptSection(content) : content);
   const wrapSettings = (content: ReactNode) => (renderSettingsSection ? renderSettingsSection(content) : content);
   const settingsOpen = isSettingsOpen || !!renderSettingsSection;
+  const settingsInputs = model.inputModelTypes
+    .filter((input) => {
+      if (externalMediaValues && input.key in externalMediaValues) return false;
+      const inputType = Number(input.inputType);
+      return (inputType !== InputType.EnumV1 && inputType !== InputType.EnumV2) || (input.enumValues?.length ?? 0) > 0;
+    })
+    .sort((first, second) => first.orderId - second.orderId);
   return (
     <form
       className={styles.right}
@@ -780,7 +789,6 @@ export default function MediaCreator({
               onOpen={onOpenModelList}
             />
           </div>
-          {headerContent}
           {/* prompt section */}
           {wrapPrompt(
             <label className="headerandinput">
@@ -826,8 +834,10 @@ export default function MediaCreator({
             </label>,
           )}
 
+          {afterPromptContent}
+
           {/* settings section */}
-          {wrapSettings(
+          {(settingsInputs.length > 0 || settingsContent) && wrapSettings(
             <div className="headerandinput">
               {!renderSettingsSection && (
                 <div className="headerparent">
@@ -863,8 +873,8 @@ export default function MediaCreator({
                 className={`${styles.dynamicFields} ${!settingsOpen ? styles.dynamicFieldsCollapsed : ""}`}
                 id="media-creator-settings-fields"
                 aria-hidden={!settingsOpen}>
-                {[...model.inputModelTypes]
-                  .sort((first, second) => first.orderId - second.orderId)
+                {settingsContent}
+                {settingsInputs
                   .map((input, _, orderedInputs) => {
                     const inputType = Number(input.inputType);
                     const value = values[input.key];
@@ -882,7 +892,6 @@ export default function MediaCreator({
                       inputType === InputType.Range && hasFourDirectionalRange && input.key === firstRangeInput?.key;
                     if (inputType === InputType.Range && hasFourDirectionalRange && !shouldRenderRangeSquare)
                       return null;
-                    if (externalMediaValues && input.key in externalMediaValues) return null;
                     if (
                       inputType === InputType.ImageArray ||
                       inputType === InputType.VideoArray ||

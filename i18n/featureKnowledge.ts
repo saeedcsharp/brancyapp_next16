@@ -217,7 +217,7 @@ const recordsEn = {
   visualIdentityPrototype: {
     title: "Visual Identity and Character Sheet",
     description:
-      "A Character sheet tab in the AI creator for defining reusable human, product, object, animal, or custom identities from reference images and a prompt. It generates images through the AI image creator, and its results appear in a separate Character sheet history filter.",
+      "A Character sheet tab in the AI creator for defining reusable human, product, or animal identities from reference images and a prompt. Products also cover objects and custom subjects. Add references in Settings, with optional advanced categories. It generates images through the AI image creator, and its results appear in a separate Character sheet history filter.",
   },
   advertisingLifecyclePrototype: {
     title: "Advertising calendar, lists, and reports",
@@ -825,7 +825,7 @@ export const featureKnowledgeFa = {
     visualIdentityPrototype: {
       title: "هویت بصری و شناسنامه تصویری",
       description:
-        "تب «کاراکتر شیت» در سازنده هوش مصنوعی برای تعریف هویت قابل استفاده مجدد انسان، محصول، شیء، حیوان یا سوژه سفارشی با تصویرهای مرجع و پرامپت است. تصویر از طریق سازنده تصویر هوش مصنوعی ساخته می‌شود و نتیجه‌ها در فیلتر جداگانه «کاراکتر شیت» در تاریخچه نمایش داده می‌شوند.",
+        "تب «کاراکتر شیت» در سازنده هوش مصنوعی برای تعریف هویت قابل استفاده مجدد انسان، محصول یا حیوان با تصویرهای مرجع و پرامپت است. اشیا و سوژه‌های سفارشی نیز در بخش محصول قرار می‌گیرند. تصویرهای مرجع در تنظیمات اضافه می‌شوند و دسته‌بندی پیشرفته اختیاری دارند. تصویر از طریق سازنده تصویر هوش مصنوعی ساخته می‌شود و نتیجه‌ها در فیلتر جداگانه «کاراکتر شیت» در تاریخچه نمایش داده می‌شوند.",
     },
     advertisingLifecyclePrototype: {
       title: "تقویم و گزارش تبلیغات",

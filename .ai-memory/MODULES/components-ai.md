@@ -38,6 +38,18 @@ Follows existing Next/React/TypeScript project conventions with `brancy/*` path 
 
 `MediaCreator` renders each model's `inputModelTypes` dynamically; an input's optional localized `description*` (current language, fallback `descriptionEn`) is shown via the shared `Tooltip` info icon beside its label (native `title` on `CheckBoxButton` / range-square handles).
 
+The settings section is omitted when the selected model has no visible settings or supplied settings content: externally supplied inputs and enum inputs without options are excluded. Character Sheet supplies its image reference input inside Settings using the creator upload/preview styling while retaining type-specific Advanced slots.
+
+Character Sheet accordion headers use the creator settings header and folding icon style; native button keyboard access and independent open states are retained.
+
+Character Sheet identity name, description and prompt remain visible independently of accordion states and appear before the subject-type accordion.
+
+Character Sheet keeps its local draft and individual reference removal without a reset-all draft button.
+
+Character Sheet lists Product first and merges former Object and Custom subjects into Product, including reference slots and prompt guidance. Human remains the default; old Object/Custom drafts restore as Product.
+
+Selecting a media type in the creator also switches `MediaLibrary` to that type. The library's own filter remains independently selectable.
+
 ## Dependencies
 
 - `brancy/components/design/*`, `brancy/components/notifications/notificationBox`, `brancy/components/notOk/loading`
