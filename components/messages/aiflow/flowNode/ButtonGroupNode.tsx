@@ -1,6 +1,5 @@
 import React, { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import InputBox from "brancy/components/design/inputBox/inputBox";
 import TextArea from "brancy/components/design/textArea/textArea";
 import { LanguageKey } from "brancy/i18n";
 import styles from "./ButtonGroupNode.module.css";
@@ -8,19 +7,16 @@ import { BaseNodeProps, NodeData } from "brancy/components/messages/aiflow/flowN
 
 export const BUTTON_GROUP_MAX_BUTTONS = 3;
 export const BUTTON_GROUP_MAX_TITLE_LENGTH = 640;
-const BUTTON_MAX_LENGTH = 20;
 
 const truncateTitle = (value: string) => Array.from(value).slice(0, BUTTON_GROUP_MAX_TITLE_LENGTH).join("");
 
 interface ButtonGroupNodeProps extends BaseNodeProps {
-  setEditorState: React.Dispatch<React.SetStateAction<any>>;
   updateStateWithHistory: (updater: (prev: any) => any) => void;
 }
 
 export const ButtonGroupNode: React.FC<ButtonGroupNodeProps> = ({
   node,
   updateNodeData,
-  setEditorState,
   updateStateWithHistory,
 }) => {
   const { t } = useTranslation();
@@ -59,44 +55,6 @@ export const ButtonGroupNode: React.FC<ButtonGroupNodeProps> = ({
       };
     });
   }, [node.id, updateStateWithHistory]);
-
-  const removeOutputFromNode = useCallback(
-    (outputId: string) => {
-      updateStateWithHistory((prev: any) => {
-        const currentNode = prev.nodes.find((n: any) => n.id === node.id);
-        if (!currentNode) return prev;
-
-        // Removing the last button deletes the whole node, same as quick reply
-        if ((currentNode.buttonOutputs || []).length === 1) {
-          return {
-            ...prev,
-            nodes: prev.nodes.filter((n: any) => n.id !== node.id),
-            connections: prev.connections.filter((c: any) => c.sourceNodeId !== node.id && c.targetNodeId !== node.id),
-          };
-        }
-
-        return {
-          ...prev,
-          nodes: prev.nodes.map((n: any) => {
-            if (n.id !== node.id) return n;
-            const outputIndex = (n.buttonOutputs || []).findIndex((o: any) => o.id === outputId);
-            if (outputIndex === -1) return n;
-            const newButtons = [...(n.data?.buttons || [])];
-            newButtons.splice(outputIndex, 1);
-            return {
-              ...n,
-              buttonOutputs: (n.buttonOutputs || []).filter((o: any) => o.id !== outputId),
-              data: { ...n.data, buttons: newButtons },
-            };
-          }),
-          connections: prev.connections.filter(
-            (c: any) => !(c.sourceNodeId === node.id && c.sourceSocketId === outputId),
-          ),
-        };
-      });
-    },
-    [node.id, updateStateWithHistory],
-  );
 
   React.useEffect(() => {
     if (!node.data?.title || node.data.title === "") {
@@ -138,47 +96,6 @@ export const ButtonGroupNode: React.FC<ButtonGroupNodeProps> = ({
         </div>
       </div>
 
-      {node.data?.buttons?.map((btn: string, idx: number) => (
-        <div key={idx} className={styles.buttonItem}>
-          <div className={styles.inputTextparent} onClick={(e) => e.stopPropagation()}>
-            <InputBox
-              value={btn}
-              maxLength={BUTTON_MAX_LENGTH}
-              handleInputChange={(e) => {
-                const newButtons = [...(node.data?.buttons || [])];
-                newButtons[idx] = e.target.value;
-                const newButtonOutputs = [...(node.buttonOutputs || [])];
-                if (newButtonOutputs[idx]) {
-                  newButtonOutputs[idx] = {
-                    ...newButtonOutputs[idx],
-                    label: e.target.value || `${t(LanguageKey.button)} ${idx + 1}`,
-                  };
-                }
-
-                updateNodeData(node.id, { buttons: newButtons });
-                setEditorState((prev: any) => ({
-                  ...prev,
-                  nodes: prev.nodes.map((n: any) => (n.id === node.id ? { ...n, buttonOutputs: newButtonOutputs } : n)),
-                }));
-              }}
-              placeHolder={`${t(LanguageKey.button)} ${idx + 1}`}
-              className="textinputbox"
-              name={`button-${idx}`}
-            />
-          </div>
-          <img
-            onClick={(e) => {
-              e.stopPropagation();
-              const outputId = (node.buttonOutputs || [])[idx]?.id;
-              if (outputId) removeOutputFromNode(outputId);
-            }}
-            role="button"
-            className={styles.deleteIcon}
-            title="ℹ️ delete Button"
-            src="/delete-red.svg"
-          />
-        </div>
-      ))}
       {buttonCount < BUTTON_GROUP_MAX_BUTTONS && (
         <button
           onClick={(e) => {
@@ -197,7 +114,7 @@ export const getButtonGroupNodeHeight = (node: NodeData): number => {
   const buttonCount = node.data?.buttons?.length || 2;
   const titleHeight = 165; // counter + textarea + margins
   const addButtonHeight = buttonCount < BUTTON_GROUP_MAX_BUTTONS ? 50 : 0;
-  return titleHeight + buttonCount * 35 + addButtonHeight;
+  return titleHeight + addButtonHeight;
 };
 
 export const buttongroupNodeClassName = styles.nodeContainer;

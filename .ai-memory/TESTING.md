@@ -26,6 +26,14 @@ Authenticated browser/backend verification, account-switch races and a dedicated
 
 ## Recommended Checks
 
+### Inline Flow Button Labels (2026-10-29)
+
+The follow-up sibling-placement correction passes TypeScript, focused lint and whitespace checks. In-memory AST and React SSR checks confirm that `ButtonSocketLabel` returns the label plus two sibling native buttons, the label contains no button descendants in either read-only or editing mode, and the button-output row retains all six event-propagation guards without changing its three socket connection handlers.
+
+TypeScript and focused ESLint pass (warning-only legacy findings and native SVG-image lint advice remain). A session-only source-AST runtime harness passed 86 assertions against the actual Flow callbacks and all three nodes' add callbacks: atomic button-data/socket-label edits, empty-label fallback, exact 20/40-character limits, connection cleanup, retained regular outputs and unrelated nodes, final-button semantics, unique socket IDs after middle-button deletion/re-addition, replayed initialization/state updaters, Undo/Redo, the 50-entry history bound and redo branching. Source checks also confirm duplicate `buttonItem` rows are absent and parent-gallery outputs remain non-editable.
+
+The actual running editor was exercised with imported synthetic local-only nodes, without saving a backend Flow. All three node types passed direct label entry, Enter commit, Escape cancel, blur commit and persisted data/socket-label synchronization. Because ordinary pointer/key automation was unreliable on the shared browser page, these actions used DOM-dispatched clicks/key events plus controlled-input filling; native pointer/mobile/IME behavior and a saved backend reload remain manual follow-ups.
+
 The 2026-10-28 title-initial avatar restoration passed TypeScript, focused lint (existing thumbnail image warning only), and a session-only rendered-JSX harness with 90 scenarios/540 assertions. The harness used the actual `getThumbnailStyle` and dashboard rendering with mocked hooks/shared components to verify Latin/Persian, mixed-case, numeric, single-character and empty titles; normal/search/draft views; newest/oldest/title sorting; original title-derived gradients/text colors; decorative initials without SVGs; and unchanged template SVG icons. It was removed after validation; live RTL/dark-mode visual verification remains pending.
 
 ### Direct Post-Connection Controls (2026-10-28)

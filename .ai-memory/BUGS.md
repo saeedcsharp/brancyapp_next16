@@ -2,6 +2,10 @@
 
 ## Known Bugs
 
+AI Flow history could advance its index beyond the stored entries when initialization or state updaters were replayed, causing Undo to throw while testing inline button editing. Fixed on 2026-10-29 by computing history-backed updates outside React's functional state updater and deriving the next history index from the same rendered index used to truncate entries. Source-backed tests cover replayed initialization/updaters, atomic button edits/deletions, Undo/Redo, the 50-entry bound and redo branching.
+
+Quick Reply and gallery-item additions previously reused an existing socket ID after deleting a non-final button. Fixed on 2026-10-29 by checking retained IDs before assigning the next output ID; connections to surviving buttons retain their identities.
+
 The shared DotMenu could open outside the viewport when triggered from a bottom-row automation card. Fixed on 2026-10-27 by measuring the portalled menu and clamping its fixed coordinates to an 8px viewport inset. Synthetic browser checks cover the lower-row action and keyboard Escape. The redesigned dashboard also cancels stale debounced searches instead of retaining the inbox's time-locked search behavior.
 
 The general and media auto-reply editors previously placed their activation switches inside the inactive `fadeDiv`, preventing users from re-enabling a paused reply. Fixed on 2026-10-04 by applying the inactive state only to the settings content; automated component coverage remains pending.

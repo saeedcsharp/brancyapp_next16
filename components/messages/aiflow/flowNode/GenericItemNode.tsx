@@ -190,66 +190,36 @@ export const GenericItemNode: React.FC<GenericItemNodeProps> = ({
   };
 
   const addButton = useCallback(() => {
-    const currentButtons = node.data?.buttons || ["Button 1"];
-    const newButtonLabel = `Button ${currentButtons.length + 1}`;
-    const newButtons = [...currentButtons, newButtonLabel];
-    const newOutputId = `button${currentButtons.length + 1}`;
+    updateStateWithHistory((prev: any) => {
+      const currentNode = prev.nodes.find((item: NodeData) => item.id === node.id);
+      if (!currentNode || (currentNode.buttonOutputs || []).length >= 3) return prev;
+      const currentButtons: string[] = currentNode.data?.buttons || [];
+      const newButtonLabel = `Button ${currentButtons.length + 1}`;
+      const usedIds = new Set((currentNode.buttonOutputs || []).map((output: { id: string }) => output.id));
+      let nextNumber = currentButtons.length + 1;
+      while (usedIds.has(`button${nextNumber}`)) nextNumber++;
 
-    updateStateWithHistory((prev: any) => ({
-      ...prev,
-      nodes: prev.nodes.map((n: any) => {
-        if (n.id === node.id) {
-          const newButtonOutput = {
-            id: newOutputId,
-            type: "output" as const,
-            label: newButtonLabel,
-          };
-          return {
-            ...n,
-            buttonOutputs: [...(n.buttonOutputs || []), newButtonOutput],
-            data: {
-              ...n.data,
-              buttons: newButtons,
-            },
-          };
-        }
-        return n;
-      }),
-    }));
-  }, [node, updateStateWithHistory]);
-
-  const removeButton = useCallback(
-    (index: number) => {
-      const currentButtons = node.data?.buttons || [];
-      // if (currentButtons.length <= 1) {
-      //   return;
-      // }
-
-      const newButtons = currentButtons.filter((_: any, idx: number) => idx !== index);
-      const outputToRemove = (node.buttonOutputs || [])[index];
-
-      updateStateWithHistory((prev: any) => ({
+      return {
         ...prev,
-        nodes: prev.nodes.map((n: any) => {
+        nodes: prev.nodes.map((n: NodeData) => {
           if (n.id === node.id) {
             return {
               ...n,
-              buttonOutputs: (n.buttonOutputs || []).filter((_: any, idx: number) => idx !== index),
+              buttonOutputs: [
+                ...(n.buttonOutputs || []),
+                { id: `button${nextNumber}`, type: "output" as const, label: newButtonLabel },
+              ],
               data: {
                 ...n.data,
-                buttons: newButtons,
+                buttons: [...currentButtons, newButtonLabel],
               },
             };
           }
           return n;
         }),
-        connections: prev.connections.filter(
-          (c: any) => !(c.sourceNodeId === node.id && c.sourceSocketId === outputToRemove?.id),
-        ),
-      }));
-    },
-    [node, updateStateWithHistory],
-  );
+      };
+    });
+  }, [node.id, updateStateWithHistory]);
 
   // اگر URL تغییر کرد، title را به‌روز کن
   React.useEffect(() => {
@@ -448,57 +418,6 @@ export const GenericItemNode: React.FC<GenericItemNodeProps> = ({
 
       {/* Buttons */}
       <div className={styles.buttonsSection}>
-        {node.data?.buttons?.map((btn: string, idx: number) => (
-          <div key={idx} className={styles.buttonItem}>
-            <div className={styles.inputTextparent} onClick={(e) => e.stopPropagation()}>
-              <InputBox
-                className="textinputbox"
-                value={btn}
-                maxLength={40}
-                handleInputChange={(e) => {
-                  const newButtons = [...(node.data?.buttons || [])];
-                  newButtons[idx] = e.target.value;
-                  const newButtonOutputs = [...(node.buttonOutputs || [])];
-                  if (newButtonOutputs[idx]) {
-                    newButtonOutputs[idx] = {
-                      ...newButtonOutputs[idx],
-                      label: e.target.value || `Button ${idx + 1}`,
-                    };
-                  }
-
-                  updateNodeData(node.id, { buttons: newButtons });
-                  // به‌روزرسانی buttonOutputs
-                  setEditorState((prev: any) => ({
-                    ...prev,
-                    nodes: prev.nodes.map((n: any) =>
-                      n.id === node.id ? { ...n, buttonOutputs: newButtonOutputs } : n,
-                    ),
-                  }));
-                }}
-                placeHolder={`Button ${idx + 1}`}
-              />
-            </div>
-            <img
-              onClick={(e) => {
-                e.stopPropagation();
-                const currentButtons = node.data?.buttons || [];
-                if (currentButtons.length > 0) {
-                  removeButton(idx);
-                }
-              }}
-              role="button"
-              style={{
-                cursor: "pointer",
-                width: "30px",
-                height: "30px",
-                padding: "5px",
-                opacity: 1,
-              }}
-              title="ℹ️ delete"
-              src="/delete-red.svg"
-            />
-          </div>
-        ))}
         {(!node.data?.buttons || node.data.buttons.length < 3) && (
           <button
             onClick={(e) => {
@@ -517,8 +436,6 @@ export const GenericItemNode: React.FC<GenericItemNodeProps> = ({
 // Height calculation for this node type
 export const getGenericItemNodeHeight = (node: NodeData): number => {
   const baseHeight = 340; // title + subtitle (150px TextArea) + weblink + image input + buttons label
-  const buttonCount = node.data?.buttons?.length || 1;
-
   // Calculate image/video height
   let mediaHeight = 0;
   if (node.data?.image) {
@@ -532,7 +449,7 @@ export const getGenericItemNodeHeight = (node: NodeData): number => {
   const progressHeight = node.uploadProgress !== undefined ? 30 : 0;
 
   const addButtonHeight = !node.data?.buttons || node.data.buttons.length < 3 ? 35 : 0;
-  return baseHeight + buttonCount * 35 + mediaHeight + progressHeight + addButtonHeight;
+  return baseHeight + mediaHeight + progressHeight + addButtonHeight;
 };
 
 // Node container class name for styling the node border

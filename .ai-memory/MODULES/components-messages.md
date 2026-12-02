@@ -82,6 +82,10 @@ See related source files for exported functions and local helpers.
 
 React components are present when the folder contains `.tsx` UI files.
 
+For button outputs, `socketwithlabel` directly contains the socket, the editable `socketLabel`, and the two Edit/Delete buttons as siblings. `ButtonSocketLabel` returns a fragment so the actions are outside the label's dark background, not nested inside it. The row owns event isolation; label editing keeps a stable row height and the existing RTL alignment.
+
+`aiflow/flow.tsx` renders shared inline button-label controls for `quickreply`, `buttongroup` and `genericitem` button outputs. The adjacent native Edit/Delete buttons replace the separate `buttonItem` input/delete rows in each node body; add-button controls stay in the bodies. Edit focuses/selects the shared `InputBox` directly within the output label. Blur or Enter commits; Escape cancels; IME composition is not submitted by Enter. Limits remain 20 characters for Button Group and 40 for Quick Reply/gallery items. A commit updates `data.buttons` and the matching socket label atomically through history; an empty button keeps an empty stored value and a localized output-label fallback. Deletion removes the matching data/output/connection in one history operation. Existing last-button semantics remain: Quick Reply/Button Group delete the node and its connections, while a gallery item may have zero buttons. Regular outputs and parent-gallery item outputs have no button-edit actions. Pointer, touch and keyboard events on these controls do not trigger canvas dragging or shortcuts. Quick Reply and gallery-item additions now avoid socket-ID collisions after deleting non-final buttons. Body-height estimates exclude the removed duplicate rows; actual socket positions still use DOM measurements. Existing RTL socket alignment is retained.
+
 `popups/specialPayLoad.tsx` includes the View Store and Products action in its smart default list only when `session.user.businessType` is `BusinessType.Shop` or `BusinessType.VShoper`. Other business types cannot select this store-specific payload.
 
 `popups/selectProduct.tsx` loads product thumbnails through `useInfiniteScroll`. Its pagination callback always applies the hook's `hasMore` result, including an empty terminal page, so a short product grid cannot repeatedly request an exhausted product cursor.
@@ -115,6 +119,8 @@ When `aiflow/aiPromptBox.tsx` loads an existing prompt through `GetPrompt`, it s
 `aiflow/flow.tsx` reports successful toolbar saves to `FlowAndAIInbox` only for `newFlow`. The parent adopts the returned master-flow record and selects its ID, causing the editor to reload through `GetMasterFlow`; existing-flow toolbar saves do not request an additional reload.
 
 `aiflow/flow.tsx` refreshes connection paths in `useLayoutEffect` after node transforms commit. Zoom no longer schedules a delayed connection refresh, preventing SVG paths from lagging behind scaled nodes. The DOM-measurement fallback uses the CSS node width of `280px`.
+
+History-backed operations calculate their next editor state outside React's functional state updater so updater replay cannot duplicate history writes. The next history index uses the same rendered index as the entry-list truncation, keeping replayed initialization aligned with the actual entries. Inline button edits/deletions therefore restore button data, socket labels and connections together.
 
 `aiflow/flowAndAIInBox.tsx` opens a localized new-flow settings modal before selecting `newFlow`. The modal requires a title, collects follower, snap-grid, and panning-boundary settings, accepts an imported JSON editor state, and mounts the editor only after Continue.
 

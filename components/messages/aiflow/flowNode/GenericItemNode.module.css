@@ -170,16 +170,6 @@
   border-top: 1px solid var(--color-gray30);
 }
 
-.buttonItem {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.inputTextparent {
-  width: calc(100% - 40px);
-}
-
 .buttonInput {
   flex: 1;
   padding: 8px;

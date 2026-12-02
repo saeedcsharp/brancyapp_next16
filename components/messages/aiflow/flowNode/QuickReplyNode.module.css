@@ -40,15 +40,3 @@
   color: #95a5a6;
   font-weight: normal;
 }
-
-.buttonItem {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  text-align: left;
-  transition: all 0.2s;
-}
-.buttonItem > div:nth-child(1) {
-  width: calc(100% - 30px);
-}
