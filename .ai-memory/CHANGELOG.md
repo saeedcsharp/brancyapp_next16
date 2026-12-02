@@ -1,3 +1,4 @@
+- 2026-12-02: Fixed missing React keys on individual bulk-product cards by using their product IDs.
 - 2026-12-02: Moved the Character Sheet identity and prompt fields before the subject-type accordion.
 - 2026-12-02: Removed the Character Sheet prompt accordion so identity name, description and prompt are always visible.
 - 2026-12-02: Moved Character Sheet reference uploads into Settings using the creator's video-style upload tiles and previews, while retaining Advanced category slots and the existing upload/request flow.

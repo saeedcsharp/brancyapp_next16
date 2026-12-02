@@ -386,7 +386,7 @@ const UpdateProduct = (props: { data: string[]; removeMask: () => void; onSaved?
                     const adjustment = productAdjustments[productId] ?? emptyAdjustment();
                     const discountRange = getDiscountRange(product);
                     return (
-                      <article className={styles.productCard}>
+                      <article key={productId} className={styles.productCard}>
                         <div className={styles.productSummary}>
                           <img
                             src={`${basePictureUrl}${product.shortProduct.thumbnailMediaUrl}`}

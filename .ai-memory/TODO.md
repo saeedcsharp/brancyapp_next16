@@ -1,3 +1,4 @@
+- Add component coverage confirming individual bulk-product cards render without key warnings and retain their identity when reordered.
 - Add component coverage confirming Character Sheet identity and prompt fields remain visible regardless of saved accordion states and appear before the subject-type selector.
 - Verify Character Sheet reference uploads in Settings with an authenticated backend, including Auto/Advanced slots, capacity, model changes, previews, removals and submitted values; add durable component/browser coverage.
 - Verify Character Sheet Product, Human and Animal generation with an authenticated backend, including legacy Object/Custom draft migration and product-oriented reference slots; add durable component coverage.
