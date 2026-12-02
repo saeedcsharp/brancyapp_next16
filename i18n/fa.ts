@@ -1506,6 +1506,7 @@ export default {
 
     Addpeopleexplain: "*پس از تگ کردن افراد، تگ را تنظیم کنید یا با دوبار کلیک حذف کنید",
     AdvanceSettings: "تنظیمات پیشرفته",
+    messagesetting_Customization: "شخصی‌سازی",
     sharepreviewtofeed: "پیش‌نمایش را به فید به اشتراک بگذارید",
     Videocopyrightbypass: "دور زدن حق کپی‌رایت ویدیو",
     SetScheduledPost: "زمان‌بندی پست",
@@ -1728,8 +1729,8 @@ export default {
     messagesetting_ChangeapplicationlanguageExplain:
       "با فعال‌سازی این گزینه، کاربران می‌توانند تمامی قابلیت‌های دایرکت را در هفت زبان (انگلیسی، فارسی، عربی، فرانسوی، روسی، ترکی و آلمانی) مشاهده کنند. سیستم به‌طور هوشمند ترجمه‌های لازم را انجام خواهد داد.",
     messagesetting_ViewStoreandproducts: "مشاهده محصولات فروشگاه",
-    messagesetting_ViewStoreandproductsExplain:
-      "با این گزینه، کاربران می‌توانند کاتالوگ محصولات شما را به‌صورت لیستی یا آلبومی، همراه با جزئیاتی مانند موجودی، قیمت و سایر مشخصات مشاهده کنند.",
+    messagesetting_ViewStoreandproductsExplain: "دیدن محصولات فروشگاه، دیدن سفارشات و همچنین مدیریت سفارشات.",
+    messagesetting_StoreManagement: "مدیریت فروشگاه",
     messagesetting_Visityourwebsite: "نمایش وب‌سایت",
     messagesetting_VisityourwebsiteExplain:
       "کاربران می‌توانند از طریق این گزینه آدرس وب‌سایت شما و خلاصه‌ای از آن را مشاهده کرده و در صورت نیاز مستقیماً به آن مراجعه کنند. (سرعت بارگذاری این صفحه بسیار بالا خواهد بود.)",
@@ -1765,11 +1766,18 @@ export default {
     messagesetting_AutoReplyPerFollowExplain:
       "در مواردی که از کاربر درخواست می شود پیج را فالو کند از این تمپلیت استفاده می شود.",
     messagesetting_AutoReplyPerFollowtooltip:
-      "کاربرانی که شما را فالو نکرده‌اند، ابتدا درخواست فالو دریافت می‌کنند و پس از فالو کردن، پیام خودکار برای آن‌ها ارسال می‌شود",
+      "با فعال کردن این گزینه می‌توانید متن پیام و متن دکمه سفارشی برای درخواست فالو تعیین کنید",
     messagesetting_AutoReplyPerFollowtitle: "متن پیام",
     messagesetting_AutoReplyPerFollowtitlesample: "مثال: برای دریافت پیام، ابتدا صفحه ما را فالو کنید",
     messagesetting_AutoReplyPerFollowbtn: "متن دکمه",
     messagesetting_AutoReplyPerFollowbtnsample: "مثال: فالو کردم، پیام را ارسال کنید",
+    messagesetting_InitialEngagement: "پیام شروع گفتگو",
+    messagesetting_InitialEngagementExplain:
+      "این تمپلیت برای اولین پیامی که گفتگو با کاربر را شروع می‌کند استفاده می‌شود.",
+    messagesetting_InitialEngagementtooltip:
+      "با فعال کردن این گزینه می‌توانید متن پیام و متن دکمه سفارشی برای پیام شروع گفتگو تعیین کنید",
+    messagesetting_InitialEngagementtitlesample: "مثال: سلام! برای ادامه روی دکمه زیر بزنید",
+    messagesetting_InitialEngagementbtnsample: "مثال: ادامه",
     messagesetting_automaticreplysystemexplain:
       "با دریافت هر پیام یا کامنت، در هر بخش پیج (فید، استوری، ریلز، لایو و غیره)، سیستم به‌طور خودکار با متنی که تنظیم می‌کنید پاسخ می‌دهد.",
     messagesetting_KeywordSensitive: "حساس به کلمه",
@@ -2208,6 +2216,7 @@ export default {
 
     //store -> statistics
     storestatistics_lasttwomonth: "دو ماه گذشته",
+    storestatistics_salesCampaignLoyalCustomers: "کمپین فروش (مشتریان وفادار)",
     storestatistics_lastmonth: "ماه گذشته",
     storestatistics_thismonth: "این ماه",
     storestatistics_sales: "فروش",
@@ -2279,6 +2288,7 @@ export default {
     Storeorder_ITEM: "مورد",
     Storeorder_PRICE: "قیمت",
     Storeorder_OrderDATE: "تاریخ سفارش",
+    Storeorder_BoxNumber: "شماره جعبه {{number}}",
     copytrackingcode: "کپی کد رهگیری",
     Storeorder_SentDATE: "تاریخ ارسال",
     Storeorder_deliverdate: "تاریخ تحویل",
@@ -2291,6 +2301,15 @@ export default {
     Storeorder_Waybill: "بارنامه",
     Storeorder_WaybillExplain:
       "لطفاً پیش از ثبت درخواست جمع‌آوری، بارنامه را چاپ کرده و به‌صورت خوانا، صاف و محکم بر روی بسته‌بندی بچسبانید.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "لطفاً بارنامه را چاپ کرده و به‌صورت خوانا، صاف و محکم بر روی بسته‌بندی بچسبانید و مرسوله را خودتان به {{carrier}} تحویل دهید.",
+    Storeorder_WaybillWithCollectExplain:
+      "لطفاً بارنامه را چاپ کرده و به‌صورت خوانا، صاف و محکم بر روی بسته‌بندی بچسبانید و منتظر مامور {{carrier}} برای جمع‌آوری مرسوله باشید.",
+    Storeorder_Logistic_IRPost_Pishtaz: "پست پیشتاز",
+    Storeorder_Logistic_IRPost_Special: "پست ویژه",
+    Storeorder_Logistic_IRPost_Tipax: "تیپاکس",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "پست پیشتاز",
+    Storeorder_Logistic_Default: "شرکت پستی",
     Storeorder_noneSendExplain:
       "با توجه به این‌که ارسال این بسته از طریق سیستم ارسال برنسی امکان‌پذیر نبوده و شما آن را شخصاً و با مسئولیت خود ارسال کرده‌اید، لازم است این مرحله را تأیید نمایید.  با تأیید این مرحله، به خریدار اطلاع داده خواهد شد که بسته برای او ارسال شده است.",
     Storeorder_ManualTrackingExplain:
@@ -2435,7 +2454,7 @@ export default {
     "Create and manage AI-generated images and videos.":
       "تصاویر و ویدیوهای ایجادشده با هوش مصنوعی را بسازید و مدیریت کنید.",
     Storeproduct_OutOfStandardSize: "خارج از سایز استاندارد",
-    product_box: "کارتن سایز",
+    product_box: "سایز کارتن",
     Product_Availablity: "موجودی",
     Product_maxincart: "حداکثر در سبد",
     Product_originality: "اصالت",
@@ -2450,6 +2469,7 @@ export default {
       "عنوان‌های پیشنهادی بر اساس ویژگی‌های محصول شما و میانگین عناوین مشابه در بازار ارائه شده‌اند تا نمایش آن در جستجوها و محصولات مشابه افزایش یابد.\n (این عناوین می‌تواند شامل خطا باشد)",
     Product_Breakable: "شکستنی",
     Product_Luquid: "مایعات",
+    Product_Insurance: "بیمه",
     Product_sack: "کیسه‌ای / گونی",
     Product_sackExplain:
       "در صورتی که محصول شما به صورت گونی، کیسه، بگ، یا بسته‌بندی‌های نرم و قابل انعطاف ارسال می‌شود، این گزینه را انتخاب کنید. این انتخاب به ما کمک می‌کند تا نحوه چیدمان، حمل و بسته‌بندی را بهتر مدیریت کنیم.",
@@ -2840,6 +2860,9 @@ export default {
     New_Flow_ai_block: "هوش مصنوعی",
     New_Flow_ai_select: "یک هوش مصنوعی انتخاب کنید",
     New_Flow_ai_livetest: "بلوک هوش مصنوعی شما در اینجا اجرا می‌شود",
+    New_Flow_masterflow_block: "زیر فلو",
+    New_Flow_masterflow_select: "یک فلو انتخاب کنید",
+    New_Flow_masterflow_livetest: "زیر فلوی انتخاب‌شده از اینجا ادامه می‌یابد",
     New_Flow_Tutorials_buttongroup_title: "بلوک گروه دکمه",
     New_Flow_Tutorials_buttongroup_description:
       "این بلوک پیامی با حداکثر سه دکمه می‌فرستد؛ هر دکمه خروجی مستقل دارد و بلوک یک خروجی معمولی هم دارد که فلو را ادامه می‌دهد.",
@@ -2867,6 +2890,20 @@ export default {
     New_Flow_Tutorials_ai_limitation_1: "فقط ورودی دارد و خروجی ندارد، بنابراین فلو را پایان می‌دهد",
     New_Flow_Tutorials_ai_limitation_2: "در هر بلوک فقط یک هوش مصنوعی قابل انتخاب است",
     New_Flow_Tutorials_ai_limitation_3: "نمی‌تواند اولین بلوک فلو باشد",
+    New_Flow_Tutorials_masterflow_title: "بلوک زیر فلو",
+    New_Flow_Tutorials_masterflow_description:
+      "وقتی کاربر روی یک دکمه می‌زند، گفتگو را به یکی از فلوهایی که قبلاً ساخته‌اید منتقل می‌کند.",
+    New_Flow_Tutorials_masterflow_usageType: "استفاده مجدد از یک فلوی موجود به عنوان ادامه یک دکمه",
+    New_Flow_Tutorials_masterflow_feature_1: "تمام فلوهایی که ساخته‌اید را نمایش می‌دهد تا یکی را انتخاب کنید",
+    New_Flow_Tutorials_masterflow_feature_2: "فلوی انتخاب‌شده گفتگو را از این نقطه ادامه می‌دهد",
+    New_Flow_Tutorials_masterflow_tip_1: "ابتدا فلوی مقصد را بسازید و ذخیره کنید تا در لیست نمایش داده شود",
+    New_Flow_Tutorials_masterflow_tip_2: "برای مسیرهای مشترک (مثل پشتیبانی یا قیمت‌ها) بین فلوها از آن استفاده کنید",
+    New_Flow_Tutorials_masterflow_limitation_1: "فقط ورودی دارد و خروجی ندارد، بنابراین این فلو را به پایان می‌رساند",
+    New_Flow_Tutorials_masterflow_limitation_2: "فقط به دکمه‌ها متصل می‌شود، نه به خروجی‌های معمولی",
+    New_Flow_Tutorials_masterflow_limitation_3: "فلویی که در حال ویرایش آن هستید قابل انتخاب نیست",
+    New_Flow_Tutorials_masterflow_connection_1: "دکمه‌های بلوک پاسخ سریع",
+    New_Flow_Tutorials_masterflow_connection_2: "دکمه‌های بلوک گروه دکمه",
+    New_Flow_Tutorials_masterflow_connection_3: "دکمه‌های زیربلوک گالری",
     New_Flow_generic_block: "بلوک گالری (کاروسل)",
     New_Flow_add_general_block: "اضافه‌کردن بلوک گالری",
     New_Flow_add_text_block: "اضافه‌کردن بلوک متن",
@@ -3515,6 +3552,7 @@ export default {
     InternalNotify_SavePersistenceMenu: "منوی پایدار با موفقیت اضافه شد",
     InternalNotify_SelectLanguage: "زبان با موفقیت تغییر یافت",
     InternalNotify_SaveFollowTemplate: "قالب فالو با موفقیت ذخیره شد",
+    InternalNotify_SaveInitialEngagementTemplate: "قالب پیام شروع گفتگو با موفقیت ذخیره شد",
     InternalNotify_AutoReplyOn: "پاسخ خودکار با موفقیت فعال شد",
     InternalNotify_AutoReplyOff: "پاسخ خودکار با موفقیت غیرفعال شد",
     InternalNotify_AutoGeneralOn: "پاسخ خودکار عمومی با موفقیت فعال شد",
@@ -3547,6 +3585,10 @@ export default {
     "Generated artwork and visuals": "تصاویر و آثار ساخته‌شده",
     "AI motion and clips": "حرکت‌ها و کلیپ‌های هوش مصنوعی",
     "Media type": "نوع رسانه",
+    "Generate and edit visuals from text or reference images": "تولید و ویرایش تصویر از روی متن یا تصاویر مرجع",
+    "Create animated clips from prompts or images": "ساخت ویدیوهای متحرک از روی متن یا تصویر",
+    "Produce speech, narration, and audio tracks": "تولید گفتار، نریشن و فایل‌های صوتی",
+    "Build consistent visual identities for reuse": "ساخت هویت بصری یکپارچه برای استفاده مجدد",
     "Generated AI video preview": "پیش‌نمایش ویدیوی ساخته‌شده با هوش مصنوعی",
     Close: "بستن",
     Prompt: "پرامپت",
@@ -3577,6 +3619,29 @@ export default {
     "Untitled generation": "ساخته بدون عنوان",
     "No images yet": "هنوز تصویری وجود ندارد",
     "No videos yet": "هنوز ویدیویی وجود ندارد",
+    Voices: "صداها",
+    "No voices yet": "هنوز صدایی وجود ندارد",
+    "Character sheet": "کاراکتر شیت",
+    "No character sheets yet": "هنوز کاراکتر شیتی وجود ندارد",
+    "Your successful character sheet generations will appear here.":
+      "کاراکتر شیت‌های ساخته‌شده شما اینجا نمایش داده می‌شوند.",
+    "Generating character sheet": "در حال ساخت کاراکتر شیت",
+    "Character sheet generation request sent.": "درخواست ساخت کاراکتر شیت ارسال شد.",
+    "Your successful voice generations will appear here.": "صداهای ساخته‌شده شما اینجا نمایش داده می‌شوند.",
+    "Generating voice": "در حال ساخت صدا",
+    "Create voice": "ساخت صدا",
+    "Voice creator is unavailable": "سازنده صدا در دسترس نیست",
+    "Voice generation request sent.": "درخواست ساخت صدا ارسال شد.",
+    "Voice ID": "شناسه صدا",
+    "Download voice": "دانلود صدا",
+    "Token usage": "توکن مصرفی",
+    "Output text": "متن خروجی",
+    "Copy text": "کپی متن",
+    Lyrics: "متن آهنگ",
+    "Input lyrics": "متن آهنگ ورودی",
+    "Copy lyrics": "کپی متن آهنگ",
+    "Maximum text length reached.": "به حداکثر طول متن رسیده‌اید.",
+    "Your browser does not support audio playback.": "مرورگر شما از پخش صدا پشتیبانی نمی‌کند.",
     "Your successful image generations will appear here.": "تصاویر موفق شما اینجا نمایش داده می‌شوند.",
     "Your successful video generations will appear here.": "ویدیوهای موفق شما اینجا نمایش داده می‌شوند.",
     "Create your first image": "اولین تصویر خود را بسازید",

@@ -159,7 +159,7 @@ const PageDetail = (props: { data: IDemographicInsight; items: IInstagramerHomeT
     [props.data?.followerGender],
   );
   const newFollowers = useMemo(
-    () => props.items.find((x) => x.topTileType === TopTileType.NewFollowers)?.value?.toLocaleString() || "0",
+    () => props.items?.find((x) => x.topTileType === TopTileType.NewFollowers)?.value?.toLocaleString() || "0",
     [props.items],
   );
   return (

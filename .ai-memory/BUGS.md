@@ -5,12 +5,15 @@
 AI Flow history could advance its index beyond the stored entries when initialization or state updaters were replayed, causing Undo to throw while testing inline button editing. Fixed on 2026-10-29 by computing history-backed updates outside React's functional state updater and deriving the next history index from the same rendered index used to truncate entries. Source-backed tests cover replayed initialization/updaters, atomic button edits/deletions, Undo/Redo, the 50-entry bound and redo branching.
 
 Quick Reply and gallery-item additions previously reused an existing socket ID after deleting a non-final button. Fixed on 2026-10-29 by checking retained IDs before assigning the next output ID; connections to surviving buttons retain their identities.
+The home dashboard could crash with "Cannot read properties of undefined (reading 'find')" when `GetTiles` (or other home requests) failed or returned a value without `items`, e.g. during PWA first launch before the session was fully ready. Fixed on 2026-11-30 by only storing successful responses and guarding `items.find`. Live PWA verification pending.
+
+New Direct threads created by an incoming SignalR message showed all items as owner-sent because `GetThread` returned `sentByOwner: true` for every item at that moment. Worked around on 2026-11-06 in `directInbox.tsx` by deriving `sentByOwner` from the hook sender's `UserId`; the backend `GetThread` response for freshly created threads should still be checked.
 
 The shared DotMenu could open outside the viewport when triggered from a bottom-row automation card. Fixed on 2026-10-27 by measuring the portalled menu and clamping its fixed coordinates to an 8px viewport inset. Synthetic browser checks cover the lower-row action and keyboard Escape. The redesigned dashboard also cancels stale debounced searches instead of retaining the inbox's time-locked search behavior.
 
 The general and media auto-reply editors previously placed their activation switches inside the inactive `fadeDiv`, preventing users from re-enabling a paused reply. Fixed on 2026-10-04 by applying the inactive state only to the settings content; automated component coverage remains pending.
 
-The Ice Breaker deletion persistence bug was fixed on 2026-09-24. `Properties.tsx` previously sent the pre-deletion button list to `UpdateIceBreaker`; it now sends the filtered list without the selected item. Automated component coverage remains pending.
+The Ice Breaker deletion persistence bug was fixed on 2026-09-24. `Properties.tsx` (now `tools.tsx`) previously sent the pre-deletion button list to `UpdateIceBreaker`; it now sends the filtered list without the selected item. Automated component coverage remains pending.
 
 The upgrade-page close action was fixed on 2026-09-20 by replacing the duplicated click/keyboard navigation with one guarded `router.replace("/home")` handler. Native button keyboard activation remains available, and repeated activation after navigation starts is ignored.
 

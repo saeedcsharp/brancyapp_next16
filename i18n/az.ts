@@ -1506,6 +1506,7 @@ export default {
 
     Addpeopleexplain: "*İnsanları tag etdikdən sonra tag-i tənzimləyin və ya iki dəfə klikləyərək silin",
     AdvanceSettings: "Ətraflı parametrlər",
+    messagesetting_Customization: "Fərdiləşdirmə",
     sharepreviewtofeed: "Preview-i feed-də paylaş",
     Videocopyrightbypass: "Videonun müəllif hüquqlarını keç",
     SetScheduledPost: "Postu planla",
@@ -1722,7 +1723,8 @@ export default {
       "Bu seçimi aktivləşdirdikdə, istifadəçilər Direct funksiyalarını 7 dildə (EN, FA, AR, FR, RU, TR, DE) görə biləcəklər. Sistem lazımi tərcümələri avtomatik təmin edəcək.",
     messagesetting_ViewStoreandproducts: "Mağaza məhsullarını gör",
     messagesetting_ViewStoreandproductsExplain:
-      "İstifadəçilər məhsulları siyahı və ya albom şəklində, mövcudluq, qiymət və digər xüsusiyyətlərlə görə biləcəklər.",
+      "Mağaza məhsullarına baxmaq, sifarişlərə baxmaq və həmçinin sifarişləri idarə etmək.",
+    messagesetting_StoreManagement: "Mağaza İdarəetməsi",
     messagesetting_Visityourwebsite: "Veb-saytı göstər",
     messagesetting_VisityourwebsiteExplain:
       "İstifadəçilər bu seçimi istifadə edərək saytınızı görə və lazım gələrsə birbaşa keçid edə bilərlər. (Səhifə yüksək sürətlə yüklənəcək.)",
@@ -1759,11 +1761,18 @@ export default {
     messagesetting_AutoReplyPerFollowExplain:
       "İstifadəçidən səhifəni izləməsi tələb olunduqda bu şablondan istifadə edilir.",
     messagesetting_AutoReplyPerFollowtooltip:
-      "Sizi follow etməyən istifadəçilər əvvəlcə follow sorğusu alacaqlar. Səhifənizi follow etdikdən sonra avtomatik mesaj göndəriləcək",
+      "Follow sorğusu üçün xüsusi mesaj və düymə mətni təyin etmək üçün bu seçimi aktiv edin",
     messagesetting_AutoReplyPerFollowtitle: "Mesaj Mətni",
     messagesetting_AutoReplyPerFollowtitlesample: "Nümunə: Mesajı almaq üçün əvvəlcə səhifəmizi follow edin",
     messagesetting_AutoReplyPerFollowbtn: "Düymə Mətni",
     messagesetting_AutoReplyPerFollowbtnsample: "Nümunə: Follow etdim, Mesajı Göndərin",
+    messagesetting_InitialEngagement: "Fərdi ilkin ünsiyyət mesajı",
+    messagesetting_InitialEngagementExplain:
+      "Bu şablon istifadəçi ilə söhbəti başlayan ilk mesaj üçün istifadə olunur.",
+    messagesetting_InitialEngagementtooltip:
+      "İlkin ünsiyyət mesajı üçün xüsusi mesaj və düymə mətni təyin etmək üçün bu seçimi aktiv edin",
+    messagesetting_InitialEngagementtitlesample: "Nümunə: Salam! Davam etmək üçün aşağıdakı düyməyə toxunun",
+    messagesetting_InitialEngagementbtnsample: "Nümunə: Davam et",
     messagesetting_automaticreplysystemexplain:
       "Hər mesaj və ya şərh alındıqda, səhifənin hər yerində (feed, story, reels, live və s.) sistem avtomatik olaraq təyin etdiyiniz mətnlə cavab verir.",
 
@@ -2202,6 +2211,7 @@ export default {
     noMoreProducts: "Daha çox məhsul yoxdur",
 
     storestatistics_lasttwomonth: "Son İki Ay",
+    storestatistics_salesCampaignLoyalCustomers: "Satış Kampaniyası (Sadiq Müştərilər)",
     storestatistics_lastmonth: "Keçən Ay",
     storestatistics_thismonth: "Bu Ay",
     storestatistics_sales: "Satışlar",
@@ -2272,6 +2282,7 @@ export default {
     Storeorder_ITEM: "Məhsul",
     Storeorder_PRICE: "Qiymət",
     Storeorder_OrderDATE: "Sifariş tarixi",
+    Storeorder_BoxNumber: "Qutu № {{number}}",
     copytrackingcode: "İzləmə kodunu kopyala",
     Storeorder_SentDATE: "Göndərilmə tarixi",
     Storeorder_deliverdate: "Çatdırılma tarixi",
@@ -2284,6 +2295,15 @@ export default {
     Storeorder_Waybill: "Yol vərəqəsi",
     Storeorder_WaybillExplain:
       "Zəhmət olmasa toplama tələbindən əvvəl yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "Zəhmət olmasa yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın və bağlamanı özünüz {{carrier}} şöbəsinə təhvil verin.",
+    Storeorder_WaybillWithCollectExplain:
+      "Zəhmət olmasa yol vərəqəsini çap edib paket üzərinə düzgün və möhkəm yapışdırın və bağlamanın toplanması üçün {{carrier}} kuryerini gözləyin.",
+    Storeorder_Logistic_IRPost_Pishtaz: "İran Poçtu (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "İran Poçtu (Xüsusi)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "İran Poçtu (Pishtaz)",
+    Storeorder_Logistic_Default: "çatdırılma şirkəti",
     Storeorder_noneSendExplain:
       "Bu paket Brancy göndərmə sistemi ilə göndərilmədiyindən və siz şəxsi məsuliyyətinizlə göndərdiyiniz üçün bu mərhələni təsdiqləməlisiniz. Təsdiqləmə ilə alıcıya paket göndərildiyi barədə məlumat veriləcək.",
     Storeorder_ManualTrackingExplain:
@@ -2445,6 +2465,7 @@ export default {
       "Tövsiyə olunan başlıqlar məhsul xüsusiyyətlərinə və bazardakı oxşar məhsulların orta başlıqlarına əsaslanır. Axtarışlarda və oxşar məhsullarda görünüşü artırır. (Bu başlıqlar səhv ola bilər)",
     Product_Breakable: "Qırılabilir",
     Product_Luquid: "Maye",
+    Product_Insurance: "Sığorta",
     Product_sack: "Çuval / Torba",
     Product_sackExplain:
       "Əgər məhsul torba, çuval, yumşaq və elastik qablaşdırmada göndərilirsə, bu seçimi seçin. Bu, qablaşdırma və göndərməni daha yaxşı idarə etməyə kömək edir.",
@@ -2831,6 +2852,9 @@ export default {
     New_Flow_ai_block: "Süni intellekt",
     New_Flow_ai_select: "Süni intellekt seçin",
     New_Flow_ai_livetest: "Süni intellekt bloku burada icra olunur",
+    New_Flow_masterflow_block: "Alt axın",
+    New_Flow_masterflow_select: "Axın seçin",
+    New_Flow_masterflow_livetest: "Seçilmiş alt axın buradan davam edir",
     New_Flow_Tutorials_buttongroup_title: "Düymə Qrupu Bloku",
     New_Flow_Tutorials_buttongroup_description:
       "Bu blok maksimum üç düyməli mesaj göndərir; hər düymənin ayrı çıxışı var, blokun isə axını davam etdirən adi çıxışı da var.",
@@ -2858,6 +2882,21 @@ export default {
     New_Flow_Tutorials_ai_limitation_1: "Yalnız girişi var, çıxışı yoxdur, buna görə axını bitirir",
     New_Flow_Tutorials_ai_limitation_2: "Hər blokda yalnız bir süni intellekt seçilə bilər",
     New_Flow_Tutorials_ai_limitation_3: "Axının ilk bloku ola bilməz",
+    New_Flow_Tutorials_masterflow_title: "Alt Axın Bloku",
+    New_Flow_Tutorials_masterflow_description:
+      "İstifadəçi düyməyə toxunduqda söhbəti əvvəlcədən yaratdığınız başqa axına yönləndirir.",
+    New_Flow_Tutorials_masterflow_usageType: "Mövcud axını düymənin davamı kimi təkrar istifadə edin",
+    New_Flow_Tutorials_masterflow_feature_1: "Yaratdığınız bütün axınları siyahılayır ki, birini seçəsiniz",
+    New_Flow_Tutorials_masterflow_feature_2: "Seçilmiş axın söhbəti bu nöqtədən davam etdirir",
+    New_Flow_Tutorials_masterflow_tip_1: "Siyahıda görünməsi üçün əvvəlcə hədəf axını yaradıb yadda saxlayın",
+    New_Flow_Tutorials_masterflow_tip_2:
+      "Axınlar arasında ümumi yollar (dəstək və ya qiymətlər kimi) üçün istifadə edin",
+    New_Flow_Tutorials_masterflow_limitation_1: "Yalnız girişi var, çıxışı yoxdur, buna görə bu axını bitirir",
+    New_Flow_Tutorials_masterflow_limitation_2: "Yalnız düymələrə qoşula bilər, adi çıxışlara yox",
+    New_Flow_Tutorials_masterflow_limitation_3: "Redaktə etdiyiniz axın seçilə bilməz",
+    New_Flow_Tutorials_masterflow_connection_1: "Sürətli cavab blokunun düymələri",
+    New_Flow_Tutorials_masterflow_connection_2: "Düymə qrupu blokunun düymələri",
+    New_Flow_Tutorials_masterflow_connection_3: "Qalereya alt blokunun düymələri",
     New_Flow_generic_block: "Qalereya Bloku (Karusel)",
     New_Flow_add_general_block: "Qalereya Bloku Əlavə Et",
     New_Flow_add_text_block: "Mətn Bloku Əlavə Et",
@@ -3492,6 +3531,7 @@ export default {
     InternalNotify_SavePersistenceMenu: "Davamlı menyu uğurla əlavə edildi",
     InternalNotify_SelectLanguage: "Dil uğurla dəyişdirildi",
     InternalNotify_SaveFollowTemplate: "Follow şablonu uğurla yadda saxlanıldı",
+    InternalNotify_SaveInitialEngagementTemplate: "İlkin ünsiyyət şablonu uğurla yadda saxlanıldı",
     InternalNotify_AutoReplyOn: "Avtomatik cavab uğurla aktiv edildi",
     InternalNotify_AutoReplyOff: "Avtomatik cavab uğurla deaktiv edildi",
     InternalNotify_AutoGeneralOn: "Ümumi avtomatik cavab uğurla aktiv edildi",
@@ -3525,6 +3565,11 @@ export default {
     "Generated artwork and visuals": "Yaradılmış sənət və vizuallar",
     "AI motion and clips": "Süni intellekt hərəkətləri və klipləri",
     "Media type": "Media növü",
+    "Generate and edit visuals from text or reference images":
+      "Mətn və ya istinad şəkillərindən vizual yaradın və redaktə edin",
+    "Create animated clips from prompts or images": "Mətn və ya şəkillərdən animasiyalı videolar yaradın",
+    "Produce speech, narration, and audio tracks": "Nitq, səsləndirmə və audio treklər yaradın",
+    "Build consistent visual identities for reuse": "Təkrar istifadə üçün sabit vizual kimliklər yaradın",
 
     "Generated AI video preview": "Süni intellektlə yaradılmış video önizləməsi",
 
@@ -3558,6 +3603,12 @@ export default {
     "Untitled generation": "Adsız yaradılış",
     "No images yet": "Hələ şəkil yoxdur",
     "No videos yet": "Hələ video yoxdur",
+    "Character sheet": "Personaj vərəqi",
+    "No character sheets yet": "Hələ personaj vərəqi yoxdur",
+    "Your successful character sheet generations will appear here.":
+      "Uğurla yaradılmış personaj vərəqləriniz burada görünəcək.",
+    "Generating character sheet": "Personaj vərəqi yaradılır",
+    "Character sheet generation request sent.": "Personaj vərəqi yaratma sorğusu göndərildi.",
     "Your successful image generations will appear here.": "Uğurlu şəkil yaradılışlarınız burada görünəcək.",
     "Your successful video generations will appear here.": "Uğurlu video yaradılışlarınız burada görünəcək.",
     "Create your first image": "İlk şəklinizi yaradın",

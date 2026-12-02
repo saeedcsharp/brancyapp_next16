@@ -1602,6 +1602,7 @@ export default {
 
     Addpeopleexplain: "*Après avoir tagué des personnes, ajustez le tag ou double-cliquez pour le supprimer",
     AdvanceSettings: "Paramètres avancés",
+    messagesetting_Customization: "Personnalisation",
     sharepreviewtofeed: "Partager l'aperçu sur le fil",
     Videocopyrightbypass: "Contournement des droits d'auteur vidéo",
     SetScheduledPost: "Programmer une Publication",
@@ -1833,7 +1834,8 @@ export default {
       "En activant cette option, les utilisateurs peuvent afficher toutes les fonctionnalités de Direct en sept langues (anglais, persan, arabe, français, russe, turc et allemand). Le système effectuera les traductions nécessaires de manière intelligente.",
     messagesetting_ViewStoreandproducts: "Voir la Boutique et les Produits",
     messagesetting_ViewStoreandproductsExplain:
-      "Avec cette option, les utilisateurs peuvent consulter votre catalogue de produits sous forme de liste ou d’album, avec des détails tels que la disponibilité, le prix et d’autres spécifications.",
+      "Voir les produits de la boutique, consulter les commandes et gérer les commandes.",
+    messagesetting_StoreManagement: "Gestion de la Boutique",
     messagesetting_Visityourwebsite: "Afficher le Site Web",
     messagesetting_VisityourwebsiteExplain:
       "Les utilisateurs peuvent voir l'adresse de votre site Web et un bref résumé, et y accéder directement si nécessaire. (La vitesse de chargement de la page sera très rapide.)",
@@ -1870,11 +1872,18 @@ export default {
     messagesetting_AutoReplyPerFollowExplain:
       "Utilisez ce modèle lorsque vous demandez à un utilisateur de suivre la page.",
     messagesetting_AutoReplyPerFollowtooltip:
-      "Les utilisateurs qui ne vous follow pas recevront d'abord une demande de Follow. Après avoir follow votre page, le message automatique leur sera envoyé",
+      "Activez cette option pour définir un message et un texte de bouton personnalisés pour la demande de Follow",
     messagesetting_AutoReplyPerFollowtitle: "Texte du message",
     messagesetting_AutoReplyPerFollowtitlesample: "Exemple : Follow notre page pour recevoir le message",
     messagesetting_AutoReplyPerFollowbtn: "Texte du bouton",
     messagesetting_AutoReplyPerFollowbtnsample: "Exemple : J'ai Follow, envoyez le message",
+    messagesetting_InitialEngagement: "Message d'engagement initial personnalisé",
+    messagesetting_InitialEngagementExplain:
+      "Utilisez ce modèle pour le premier message qui démarre une conversation avec un utilisateur.",
+    messagesetting_InitialEngagementtooltip:
+      "Activez cette option pour définir un message et un texte de bouton personnalisés pour le message d'engagement initial",
+    messagesetting_InitialEngagementtitlesample: "Exemple : Bonjour ! Appuyez sur le bouton ci-dessous pour continuer",
+    messagesetting_InitialEngagementbtnsample: "Exemple : Continuer",
     messagesetting_automaticreplysystemexplain:
       "Le système répond automatiquement avec un message prédéfini à chaque message ou commentaire reçu dans n'importe quelle section de la page (Feed, Story, Reels, Live, etc.).",
 
@@ -2322,6 +2331,7 @@ export default {
     loadingmoreproducts: "Chargement de plus de produits...",
     noMoreProducts: "Aucun produit trouvé",
     storestatistics_lasttwomonth: "Deux Derniers Mois",
+    storestatistics_salesCampaignLoyalCustomers: "Campagne de Vente (Clients Fidèles)",
     storestatistics_lastmonth: "Mois Dernier",
     storestatistics_thismonth: "Ce Mois-ci",
     storestatistics_sales: "Ventes",
@@ -2393,6 +2403,7 @@ export default {
     Storeorder_ITEM: "Article",
     Storeorder_PRICE: "Prix",
     Storeorder_OrderDATE: "Date de Commande",
+    Storeorder_BoxNumber: "Boîte n° {{number}}",
     copytrackingcode: "Copier le Code de Suivi",
     Storeorder_SentDATE: "Date d'Envoi",
     Storeorder_deliverdate: "Date de Livraison",
@@ -2421,6 +2432,15 @@ export default {
     Storeorder_Waybill: "Lettre de transport",
     Storeorder_WaybillExplain:
       "Veuillez imprimer la lettre de transport et la coller de manière lisible, plate et solide sur le colis avant de soumettre la demande de collecte.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "Veuillez imprimer la lettre de transport, la coller de manière lisible, plate et solide sur le colis, puis déposer vous-même le colis auprès de {{carrier}}.",
+    Storeorder_WaybillWithCollectExplain:
+      "Veuillez imprimer la lettre de transport, la coller de manière lisible, plate et solide sur le colis, puis attendre le coursier de {{carrier}} pour la collecte.",
+    Storeorder_Logistic_IRPost_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "Iran Post (Spécial)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_Default: "le transporteur",
     Storeorder_noneSendExplain:
       "Étant donné que ce colis n’a pas pu être envoyé via le système de livraison Brancy et que vous l’avez expédié personnellement sous votre responsabilité, vous devez confirmer cette étape. En confirmant, l’acheteur sera informé que le colis a été expédié.",
     Storeorder_ManualTrackingExplain:
@@ -2565,6 +2585,7 @@ export default {
       "Les titres suggérés sont fournis en fonction des caractéristiques de votre produit et de la moyenne des titres similaires sur le marché afin d’augmenter leur visibilité dans les recherches et les produits similaires. \n(Ces titres peuvent contenir des erreurs)",
     Product_Breakable: "Fragile",
     Product_Luquid: "Liquide",
+    Product_Insurance: "Assurance",
     Product_sack: "Sachet / Sac",
     Product_sackExplain:
       "Si votre produit est expédié dans un sac, tote ou un emballage souple et flexible, sélectionnez cette option. Cela nous aide à mieux organiser la disposition, le transport et l’emballage.",
@@ -2957,6 +2978,9 @@ export default {
     New_Flow_ai_block: "IA",
     New_Flow_ai_select: "Sélectionner une IA",
     New_Flow_ai_livetest: "Votre bloc d’IA est en cours d’exécution ici",
+    New_Flow_masterflow_block: "Sous-flux",
+    New_Flow_masterflow_select: "Sélectionner un flux",
+    New_Flow_masterflow_livetest: "Le sous-flux sélectionné continue à partir d’ici",
     New_Flow_Tutorials_buttongroup_title: "Bloc Groupe de boutons",
     New_Flow_Tutorials_buttongroup_description:
       "Ce bloc envoie un message avec jusqu'à trois boutons ; chaque bouton a sa propre sortie, et le bloc possède aussi une sortie classique qui poursuit le flux.",
@@ -2985,6 +3009,22 @@ export default {
     New_Flow_Tutorials_ai_limitation_1: "Possède une entrée mais aucune sortie, il termine donc le flux",
     New_Flow_Tutorials_ai_limitation_2: "Une seule IA peut être sélectionnée par bloc",
     New_Flow_Tutorials_ai_limitation_3: "Ne peut pas être le premier bloc du flux",
+    New_Flow_Tutorials_masterflow_title: "Bloc Sous-flux",
+    New_Flow_Tutorials_masterflow_description:
+      "Redirige la conversation vers un autre flux déjà créé lorsque l’utilisateur appuie sur un bouton.",
+    New_Flow_Tutorials_masterflow_usageType: "Réutiliser un flux existant comme suite d’un bouton",
+    New_Flow_Tutorials_masterflow_feature_1: "Liste tous les flux que vous avez créés pour en choisir un",
+    New_Flow_Tutorials_masterflow_feature_2: "Le flux sélectionné poursuit la conversation à partir de ce point",
+    New_Flow_Tutorials_masterflow_tip_1:
+      "Créez et enregistrez d’abord le flux cible pour qu’il apparaisse dans la liste",
+    New_Flow_Tutorials_masterflow_tip_2: "Utilisez-le pour partager des parcours communs (support, tarifs) entre flux",
+    New_Flow_Tutorials_masterflow_limitation_1:
+      "Possède une entrée uniquement et aucune sortie, il termine donc ce flux",
+    New_Flow_Tutorials_masterflow_limitation_2: "Ne peut être relié qu’à des boutons, pas aux sorties normales",
+    New_Flow_Tutorials_masterflow_limitation_3: "Le flux en cours de modification ne peut pas être sélectionné",
+    New_Flow_Tutorials_masterflow_connection_1: "Boutons du bloc Réponse rapide",
+    New_Flow_Tutorials_masterflow_connection_2: "Boutons du bloc Groupe de boutons",
+    New_Flow_Tutorials_masterflow_connection_3: "Boutons du sous-bloc Galerie",
     New_Flow_generic_block: "Bloc Galerie (Carrousel)",
     New_Flow_add_general_block: "Ajouter un bloc de galerie",
     New_Flow_add_text_block: "Ajouter un bloc de texte",
@@ -3634,6 +3674,7 @@ export default {
     InternalNotify_SavePersistenceMenu: "Menu de persistance ajouté avec succès",
     InternalNotify_SelectLanguage: "Langue changée avec succès",
     InternalNotify_SaveFollowTemplate: "Modèle de follow enregistré avec succès",
+    InternalNotify_SaveInitialEngagementTemplate: "Modèle d'engagement initial enregistré avec succès",
     InternalNotify_AutoReplyOn: "Réponse automatique activée avec succès",
     InternalNotify_AutoReplyOff: "Réponse automatique désactivée avec succès",
     InternalNotify_AutoGeneralOn: "Réponse automatique générale activée avec succès",
@@ -3667,6 +3708,11 @@ export default {
     "Generated artwork and visuals": "Illustrations et visuels générés",
     "AI motion and clips": "Mouvements et clips IA",
     "Media type": "Type de média",
+    "Generate and edit visuals from text or reference images":
+      "Générez et modifiez des visuels à partir de texte ou d'images de référence",
+    "Create animated clips from prompts or images": "Créez des clips animés à partir de prompts ou d'images",
+    "Produce speech, narration, and audio tracks": "Produisez des voix, narrations et pistes audio",
+    "Build consistent visual identities for reuse": "Créez des identités visuelles cohérentes à réutiliser",
 
     "Generated AI video preview": "Aperçu de la vidéo générée par IA",
 
@@ -3700,6 +3746,12 @@ export default {
     "Untitled generation": "Création sans titre",
     "No images yet": "Aucune image pour le moment",
     "No videos yet": "Aucune vidéo pour le moment",
+    "Character sheet": "Fiche de personnage",
+    "No character sheets yet": "Aucune fiche de personnage pour le moment",
+    "Your successful character sheet generations will appear here.":
+      "Vos fiches de personnage générées avec succès apparaîtront ici.",
+    "Generating character sheet": "Génération de la fiche de personnage",
+    "Character sheet generation request sent.": "Demande de génération de fiche de personnage envoyée.",
     "Your successful image generations will appear here.": "Vos images générées avec succès apparaîtront ici.",
     "Your successful video generations will appear here.": "Vos vidéos générées avec succès apparaîtront ici.",
     "Create your first image": "Créez votre première image",

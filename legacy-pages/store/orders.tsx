@@ -41,14 +41,12 @@ const Orders = () => {
     onUnauthenticated: () => router.push("/"),
   });
   const { t } = useTranslation();
-  const [firstLoading, setFirstLoading] = useState(true);
   const [selectedStep, setSelectedStep] = useState<OrderStepStatus>(0);
   const [orderDetail, setOrderDetail] = useState<IOrderDetail | null>(null);
   const [orderDetailIdForPickingUp, setOrderDetailIdForPickingUp] = useState<IOrderDetail | null>(null);
   const [orderDetailForSend, setOrderDetailForSend] = useState<IOrderDetail | null>(null);
   const [orderDetailForDelivered, setOrderDetailForDelivered] = useState<IOrderDetail | null>(null);
   const [orderDetailForFailed, setOrderDetailForFailed] = useState<IOrderDetail | null>(null);
-  const [progressStepId, setProgressStepId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadingMoreItem, setLoadingMoreItem] = useState<{
     pending: boolean;
@@ -143,19 +141,6 @@ const Orders = () => {
       title: "ℹ️ Failed",
       counter: orders.faileds.items.length.toString(),
     },
-    // {
-    //   icon: (
-    //     <svg
-    //       className={styles.menuicon}
-    //       xmlns="http://www.w3.org/2000/svg"
-    //       viewBox="0 0 40 41">
-    //       <path d="M26.52 13.33c0 1.77-.68 3.47-1.9 4.72a6.45 6.45 0 0 1-9.23 0 6.7 6.7 0 0 1-1.91-4.72m-7.12-1-1.15 14c-.24 3.01-.36 4.52.13 5.68A5 5 0 0 0 7.5 34.4c1.09.6 2.56.6 5.51.6H27c2.95 0 4.43 0 5.51-.6a5 5 0 0 0 2.16-2.4c.5-1.15.37-2.66.13-5.66l-1.15-14c-.2-2.6-.31-3.89-.87-4.87a5 5 0 0 0-2.11-1.98C29.66 5 28.38 5 25.84 5H14.16c-2.54 0-3.82 0-4.82.49a5 5 0 0 0-2.1 1.98c-.57.98-.67 2.28-.88 4.87" />{" "}
-    //     </svg>
-    //   ),
-    //   label: LanguageKey.Storeproduct_incart,
-    //   title: "ℹ️ In Cart",
-    //   counter: "0",
-    // },
   ];
   const steps = getSteps();
   async function fetchMoreItemForFailed(nextMaxId: string | null, orderStep: OrderStepStatus) {
@@ -297,7 +282,6 @@ const Orders = () => {
     }
   }
   async function fetchData() {
-    setFirstLoading(false);
     try {
       const [pending, inprogress, pickingup, sent, delivered, failed] = await Promise.all([
         clientFetchApi<number[], IOrderByStatus>("/api/order/GetOrdersByStatus", {
@@ -410,25 +394,6 @@ const Orders = () => {
         }
       });
 
-      // Update state for successful orders
-      // if (successfulOrderIds.size > 0) {
-      //   setOrderDetailId(null); // Close any open order detail popup
-      //   setOrders((prevOrders) => {
-      //     // Find orders that were successfully accepted
-      //     const ordersToMove = prevOrders.pendings.filter((order) =>
-      //       successfulOrderIds.has(order.id)
-      //     );
-
-      //     return {
-      //       ...prevOrders,
-      //       pendings: prevOrders.pendings.filter(
-      //         (order) => !successfulOrderIds.has(order.id)
-      //       ),
-      //       inprogresses: [...prevOrders.inprogresses, ...ordersToMove],
-      //     };
-      //   });
-      // }
-
       // Show notifications for failed orders
       if (failedResults.length > 0) {
         notify(failedResults[0].info.responseType, NotifType.Warning);
@@ -467,27 +432,6 @@ const Orders = () => {
           failedResults.push(result);
         }
       });
-
-      // Update state for successful orders
-      // if (successfulOrderIds.size > 0) {
-      //   setOrderDetailId(null); // Close any open order detail popup
-      //   setOrders((prevOrders) => {
-      //     // Find orders that were successfully accepted
-      //     const ordersToMove = prevOrders.pendings.filter((order) =>
-      //       successfulOrderIds.has(order.id)
-      //     );
-
-      //     return {
-      //       ...prevOrders,
-      //       inprogresses: prevOrders.inprogresses.filter(
-      //         (order) => !successfulOrderIds.has(order.id)
-      //       ),
-      //       pickingups: [...prevOrders.pickingups, ...ordersToMove],
-      //     };
-      //   });
-      // }
-
-      // Show notifications for failed orders
       if (failedResults.length > 0) {
         notify(failedResults[0].info.responseType, NotifType.Warning);
       }
@@ -499,11 +443,13 @@ const Orders = () => {
   }
   async function handleGetShippingRequestType(orderId: string, userId: number) {
     if (ordersInProcess.find((x) => x === orderId)) return;
+    const matchedOrder = orders.pickingups.items.find((x) => x.order.id === orderId);
     try {
       setOrderDetailIdForPickingUp({
         orderId: orderId,
         userId: userId,
         shippingRequestType: undefined,
+        logesticId: matchedOrder?.order.logesticId ?? null,
       });
       const res = await clientFetchApi<boolean, ShippingRequestType>("/api/order/GetShippingRequestType", {
         methodType: MethodType.get,
@@ -640,71 +586,8 @@ const Orders = () => {
         },
       }));
     }
-    // setOrders((prev) => ({
-    //   ...prev,
-    //   inprogresses:
-    //     order.NewStatus === OrderStep.InstagramerAccepted
-    //       ? [orderStatus, ...prev.inprogresses]
-    //       : prev.inprogresses,
-    //   pendings:
-    // setOrders((prev) => ({
-    //   ...prev,
-    //   pendings: {
-    //     items: prev.pendings.items.filter((order) => order.id !== orderId),
-    //     nextMaxId: prev.pendings.nextMaxId,
-    //   },
-    // }));
-    //     order.NewStatus === OrderStep.ShippingRequest
-    //       ? [orderStatus, ...prev.pickingups]
-    //       : prev.pickingups,
-    //   sents:
-    //     order.NewStatus === OrderStep.InShipping
-    //       ? [orderStatus, ...prev.sents]
-    //       : prev.sents,
-    //   delivereds:
-    //     order.NewStatus === OrderStep.Delivered
-    //       ? [orderStatus, ...prev.delivereds]
-    //       : prev.delivereds,
-    // }));
   }
-  // async function handleRejectOrder(orderId: string, orderStep: OrderStep) {
-  //   try {
-  //     const res = await GetServerResult<boolean, boolean>(
-  //       MethodType.get,
-  //       session,
-  //       "Shopper/Order/RejectOrder",
-  //       null,
-  //       [{ key: "orderId", value: orderId }]
-  //     );
-  //     if (res.succeeded) {
-  //       if (orderStep === OrderStep.InstagramerAccepted) {
-  //         setOrders((prev) => ({
-  //           ...prev,
-  //           inprogresses: {
-  //             items: prev.inprogresses.items.filter(
-  //               (order) => order.id !== orderId
-  //             ),
-  //             nextMaxId: prev.inprogresses.nextMaxId,
-  //           },
-  //         }));
-  //       } else if (orderStep === OrderStep.ShippingRequest) {
-  //         setOrders((prev) => ({
-  //           ...prev,
-  //           pickingups: {
-  //             items: prev.pickingups.items.filter(
-  //               (order) => order.id !== orderId
-  //             ),
-  //             nextMaxId: prev.pickingups.nextMaxId,
-  //           },
-  //         }));
-  //       }
-  //     } else {
-  //       notify(res.info.responseType, NotifType.Warning);
-  //     }
-  //   } catch (error) {
-  //     notify(ResponseType.Unexpected, NotifType.Error);
-  //   }
-  // }
+
   function handleGetNotif(notif: string) {
     try {
       const decombNotif = handleDecompress(notif);
@@ -810,7 +693,7 @@ const Orders = () => {
   const hasFetchedRef = useRef(false);
 
   useEffect(() => {
-    if (session && !hasFetchedRef.current) {
+    if (session && session.user.currentIndex !== -1 && packageStatus(session) && !hasFetchedRef.current) {
       hasFetchedRef.current = true;
       fetchData();
     }
@@ -820,6 +703,7 @@ const Orders = () => {
     if (!session) return;
     if (session.user.currentIndex === -1) {
       router.push("/user");
+      return;
     }
     if (!packageStatus(session)) router.push("/upgrade");
   }, [session?.user.currentIndex, router]);
@@ -967,20 +851,9 @@ const Orders = () => {
                       userId: userId,
                     });
                   }}
-                  // handleMoveToFailed={function (): void {
-                  //   throw new Error("Function not implemented.");
-                  // }}
                   handleFetchMoreItem={fetchMoreItemForFailed}
                 />
               )}
-              {/* {selectedStep === OrderStep.InChart && (
-              <InCart
-                showOrder={() => {}}
-                handleMoveToInCart={function (): void {
-                  throw new Error("Function not implemented.");
-                }}
-              />
-            )} */}
             </div>
           </section>
         )}
@@ -1016,13 +889,6 @@ const Orders = () => {
         {orderDetailForFailed && (
           <OrderFailed removeMask={() => setOrderDetailForFailed(null)} orderDetail={orderDetailForFailed} />
         )}
-
-        {/* {progressStepId && (
-          <ProgressStep
-            removeMask={() => setProgressStepId(null)}
-            orderId={progressStepId!}
-          />
-        )} */}
       </>
     )
   );

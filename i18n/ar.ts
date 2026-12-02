@@ -1489,6 +1489,7 @@ export default {
 
     Addpeopleexplain: "*بعد وضع علامة على الأشخاص، اضبط العلامة أو انقر مرتين لإزالتها",
     AdvanceSettings: "إعدادات متقدمة",
+    messagesetting_Customization: "التخصيص",
     sharepreviewtofeed: "مشاركة المعاينة إلى الخلاصة",
     Videocopyrightbypass: "تجاوز حقوق الطبع والنشر للفيديو",
     SetScheduledPost: "جدولة المنشور",
@@ -1700,8 +1701,8 @@ export default {
     messagesetting_ChangeapplicationlanguageExplain:
       "عند تفعيل هذا الخيار، يمكن للمستخدمين عرض جميع ميزات دایرکت بسبع لغات (الإنجليزية، الفارسية، العربية، الفرنسية، الروسية، التركية، والألمانية). سيقوم النظام بترجمة المحتويات تلقائيًا.",
     messagesetting_ViewStoreandproducts: "عرض المنتجات والمتجر",
-    messagesetting_ViewStoreandproductsExplain:
-      "باستخدام هذا الخيار، يمكن للمستخدمين عرض كتالوج منتجاتك في شكل قائمة أو ألبوم، مع تفاصيل مثل التوافر والسعر والمواصفات الأخرى.",
+    messagesetting_ViewStoreandproductsExplain: "عرض منتجات المتجر، وعرض الطلبات، وكذلك إدارة الطلبات.",
+    messagesetting_StoreManagement: "إدارة المتجر",
     messagesetting_Visityourwebsite: "عرض الموقع الإلكتروني",
     messagesetting_VisityourwebsiteExplain:
       "يمكن للمستخدمين عرض عنوان موقعك الإلكتروني وملخصًا عنه، وزيارته مباشرة إذا لزم الأمر. (ستكون سرعة تحميل الصفحة عالية جدًا.)",
@@ -1732,12 +1733,16 @@ export default {
     messagesetting_messagePanellanguageExplain: "اللغة الافتراضية لروبوت الدایرکت للرد على الرسائل.",
     messagesetting_AutoReplyPerFollow: "قالب متابعة مخصص",
     messagesetting_AutoReplyPerFollowExplain: "يُستخدم هذا القالب عندما يُطلب من المستخدم متابعة الصفحة.",
-    messagesetting_AutoReplyPerFollowtooltip:
-      "المستخدمون الذين لا follow صفحتك سيتلقون أولاً طلب follow، وبعد المتابعة سيتم إرسال الرسالة التلقائية إليهم",
+    messagesetting_AutoReplyPerFollowtooltip: "فعّل هذا الخيار لتحديد نص رسالة ونص زر مخصصين لطلب الـ follow",
     messagesetting_AutoReplyPerFollowtitle: "نص الرسالة",
     messagesetting_AutoReplyPerFollowtitlesample: "مثال: للحصول على الرسالة، يرجى follow صفحتنا أولاً",
     messagesetting_AutoReplyPerFollowbtn: "نص الزر",
     messagesetting_AutoReplyPerFollowbtnsample: "مثال: لقد قمت بـ follow، أرسل الرسالة",
+    messagesetting_InitialEngagement: "رسالة بدء المحادثة المخصصة",
+    messagesetting_InitialEngagementExplain: "يُستخدم هذا القالب لأول رسالة تبدأ المحادثة مع المستخدم.",
+    messagesetting_InitialEngagementtooltip: "فعّل هذا الخيار لتحديد نص رسالة ونص زر مخصصين لرسالة بدء المحادثة",
+    messagesetting_InitialEngagementtitlesample: "مثال: مرحباً! اضغط على الزر أدناه للمتابعة",
+    messagesetting_InitialEngagementbtnsample: "مثال: متابعة",
     messagesetting_automaticreplysystemexplain:
       "عند استلام أي رسالة أو تعليق في أي قسم من الصفحة (الخلاصة، الاستوري، الريلز، البث المباشر، إلخ)، يرد النظام تلقائيًا بالنص الذي تحدده.",
     messagesetting_KeywordSensitive: "حساس للكلمة",
@@ -2160,6 +2165,7 @@ export default {
     loadingmoreproducts: "تحميل المزيد من المنتجات",
     noMoreProducts: "لا توجد منتجات أخرى",
     storestatistics_lasttwomonth: "آخر شهرين",
+    storestatistics_salesCampaignLoyalCustomers: "حملة مبيعات (العملاء الأوفياء)",
     storestatistics_lastmonth: "الشهر الماضي",
     storestatistics_thismonth: "هذا الشهر",
     storestatistics_sales: "المبيعات",
@@ -2231,6 +2237,7 @@ export default {
     Storeorder_ITEM: "عنصر",
     Storeorder_PRICE: "السعر",
     Storeorder_OrderDATE: "تاريخ الطلب",
+    Storeorder_BoxNumber: "الصندوق رقم {{number}}",
     copytrackingcode: "نسخ رمز التتبع",
     Storeorder_SentDATE: "تاريخ الإرسال",
     Storeorder_deliverdate: "تاريخ التسليم",
@@ -2259,6 +2266,15 @@ export default {
     Storeorder_Waybill: "بوليصة الشحن",
     Storeorder_WaybillExplain:
       "يرجى طباعة بوليصة الشحن وتثبيتها بوضوح وبشكل مسطح ومتين على الطرد قبل تقديم طلب الاستلام.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "يرجى طباعة بوليصة الشحن وتثبيتها بوضوح وبشكل مسطح ومتين على الطرد، ثم تسليم الطرد بنفسك إلى {{carrier}}.",
+    Storeorder_WaybillWithCollectExplain:
+      "يرجى طباعة بوليصة الشحن وتثبيتها بوضوح وبشكل مسطح ومتين على الطرد، ثم انتظار مندوب {{carrier}} لاستلام الطرد.",
+    Storeorder_Logistic_IRPost_Pishtaz: "بريد إيران (بيشتاز)",
+    Storeorder_Logistic_IRPost_Special: "بريد إيران (الخاص)",
+    Storeorder_Logistic_IRPost_Tipax: "تيباكس",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "بريد إيران (بيشتاز)",
+    Storeorder_Logistic_Default: "شركة الشحن",
     Storeorder_noneSendExplain:
       "نظرًا لعدم إمكانية إرسال هذه الحزمة عبر نظام إرسال برنسی وقمت بإرسالها شخصيًا وعلى مسؤوليتك الخاصة، يجب تأكيد هذه الخطوة.  عند التأكيد، سيتم إبلاغ المشتري بأن الحزمة قد تم إرسالها إليه.",
     Storeorder_ManualTrackingExplain:
@@ -2401,6 +2417,7 @@ export default {
       "يتم تقديم العناوين المقترحة بناءً على ميزات منتجك ومتوسط العناوين المشابهة في السوق لزيادة ظهوره في عمليات البحث والمنتجات المشابهة.\n (قد تحتوي هذه العناوين على أخطاء)",
     Product_Breakable: "قابل للكسر",
     Product_Luquid: "سائل",
+    Product_Insurance: "تأمين",
     Product_sack: "كيس / حقيبة",
     Product_sackExplain:
       "إذا كان يتم إرسال منتجك في كيس، حقيبة، أو أي تغليف ناعم ومرن، فاختر هذا الخيار. هذا يساعدنا على تحسين ترتيب المنتجات والنقل والتغليف.",
@@ -2775,6 +2792,9 @@ export default {
     New_Flow_ai_block: "الذكاء الاصطناعي",
     New_Flow_ai_select: "اختر ذكاءً اصطناعيًا",
     New_Flow_ai_livetest: "يتم تنفيذ كتلة الذكاء الاصطناعي الخاصة بك هنا",
+    New_Flow_masterflow_block: "تدفق فرعي",
+    New_Flow_masterflow_select: "اختر تدفقًا",
+    New_Flow_masterflow_livetest: "يستمر التدفق الفرعي المحدد من هنا",
     New_Flow_Tutorials_buttongroup_title: "كتلة مجموعة الأزرار",
     New_Flow_Tutorials_buttongroup_description:
       "ترسل هذه الكتلة رسالة مع ثلاثة أزرار كحد أقصى؛ لكل زر مخرج مستقل، وللكتلة أيضًا مخرج عادي يواصل التدفق.",
@@ -2802,6 +2822,19 @@ export default {
     New_Flow_Tutorials_ai_limitation_1: "لها مدخل فقط وبلا مخرج، لذلك تنهي التدفق",
     New_Flow_Tutorials_ai_limitation_2: "يمكن اختيار ذكاء اصطناعي واحد فقط لكل كتلة",
     New_Flow_Tutorials_ai_limitation_3: "لا يمكن أن تكون أول كتلة في التدفق",
+    New_Flow_Tutorials_masterflow_title: "كتلة التدفق الفرعي",
+    New_Flow_Tutorials_masterflow_description: "تنقل المحادثة إلى تدفق آخر أنشأته مسبقًا عندما ينقر المستخدم على زر.",
+    New_Flow_Tutorials_masterflow_usageType: "إعادة استخدام تدفق موجود كاستمرار لزر",
+    New_Flow_Tutorials_masterflow_feature_1: "تعرض جميع التدفقات التي أنشأتها لتختار واحدًا منها",
+    New_Flow_Tutorials_masterflow_feature_2: "يواصل التدفق المحدد المحادثة من هذه النقطة",
+    New_Flow_Tutorials_masterflow_tip_1: "أنشئ التدفق الهدف واحفظه أولاً ليظهر في القائمة",
+    New_Flow_Tutorials_masterflow_tip_2: "استخدمها لمشاركة المسارات المشتركة (مثل الدعم أو الأسعار) بين التدفقات",
+    New_Flow_Tutorials_masterflow_limitation_1: "لها مدخل فقط بدون مخرج، لذا تنهي هذا التدفق",
+    New_Flow_Tutorials_masterflow_limitation_2: "يمكن ربطها بالأزرار فقط، وليس بالمخرجات العادية",
+    New_Flow_Tutorials_masterflow_limitation_3: "لا يمكن اختيار التدفق الذي تقوم بتحريره",
+    New_Flow_Tutorials_masterflow_connection_1: "أزرار كتلة الرد السريع",
+    New_Flow_Tutorials_masterflow_connection_2: "أزرار كتلة مجموعة الأزرار",
+    New_Flow_Tutorials_masterflow_connection_3: "أزرار الكتلة الفرعية للمعرض",
     New_Flow_generic_block: "كتلة المعرض (كاروسيل)",
     New_Flow_add_general_block: "إضافة كتلة للمعرض",
     New_Flow_add_text_block: "إضافة كتلة نص",
@@ -3423,6 +3456,7 @@ export default {
     InternalNotify_SavePersistenceMenu: "تمت إضافة قائمة الاستمرارية بنجاح",
     InternalNotify_SelectLanguage: "تم تغيير اللغة بنجاح",
     InternalNotify_SaveFollowTemplate: "تم حفظ قالب الفالو بنجاح",
+    InternalNotify_SaveInitialEngagementTemplate: "تم حفظ قالب رسالة بدء المحادثة بنجاح",
     InternalNotify_AutoReplyOn: "تم تفعيل الرد التلقائي بنجاح",
     InternalNotify_AutoReplyOff: "تم إيقاف الرد التلقائي بنجاح",
     InternalNotify_AutoGeneralOn: "تم تفعيل الرد التلقائي العام بنجاح",
@@ -3456,6 +3490,10 @@ export default {
     "Generated artwork and visuals": "أعمال ومرئيات مولدة",
     "AI motion and clips": "حركة ومقاطع بالذكاء الاصطناعي",
     "Media type": "نوع الوسائط",
+    "Generate and edit visuals from text or reference images": "إنشاء وتعديل الصور من النصوص أو الصور المرجعية",
+    "Create animated clips from prompts or images": "إنشاء مقاطع فيديو متحركة من النصوص أو الصور",
+    "Produce speech, narration, and audio tracks": "إنتاج الصوت والتعليق الصوتي والمقاطع الصوتية",
+    "Build consistent visual identities for reuse": "بناء هويات بصرية متسقة لإعادة الاستخدام",
 
     "Generated AI video preview": "معاينة فيديو مولد بالذكاء الاصطناعي",
 
@@ -3489,6 +3527,11 @@ export default {
     "Untitled generation": "إنشاء بلا عنوان",
     "No images yet": "لا توجد صور بعد",
     "No videos yet": "لا توجد فيديوهات بعد",
+    "Character sheet": "ورقة الشخصية",
+    "No character sheets yet": "لا توجد أوراق شخصيات بعد",
+    "Your successful character sheet generations will appear here.": "ستظهر أوراق الشخصيات التي تم إنشاؤها بنجاح هنا.",
+    "Generating character sheet": "جارٍ إنشاء ورقة الشخصية",
+    "Character sheet generation request sent.": "تم إرسال طلب إنشاء ورقة الشخصية.",
     "Your successful image generations will appear here.": "ستظهر صورك المولدة بنجاح هنا.",
     "Your successful video generations will appear here.": "ستظهر فيديوهاتك المولدة بنجاح هنا.",
     "Create your first image": "أنشئ صورتك الأولى",

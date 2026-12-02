@@ -199,7 +199,7 @@ const SpecialPayLoadComp = React.memo(
           explain: t(LanguageKey.messagesetting_ChangeapplicationlanguageExplain),
         },
         [SpecialPayLoad.ViewShop]: {
-          title: t(LanguageKey.messagesetting_ViewStoreandproducts),
+          title: t(LanguageKey.messagesetting_StoreManagement),
           explain: t(LanguageKey.messagesetting_ViewStoreandproductsExplain),
         },
         [SpecialPayLoad.ViewWebsite]: {
@@ -806,7 +806,7 @@ const SpecialPayLoadComp = React.memo(
                         <button
                           onClick={() => {
                             try {
-                              void router.push({ pathname: "/message/AIAndFlow" });
+                              void router.push({ pathname: "/Ai/FlowandAgent" });
                             } catch (e) {
                               console.error(e);
                             }
@@ -885,7 +885,7 @@ const SpecialPayLoadComp = React.memo(
                         <button
                           onClick={() => {
                             try {
-                              void router.push({ pathname: "/message/AIAndFlow" });
+                              void router.push({ pathname: "/Ai/FlowandAgent" });
                             } catch (e) {
                               console.error(e);
                             }

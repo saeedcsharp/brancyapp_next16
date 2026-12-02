@@ -31,6 +31,7 @@ import {
   GauranteeStatus,
   ITicketMediaType,
   InputType,
+  CharacterType,
   InvoiceStatus,
   InvoiceType,
   ItemType,
@@ -495,8 +496,15 @@ export interface IGetMedia {
   metadata: string;
   prompt: string;
   videoUrl: string | null;
+  // Audio response fields are not documented in Swagger yet.
+  mediaUrl?: string | null;
+  audioUrl?: string | null;
+  text?: string | null;
+  tokenUsage?: number | null;
+  // Not documented in Swagger; non-null for character sheet generations.
+  characterType?: CharacterType | null;
 }
-export type PendingMediaType = "image" | "video";
+export type PendingMediaType = "image" | "video" | "audio" | "charactersheet";
 export interface PendingGeneration {
   clientContext: string;
   mediaType: PendingMediaType;
@@ -549,6 +557,14 @@ export interface IMediaCreatorInput {
   titleFr: string;
   titleDe: string;
   titleAz: string;
+  descriptionEn?: string | null;
+  descriptionFa?: string | null;
+  descriptionTr?: string | null;
+  descriptionAr?: string | null;
+  descriptionFr?: string | null;
+  descriptionRu?: string | null;
+  descriptionDe?: string | null;
+  descriptionAz?: string | null;
   isRequired: boolean;
   inputType: InputType;
   max: number;
@@ -561,6 +577,7 @@ export interface IMediaCreatorInput {
   fileTypes: string[] | null;
   isRequiredForToken: boolean;
   defaultValue: any;
+  tags?: string[] | null;
 }
 
 export interface IImageUsageInput {
@@ -573,6 +590,9 @@ export interface IGetImageUsageRequest {
   version: string;
   inputs: IImageUsageInput[];
   prompt: string;
+  characterType?: CharacterType | null;
+  characterName?: string | null;
+  characterDescription?: string | null;
 }
 
 export interface ITool {
@@ -1650,6 +1670,7 @@ export interface IIsSendingMessage {
   file: File;
   imageBase64?: string;
   imageUrl?: string;
+  replyTo?: string | null;
 }
 
 export interface IThread {
@@ -2140,12 +2161,24 @@ export interface IAutoReplySetting {
     title: string;
     buttonText: string;
   } | null;
+  initialEngagmentTemplate: {
+    isActive: boolean;
+    updateTime: number;
+    ownerId: string;
+    title: string;
+    buttonText: string;
+  } | null;
 }
 
 export interface IMessagePanel {
   language: number;
   robotReply: boolean;
   followTemplate: {
+    isActive: boolean;
+    title: string;
+    content: string;
+  };
+  initialEngagementTemplate: {
     isActive: boolean;
     title: string;
     content: string;
@@ -2264,6 +2297,27 @@ export interface ITotalMasterFlow {
 export interface IMasterFlow {
   items: ITotalMasterFlow[];
   nextMaxId: string | null;
+}
+
+export interface IRelatedAutomationMedia {
+  mediaId: number;
+  productType: MediaProductType;
+  postId: number;
+  thumbnailMediaUrl: string;
+  storyId: number;
+}
+
+export interface IRelatedAutomationGeneral {
+  id: number;
+  productType: MediaProductType;
+  title: string;
+}
+
+// Response of GetRelatedMasterFlows / GetRelatedPrompts (not typed in Swagger; shape from backend sample).
+export interface IRelatedAutomation {
+  id: string;
+  relatedMedias: IRelatedAutomationMedia[];
+  relatedGenerals: IRelatedAutomationGeneral[];
 }
 
 export interface IFlowPhoneNumber {
@@ -3120,7 +3174,7 @@ export interface IStoryVideoInfo {
     uploadImageUrl: string | null;
     imageUri: string | null;
   } | null;
-  automaticDirectReply: IMediaUpdateAutoReply | null;
+  automaticMediaReply: IMediaUpdateAutoReply | null;
 }
 
 export interface IPreStory {
@@ -4303,6 +4357,7 @@ export interface IProduct_CreateInstance {
   };
   breakable: boolean;
   isLiquid: boolean;
+  insurance: boolean;
   availabilityStatus: AvailabilityStatus;
   gauranteeStatus: GauranteeStatus;
   orginalityStatus: OrginalityStatus;
@@ -4326,7 +4381,7 @@ export interface IMaxSize {
   supportEnvelope: boolean;
   maxEnvelopeWeight: number;
   supportBox: boolean;
-  limitBox: ILimitBox;
+  limitBox: ILimitBox | null;
 }
 
 interface ILimitBox {
@@ -4350,6 +4405,7 @@ export interface IProduct_Setting {
   readyForShipDayLong: number;
   guaranteeLenght: number;
   isLiquid: boolean;
+  insurance: boolean;
   orginalityStatus: OrginalityStatus;
   breakable: boolean;
   deliveryType: ParcelPocketDeliveryType;
@@ -4639,6 +4695,7 @@ export interface IProduct_Media extends IUploadMedia {
   suggestedIndex?: number;
   isUploading: boolean;
   uploadProgress: number;
+  isCover?: boolean;
 }
 
 export interface IUploadMedia {
@@ -4660,6 +4717,7 @@ export interface IMediaInstanceInfo extends IMeidaInstance {
   uploadMedia: IUploadMedia | null;
   isUploading?: boolean;
   uploadProgress?: number;
+  isCover?: boolean;
 }
 
 export interface ICustomeMediaInstance {
@@ -4720,6 +4778,7 @@ export interface IProduct_SettingUpdate {
   availabilityStatus: number;
   deliveryInfo: {
     weight: number | null;
+    insurance: boolean;
     deliveryType: ParcelPocketDeliveryType;
     productEnvelope: {
       envelopeAvailableCount: number;
@@ -4808,6 +4867,7 @@ export interface IOrderDetail {
   instagramerId?: number;
   shippingRequestType?: ShippingRequestType;
   trackingId?: string | null;
+  logesticId?: LogisticType | null;
 }
 
 export interface DeliveryInfo {

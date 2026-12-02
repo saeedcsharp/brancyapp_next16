@@ -1540,6 +1540,7 @@ export default {
 
     Addpeopleexplain: "*After tagging people, Adjust Tag or Double Click to remove",
     AdvanceSettings: "Advance Settings",
+    messagesetting_Customization: "Customization",
     sharepreviewtofeed: "Share Preview to Feed",
     Videocopyrightbypass: "Video copyright bypass",
     SetScheduledPost: "Schedule Post",
@@ -1760,8 +1761,8 @@ export default {
     messagesetting_ChangeapplicationlanguageExplain:
       "By enabling this option, users can view all Direct features in seven languages (English, Persian, Arabic, French, Russian, Turkish, and German). The system will intelligently handle the necessary translations.",
     messagesetting_ViewStoreandproducts: "View Store Products",
-    messagesetting_ViewStoreandproductsExplain:
-      "With this option, users can view your product catalog as a list or album, along with details such as stock, price, and other specifications.",
+    messagesetting_ViewStoreandproductsExplain: "View store products, view orders, and manage orders.",
+    messagesetting_StoreManagement: "Store Management",
     messagesetting_Visityourwebsite: "Visit Website",
     messagesetting_VisityourwebsiteExplain:
       "Users can use this option to see your website address and a summary of it, and if needed, directly visit the site. (The loading speed of this page will be very fast.)",
@@ -1796,11 +1797,18 @@ export default {
     messagesetting_AutoReplyPerFollow: "Custom FollowUp Template",
     messagesetting_AutoReplyPerFollowExplain: "Use this template when asking a user to follow the page.",
     messagesetting_AutoReplyPerFollowtooltip:
-      "Users who do not follow you will first receive a follow request. After following your page, the automatic message will be sent to them",
+      "Enable this option to set a custom message and button text for the follow-up request",
     messagesetting_AutoReplyPerFollowtitle: "Message Text",
     messagesetting_AutoReplyPerFollowtitlesample: "Example: Follow our page first to receive the message",
     messagesetting_AutoReplyPerFollowbtn: "Button Text",
     messagesetting_AutoReplyPerFollowbtnsample: "Example: I Followed, Send the Message",
+    messagesetting_InitialEngagement: "Custom Initial Engagement Message",
+    messagesetting_InitialEngagementExplain:
+      "Use this template for the first message that starts a conversation with a user.",
+    messagesetting_InitialEngagementtooltip:
+      "Enable this option to set a custom message and button text for the initial engagement message",
+    messagesetting_InitialEngagementtitlesample: "Example: Hi! Tap the button below to continue",
+    messagesetting_InitialEngagementbtnsample: "Example: Continue",
     messagesetting_automaticreplysystemexplain:
       "The system automatically responds with a preset message whenever a message or comment is received in any section of the page (Feed, Story, Reels, Live, etc.).",
     messagesetting_KeywordSensitive: "Keyword Sensitive",
@@ -2249,6 +2257,7 @@ export default {
     noMoreProducts: "No more products found",
     // Store -> order
     storestatistics_lasttwomonth: "Last Two Months",
+    storestatistics_salesCampaignLoyalCustomers: "Sales Campaign (Loyal Customers)",
     storestatistics_lastmonth: "Last Month",
     storestatistics_thismonth: "This Month",
     storestatistics_sales: "Sales",
@@ -2319,6 +2328,7 @@ export default {
     Storeorder_ITEM: "Item",
     Storeorder_PRICE: "Price",
     Storeorder_OrderDATE: "Order Date",
+    Storeorder_BoxNumber: "Box No. {{number}}",
     copytrackingcode: "Copy Tracking Code",
     Storeorder_SentDATE: "Sent Date",
     Storeorder_deliverdate: "Deliver Date",
@@ -2347,6 +2357,15 @@ export default {
     Storeorder_Waybill: "Waybill",
     Storeorder_WaybillExplain:
       "Please print the waybill and firmly attach it to the package in a clear and flat manner before submitting the pickup request.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "Please print the waybill, firmly attach it to the package in a clear and flat manner, and drop off the parcel at {{carrier}} yourself.",
+    Storeorder_WaybillWithCollectExplain:
+      "Please print the waybill, firmly attach it to the package in a clear and flat manner, and wait for the {{carrier}} courier to collect the parcel.",
+    Storeorder_Logistic_IRPost_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "Iran Post (Special)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_Default: "the shipping carrier",
     Storeorder_noneSendExplain:
       "Since this package could not be sent through Brancy’s delivery system and you have shipped it personally at your own responsibility, you need to confirm this step. By confirming, the buyer will be notified that the package has been sent.",
     Storeorder_ManualTrackingExplain:
@@ -2489,6 +2508,7 @@ export default {
       "Suggested titles are provided based on your product's features and the average titles in the market to increase its visibility in searches and similar products. \n(These titles may contain errors)",
     Product_Breakable: "Breakable",
     Product_Luquid: "Luquid",
+    Product_Insurance: "Insurance",
     Product_sack: "Sack / Bag",
     Product_sackExplain:
       "If your product is shipped in a sack, bag, tote, or other soft and flexible packaging, choose this option. This helps us better manage the layout, transport, and packaging process.",
@@ -2882,6 +2902,9 @@ export default {
     New_Flow_ai_block: "AI",
     New_Flow_ai_select: "Select an AI",
     New_Flow_ai_livetest: "Your AI block is being executed here",
+    New_Flow_masterflow_block: "Sub Flow",
+    New_Flow_masterflow_select: "Select a flow",
+    New_Flow_masterflow_livetest: "The selected sub flow continues from here",
     New_Flow_Tutorials_buttongroup_title: "Button Group Block",
     New_Flow_Tutorials_buttongroup_description:
       "This block sends a message with up to three buttons; each button has its own output, and the block also has a regular output that continues the flow.",
@@ -2909,6 +2932,20 @@ export default {
     New_Flow_Tutorials_ai_limitation_1: "Has an input only and no output, so it ends the flow",
     New_Flow_Tutorials_ai_limitation_2: "Only one AI can be selected per block",
     New_Flow_Tutorials_ai_limitation_3: "Cannot be the first block of the flow",
+    New_Flow_Tutorials_masterflow_title: "Sub Flow Block",
+    New_Flow_Tutorials_masterflow_description:
+      "Sends the conversation to another flow you have already created when the user taps a button.",
+    New_Flow_Tutorials_masterflow_usageType: "Reuse an existing flow as the continuation of a button",
+    New_Flow_Tutorials_masterflow_feature_1: "Lists all the flows you have created so you can pick one",
+    New_Flow_Tutorials_masterflow_feature_2: "The selected flow continues the conversation from this point",
+    New_Flow_Tutorials_masterflow_tip_1: "Create and save the target flow first so it appears in the list",
+    New_Flow_Tutorials_masterflow_tip_2: "Use it to share common paths (such as support or pricing) between flows",
+    New_Flow_Tutorials_masterflow_limitation_1: "Has an input only and no output, so it ends this flow",
+    New_Flow_Tutorials_masterflow_limitation_2: "Can only be connected to buttons, not to regular outputs",
+    New_Flow_Tutorials_masterflow_limitation_3: "The flow you are editing cannot be selected",
+    New_Flow_Tutorials_masterflow_connection_1: "Quick Reply block buttons",
+    New_Flow_Tutorials_masterflow_connection_2: "Button Group block buttons",
+    New_Flow_Tutorials_masterflow_connection_3: "Gallery sub block buttons",
     New_Flow_generic_block: "Gallery Block (Carousel)",
     New_Flow_add_general_block: "Add Gallery Block",
     New_Flow_add_text_block: "Add Text Block",
@@ -3541,6 +3578,7 @@ export default {
     InternalNotify_SavePersistenceMenu: "Persistence menu added successfully",
     InternalNotify_SelectLanguage: "Language changed successfully",
     InternalNotify_SaveFollowTemplate: "Follow template saved successfully",
+    InternalNotify_SaveInitialEngagementTemplate: "Initial engagement template saved successfully",
     InternalNotify_AutoReplyOn: "Auto-reply activated successfully",
     InternalNotify_AutoReplyOff: "Auto-reply deactivated successfully",
     InternalNotify_AutoGeneralOn: "General auto-reply activated successfully",
@@ -3574,6 +3612,11 @@ export default {
     "Generated artwork and visuals": "Generated artwork and visuals",
     "AI motion and clips": "AI motion and clips",
     "Media type": "Media type",
+    "Generate and edit visuals from text or reference images":
+      "Generate and edit visuals from text or reference images",
+    "Create animated clips from prompts or images": "Create animated clips from prompts or images",
+    "Produce speech, narration, and audio tracks": "Produce speech, narration, and audio tracks",
+    "Build consistent visual identities for reuse": "Build consistent visual identities for reuse",
 
     "Generated AI video preview": "Generated AI video preview",
 
@@ -3607,6 +3650,29 @@ export default {
     "Untitled generation": "Untitled generation",
     "No images yet": "No images yet",
     "No videos yet": "No videos yet",
+    Voices: "Voices",
+    "No voices yet": "No voices yet",
+    "Character sheet": "Character sheet",
+    "No character sheets yet": "No character sheets yet",
+    "Your successful character sheet generations will appear here.":
+      "Your successful character sheet generations will appear here.",
+    "Generating character sheet": "Generating character sheet",
+    "Character sheet generation request sent.": "Character sheet generation request sent.",
+    "Your successful voice generations will appear here.": "Your successful voice generations will appear here.",
+    "Generating voice": "Generating voice",
+    "Create voice": "Create voice",
+    "Voice creator is unavailable": "Voice creator is unavailable",
+    "Voice generation request sent.": "Voice generation request sent.",
+    "Voice ID": "Voice ID",
+    "Download voice": "Download voice",
+    "Token usage": "Token usage",
+    "Output text": "Output text",
+    "Copy text": "Copy text",
+    Lyrics: "Lyrics",
+    "Input lyrics": "Input lyrics",
+    "Copy lyrics": "Copy lyrics",
+    "Maximum text length reached.": "Maximum text length reached.",
+    "Your browser does not support audio playback.": "Your browser does not support audio playback.",
     "Your successful image generations will appear here.": "Your successful image generations will appear here.",
     "Your successful video generations will appear here.": "Your successful video generations will appear here.",
     "Create your first image": "Create your first image",

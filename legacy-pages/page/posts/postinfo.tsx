@@ -6,6 +6,7 @@ import ToggleCheckBoxButton from "brancy/components/design/switchButton/switchBu
 import ToggleButton from "brancy/components/design/toggleButton/ToggleButton";
 import { ToggleOrder } from "brancy/components/design/toggleButton/types";
 import Tooltip from "brancy/components/design/tooltip/tooltip";
+import SelectProduct from "brancy/components/messages/popups/selectProduct";
 import { MediaModal, useMediaModal } from "brancy/components/messages/shared/utils";
 import {
   internalNotify,
@@ -28,9 +29,11 @@ import formatTimeAgo from "brancy/helper/formatTimeAgo";
 import { LoginStatus, packageStatus } from "brancy/helper/loadingStatus";
 import initialzedTime from "brancy/helper/manageTimer";
 import { LanguageKey } from "brancy/i18n";
-import { MediaProductType, MediaType, ShopMediaProductType } from "brancy/models/enums";
+import { AutoReplyPayLoadType, MediaProductType, MediaType, ShopMediaProductType } from "brancy/models/enums";
 import {
   IAutomaticReply,
+  IProduct_FullProduct,
+  IProduct_ShortProduct,
   IDetailsPost,
   IGetMediaCommentInfo,
   IInsightPost,
@@ -200,6 +203,8 @@ const ShowPost = () => {
   const [searchPepaple, setSearchPeaple] = useState("");
   const [captionLength, setCaptionLength] = useState(0);
   const [showQuickReplyPopup, setShowQuickReplyPopup] = useState(false);
+  const [showProductPopup, setShowProductPopup] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<IProduct_ShortProduct | null>(null);
   const divArray = useMemo(() => {
     return Array.from({ length: 10 - detailPost.children.length }, (_, index) => (
       <div key={index} className={styles.posts1}></div>
@@ -416,6 +421,10 @@ const ShowPost = () => {
                   res.value.commentMedia?.automaticCommentReply.customRepliesSuccessfullyDirected || [],
               });
               if (!res.value.commentMedia.automaticCommentReply.pauseTime) setQuickReply(true);
+              const savedReply = res.value.commentMedia.automaticCommentReply;
+              if (savedReply.automaticType === AutoReplyPayLoadType.ConnectProduct && savedReply.productId) {
+                void handleGetProduct(savedReply.productId);
+              }
             }
           }
           setLoading(false);
@@ -439,6 +448,19 @@ const ShowPost = () => {
     },
     [session],
   );
+  async function handleGetProduct(productId: string) {
+    try {
+      const res = await clientFetchApi<boolean, IProduct_FullProduct>("/api/product/getFullProduct", {
+        methodType: MethodType.get,
+        session: session,
+        queries: [{ key: "productId", value: productId }],
+      });
+      if (res.succeeded) setSelectedProduct(res.value.shortProduct);
+      else notify(res.info.responseType, NotifType.Warning);
+    } catch (error) {
+      notify(ResponseType.Unexpected, NotifType.Error);
+    }
+  }
   async function handleSearchComment(e: ChangeEvent<HTMLInputElement>) {
     var query = e.currentTarget.value;
     lastSearchQuery.current = query;
@@ -1904,6 +1926,21 @@ const ShowPost = () => {
             handleActiveAutoReply={handleResumeFeedAutoReply}
             autoReply={autoReply}
             shopMediaProductType={detailPost.shopMediaProductType}
+            setShowProductPopup={() => setShowProductPopup(true)}
+            selectedProduct={selectedProduct}
+          />
+        </Modal>
+        <Modal closePopup={() => setShowProductPopup(false)} classNamePopup={"popup"} showContent={showProductPopup}>
+          <SelectProduct
+            backToAutoreply={() => {
+              setShowProductPopup(false);
+              setShowQuickReplyPopup(true);
+            }}
+            removeMask={() => setShowProductPopup(false)}
+            saveSelectProduct={(product) => {
+              setShowProductPopup(false);
+              setSelectedProduct(product);
+            }}
           />
         </Modal>
         <Modal closePopup={() => setShowLotteryPopup(false)} classNamePopup={"popup"} showContent={showLotteryPopup}>

@@ -324,35 +324,35 @@ export default function Failed() {
     }, 500);
   }, []);
   return (
-    session?.user.currentIndex === -1 && (
-      <>
-        {loading && <Loading />}
-        {!loading && (
-          <div
-            onScroll={handleScroll}
-            className={styles.tableContainer}
-            onMouseDown={handleMouseDown}
-            onMouseLeave={() => setIsDragging(false)}
-            onMouseUp={() => setIsDragging(false)}
-            ref={tableContainerRef}>
-            {/* نمایش پاپ‌آپ در صورت انتخاب شدن یک یا چند چک‌باکس */}
+    // session?.user.currentIndex === -1 &&
+    <>
+      {loading && <Loading />}
+      {!loading && (
+        <div
+          onScroll={handleScroll}
+          className={styles.tableContainer}
+          onMouseDown={handleMouseDown}
+          onMouseLeave={() => setIsDragging(false)}
+          onMouseUp={() => setIsDragging(false)}
+          ref={tableContainerRef}>
+          {/* نمایش پاپ‌آپ در صورت انتخاب شدن یک یا چند چک‌باکس */}
 
-            <table className={styles.table}>
-              <thead className={styles.headertable}>
-                <tr>
-                  <th style={{ minWidth: "50px" }}>
-                    {/* <MemoizedCheckBoxButton
+          <table className={styles.table}>
+            <thead className={styles.headertable}>
+              <tr>
+                <th style={{ minWidth: "50px" }}>
+                  {/* <MemoizedCheckBoxButton
                   name={"select-all"}
                   handleToggle={handleSelectAll}
                   value={isAllSelected}
                   textlabel={labels.all}
                   title={"Select all"}
                 /> */}
-                    #
-                  </th>
-                  <th style={{ minWidth: "100px" }}>
-                    {labels.orderId}
-                    {/* {isSomeSelected && (
+                  #
+                </th>
+                <th style={{ minWidth: "100px" }}>
+                  {labels.orderId}
+                  {/* {isSomeSelected && (
                   <div className={styles.selectedmenu}>
                     <p>
                       {t(LanguageKey.messagesetting_selectedwords)} ( <strong>{state.selectedOrders.size}</strong> )
@@ -385,169 +385,169 @@ export default function Failed() {
                     />
                   </div>
                 )} */}
-                  </th>
-                  <th style={{ minWidth: "160px" }}>{labels.customer}</th>
-                  <th style={{ minWidth: "100px" }}>{labels.status}</th>
-                  {/* <th style={{ minWidth: "50px" }}>
+                </th>
+                <th style={{ minWidth: "160px" }}>{labels.customer}</th>
+                <th style={{ minWidth: "100px" }}>{labels.status}</th>
+                {/* <th style={{ minWidth: "50px" }}>
                 {labels.items}
               </th> */}
-                  <th style={{ minWidth: "100px" }}>{labels.price}</th>
-                  <th style={{ minWidth: "85px" }}>{labels.orderDate}</th>
+                <th style={{ minWidth: "100px" }}>{labels.price}</th>
+                <th style={{ minWidth: "85px" }}>{labels.orderDate}</th>
 
-                  <th style={{ minWidth: "75px" }}>{labels.delivery}</th>
-                  <th style={{ minWidth: "110px" }}>{labels.destination}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {orders.items.map((order, index) => (
-                  <tr
-                    onClick={() => handleRowClick(order.order.id, order.businessProfile?.instagramerId)}
-                    key={index}
-                    className={styles.row}>
-                    <td
-                      onClick={(e) => {
-                        e.stopPropagation();
-                      }}
-                      style={{ minWidth: "50px" }}>
-                      {/* <MemoizedCheckBoxButton
+                <th style={{ minWidth: "75px" }}>{labels.delivery}</th>
+                <th style={{ minWidth: "110px" }}>{labels.destination}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.items.map((order, index) => (
+                <tr
+                  onClick={() => handleRowClick(order.order.id, order.businessProfile?.instagramerId)}
+                  key={index}
+                  className={styles.row}>
+                  <td
+                    onClick={(e) => {
+                      e.stopPropagation();
+                    }}
+                    style={{ minWidth: "50px" }}>
+                    {/* <MemoizedCheckBoxButton
                     handleToggle={(e) => handleToggleOrder(e, order.id)}
                     value={state.selectedOrders.has(order.id)}
                     textlabel={`${index + 1}`}
                     name={`order-${order.id}`}
                     title={"Select order"}
                   /> */}
-                      {index + 1}
-                    </td>
-                    <td style={{ minWidth: "100px" }} className={styles.ordernumberviewed}>
-                      {order.order.id}
-                      {/* {clickedOrders.has(order.id) && <span> ✓</span>} */}
-                    </td>
+                    {index + 1}
+                  </td>
+                  <td style={{ minWidth: "100px" }} className={styles.ordernumberviewed}>
+                    {order.order.id}
+                    {/* {clickedOrders.has(order.id) && <span> ✓</span>} */}
+                  </td>
 
-                    <td style={{ minWidth: "160px" }} className={styles.customer}>
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        src={order.businessProfile ? basePictureUrl + order.businessProfile.profileUrl : ""}
-                        alt="profile"
-                        className="instagramimage"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/no-profile.svg";
-                        }}
-                      />
-                      <div className="instagramprofiledetail">
-                        <div className="instagramusername">
-                          {order.businessProfile!.fullName ? order.businessProfile!.fullName : ""}
-                        </div>
-                        <div className="instagramid translate">
-                          {order.businessProfile!.username ? "@" + order.businessProfile!.username : ""}
-                        </div>
+                  <td style={{ minWidth: "160px" }} className={styles.customer}>
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={order.businessProfile ? basePictureUrl + order.businessProfile.profileUrl : ""}
+                      alt="profile"
+                      className="instagramimage"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = "/no-profile.svg";
+                      }}
+                    />
+                    <div className="instagramprofiledetail">
+                      <div className="instagramusername">
+                        {order.businessProfile!.fullName ? order.businessProfile!.fullName : ""}
                       </div>
-                    </td>
-                    <td
-                      style={{ minWidth: "100px" }}
-                      className={`${styles.status} ${
-                        order.order.status === OrderStep.Failed
-                          ? styles.failed
-                          : order.order.status === OrderStep.InstagramerCanceled
-                            ? styles.canceled
-                            : order.order.status === OrderStep.UserCanceled
-                              ? styles.usercanceled
-                              : order.order.status === OrderStep.ShippingFailed
-                                ? styles.returned
-                                : order.order.status === OrderStep.Expired
-                                  ? styles.expired
-                                  : ""
-                      }`}>
-                      {order.order.status === OrderStep.Failed ? (
-                        <>
-                          <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 20">
-                            <path
-                              d="M12.5 11.5 9 8m0 3.5L12.5 8m2 8.5 1 .85c.5.41 1.5-.18 1.5-.97V5.48C17 3.35 15.8 2 13.7 2H7.3C5.17 2 4.02 3.34 4.02 5.49L4 16.38c0 .79 1.08 1.38 1.51.97l.99-.85q.75-.75 1.5 0l1.32 1.26c.68.74 1.68.74 2.36 0L13 16.5q.75-.75 1.5 0"
-                              stroke="var(--color-dark-red)"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
+                      <div className="instagramid translate">
+                        {order.businessProfile!.username ? "@" + order.businessProfile!.username : ""}
+                      </div>
+                    </div>
+                  </td>
+                  <td
+                    style={{ minWidth: "100px" }}
+                    className={`${styles.status} ${
+                      order.order.status === OrderStep.Failed
+                        ? styles.failed
+                        : order.order.status === OrderStep.InstagramerCanceled
+                          ? styles.canceled
+                          : order.order.status === OrderStep.UserCanceled
+                            ? styles.usercanceled
+                            : order.order.status === OrderStep.ShippingFailed
+                              ? styles.returned
+                              : order.order.status === OrderStep.Expired
+                                ? styles.expired
+                                : ""
+                    }`}>
+                    {order.order.status === OrderStep.Failed ? (
+                      <>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 20">
+                          <path
+                            d="M12.5 11.5 9 8m0 3.5L12.5 8m2 8.5 1 .85c.5.41 1.5-.18 1.5-.97V5.48C17 3.35 15.8 2 13.7 2H7.3C5.17 2 4.02 3.34 4.02 5.49L4 16.38c0 .79 1.08 1.38 1.51.97l.99-.85q.75-.75 1.5 0l1.32 1.26c.68.74 1.68.74 2.36 0L13 16.5q.75-.75 1.5 0"
+                            stroke="var(--color-dark-red)"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
 
-                          <span>{t(LanguageKey.Storeproduct_failed)}</span>
-                        </>
-                      ) : order.order.status === OrderStep.InstagramerCanceled ? (
-                        <>
-                          <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                            <path
-                              d="M17.5 13.46v1.32a3.24 3.24 0 0 1-3.24 3.24h-1.08M2.5 13.46v1.32a3.24 3.24 0 0 0 3.24 3.24H6.8M2.5 7.58V6.26a3.24 3.24 0 0 1 3.24-3.24h1.08M17.5 7.58V6.26a3.24 3.24 0 0 0-3.25-3.24h-1.04M7.13 6.87v.5m5.73-.5v.5m-5.73 6.8c1.93-1.59 3.84-1.62 5.73 0M10.4 7.96v1.65a1 1 0 0 1-.52.94l-.25.16"
-                              stroke="var(--color-dark-yellow)"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
+                        <span>{t(LanguageKey.Storeproduct_failed)}</span>
+                      </>
+                    ) : order.order.status === OrderStep.InstagramerCanceled ? (
+                      <>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                          <path
+                            d="M17.5 13.46v1.32a3.24 3.24 0 0 1-3.24 3.24h-1.08M2.5 13.46v1.32a3.24 3.24 0 0 0 3.24 3.24H6.8M2.5 7.58V6.26a3.24 3.24 0 0 1 3.24-3.24h1.08M17.5 7.58V6.26a3.24 3.24 0 0 0-3.25-3.24h-1.04M7.13 6.87v.5m5.73-.5v.5m-5.73 6.8c1.93-1.59 3.84-1.62 5.73 0M10.4 7.96v1.65a1 1 0 0 1-.52.94l-.25.16"
+                            stroke="var(--color-dark-yellow)"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
 
-                          <span>{"Instagramer cancelded"}</span>
-                        </>
-                      ) : order.order.status === OrderStep.UserCanceled ? (
-                        <>
-                          <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                            <path
-                              d="M17.5 13.46v1.32a3.24 3.24 0 0 1-3.24 3.24h-1.08M2.5 13.46v1.32a3.24 3.24 0 0 0 3.24 3.24H6.8M2.5 7.58V6.26a3.24 3.24 0 0 1 3.24-3.24h1.08M17.5 7.58V6.26a3.24 3.24 0 0 0-3.25-3.24h-1.04M7.13 6.87v.5m5.73-.5v.5m-5.73 6.8c1.93-1.59 3.84-1.62 5.73 0M10.4 7.96v1.65a1 1 0 0 1-.52.94l-.25.16"
-                              stroke="var(--color-dark-green)"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
+                        <span>{"Instagramer cancelded"}</span>
+                      </>
+                    ) : order.order.status === OrderStep.UserCanceled ? (
+                      <>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                          <path
+                            d="M17.5 13.46v1.32a3.24 3.24 0 0 1-3.24 3.24h-1.08M2.5 13.46v1.32a3.24 3.24 0 0 0 3.24 3.24H6.8M2.5 7.58V6.26a3.24 3.24 0 0 1 3.24-3.24h1.08M17.5 7.58V6.26a3.24 3.24 0 0 0-3.25-3.24h-1.04M7.13 6.87v.5m5.73-.5v.5m-5.73 6.8c1.93-1.59 3.84-1.62 5.73 0M10.4 7.96v1.65a1 1 0 0 1-.52.94l-.25.16"
+                            stroke="var(--color-dark-green)"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
 
-                          <span>{"User canceled"}</span>
-                        </>
-                      ) : order.order.status === OrderStep.ShippingRequest ? (
-                        <>
-                          <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                            <path
-                              d="m16.5 15.63 2.25-2.25-.88-.88-2.25 2.24-2.24-2.24-.88.88 2.24 2.24-2.24 2.25.88.88 2.24-2.24 2.25 2.24.88-.88zM11.26 1.24a7.5 7.5 0 0 0-7.5 7.5v3.88L1.5 10.37l-.87.88L4.38 15l3.75-3.75-.88-.87L5 12.62V8.75a6.25 6.25 0 0 1 12.5 0v1.88h1.25V8.75a7.5 7.5 0 0 0-7.5-7.5"
-                              fill="var(--color-purple)"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
+                        <span>{"User canceled"}</span>
+                      </>
+                    ) : order.order.status === OrderStep.ShippingRequest ? (
+                      <>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                          <path
+                            d="m16.5 15.63 2.25-2.25-.88-.88-2.25 2.24-2.24-2.24-.88.88 2.24 2.24-2.24 2.25.88.88 2.24-2.24 2.25 2.24.88-.88zM11.26 1.24a7.5 7.5 0 0 0-7.5 7.5v3.88L1.5 10.37l-.87.88L4.38 15l3.75-3.75-.88-.87L5 12.62V8.75a6.25 6.25 0 0 1 12.5 0v1.88h1.25V8.75a7.5 7.5 0 0 0-7.5-7.5"
+                            fill="var(--color-purple)"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
 
-                          <span>{t(LanguageKey.Storeproduct_returned)}</span>
-                        </>
-                      ) : order.order.status === OrderStep.Expired ? (
-                        <>
-                          <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                            <path
-                              d="m16.5 15.63 2.25-2.25-.88-.88-2.25 2.24-2.24-2.24-.88.88 2.24 2.24-2.24 2.25.88.88 2.24-2.24 2.25 2.24.88-.88zM11.26 1.24a7.5 7.5 0 0 0-7.5 7.5v3.88L1.5 10.37l-.87.88L4.38 15l3.75-3.75-.88-.87L5 12.62V8.75a6.25 6.25 0 0 1 12.5 0v1.88h1.25V8.75a7.5 7.5 0 0 0-7.5-7.5"
-                              fill="var(--color-blue)"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
+                        <span>{t(LanguageKey.Storeproduct_returned)}</span>
+                      </>
+                    ) : order.order.status === OrderStep.Expired ? (
+                      <>
+                        <svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                          <path
+                            d="m16.5 15.63 2.25-2.25-.88-.88-2.25 2.24-2.24-2.24-.88.88 2.24 2.24-2.24 2.25.88.88 2.24-2.24 2.25 2.24.88-.88zM11.26 1.24a7.5 7.5 0 0 0-7.5 7.5v3.88L1.5 10.37l-.87.88L4.38 15l3.75-3.75-.88-.87L5 12.62V8.75a6.25 6.25 0 0 1 12.5 0v1.88h1.25V8.75a7.5 7.5 0 0 0-7.5-7.5"
+                            fill="var(--color-blue)"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
 
-                          <span>{t(LanguageKey.Storeproduct_returned)}</span>
-                        </>
-                      ) : null}
-                    </td>
-                    {/* <td style={{ minWidth: "50px" }} className={styles.items}>
+                        <span>{t(LanguageKey.Storeproduct_returned)}</span>
+                      </>
+                    ) : null}
+                  </td>
+                  {/* <td style={{ minWidth: "50px" }} className={styles.items}>
                   {order.items}
                 </td> */}
 
-                    <td style={{ minWidth: "100px" }} className={styles.fee}>
-                      <PriceFormater
-                        fee={order.order.totalPrice}
-                        pricetype={order.order.priceType}
-                        className={PriceFormaterClassName.PostPrice}
-                      />
-                    </td>
-                    <td style={{ minWidth: "85px" }} className={styles.date}>
-                      {new DateObject({
-                        date: order.order.createdTime * 1000,
-                        calendar: initialzedTime().calendar,
-                        locale: initialzedTime().locale,
-                      }).format("MM/DD/YYYY")}
-                      {/* <span className={styles.day}>
+                  <td style={{ minWidth: "100px" }} className={styles.fee}>
+                    <PriceFormater
+                      fee={order.order.totalPrice}
+                      pricetype={order.order.priceType}
+                      className={PriceFormaterClassName.PostPrice}
+                    />
+                  </td>
+                  <td style={{ minWidth: "85px" }} className={styles.date}>
+                    {new DateObject({
+                      date: order.order.createdTime * 1000,
+                      calendar: initialzedTime().calendar,
+                      locale: initialzedTime().locale,
+                    }).format("MM/DD/YYYY")}
+                    {/* <span className={styles.day}>
                     {new DateObject(v.date).format("YYYY")}
                   </span>
                   /
@@ -566,28 +566,27 @@ export default function Failed() {
                   <span className={styles.hour}>
                     {new DateObject(v.date).format("mm A")}
                   </span> */}
-                    </td>
+                  </td>
 
-                    <td
-                      style={{ minWidth: "75px" }}
-                      className={`${styles.delivery} ${styles[specifyLogistic(order.order.logesticId)]}`}>
-                      {specifyLogistic(order.order.logesticId)}
-                    </td>
-                    <td style={{ minWidth: "110px" }} className={styles.destination}>
-                      {order.order.city ?? "--"}
-                    </td>
-                  </tr>
-                ))}
-                {loadingMore && <RingLoader />}
-              </tbody>
-            </table>
-          </div>
-        )}
+                  <td
+                    style={{ minWidth: "75px" }}
+                    className={`${styles.delivery} ${styles[specifyLogistic(order.order.logesticId)]}`}>
+                    {specifyLogistic(order.order.logesticId)}
+                  </td>
+                  <td style={{ minWidth: "110px" }} className={styles.destination}>
+                    {order.order.city ?? "--"}
+                  </td>
+                </tr>
+              ))}
+              {loadingMore && <RingLoader />}
+            </tbody>
+          </table>
+        </div>
+      )}
 
-        {/* پاپ‌آپ */}
-        {orderDetail && <OrderDetail removeMask={() => setOrderDetail(null)} orderDetail={orderDetail!} />}
-        {ticketTitle && <TicketTitle removeMask={() => setTicketTitle(null)} orderId={ticketTitle} />}
-      </>
-    )
+      {/* پاپ‌آپ */}
+      {orderDetail && <OrderDetail removeMask={() => setOrderDetail(null)} orderDetail={orderDetail!} />}
+      {ticketTitle && <TicketTitle removeMask={() => setTicketTitle(null)} orderId={ticketTitle} />}
+    </>
   );
 }

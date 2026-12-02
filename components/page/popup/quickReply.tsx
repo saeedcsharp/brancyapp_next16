@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import EditAutoReplyForMedia from "brancy/components/messages/popups/editAutoReplyForMedia";
 import { LanguageKey } from "brancy/i18n";
 import { MediaProductType, ShopMediaProductType } from "brancy/models/enums";
-import { IMediaUpdateAutoReply, IAutomaticReply } from "brancy/models/interfaces";
+import { IMediaUpdateAutoReply, IAutomaticReply, IProduct_ShortProduct } from "brancy/models/interfaces";
 import { useSession } from "next-auth/react";
 import InvalidIpModalContent from "brancy/components/switchAccount/invalidIpModalContent";
 import Modal from "brancy/components/design/modal";
@@ -19,6 +19,8 @@ interface QuickReplyPopupProps {
   handleActiveAutoReply: (e: ChangeEvent<HTMLInputElement>) => void;
   autoReply: IAutomaticReply;
   shopMediaProductType?: ShopMediaProductType;
+  setShowProductPopup?: () => void;
+  selectedProduct?: IProduct_ShortProduct | null;
 }
 
 const QuickReplyPopup: React.FC<QuickReplyPopupProps> = ({
@@ -27,6 +29,8 @@ const QuickReplyPopup: React.FC<QuickReplyPopupProps> = ({
   autoReply,
   shopMediaProductType,
   handleActiveAutoReply,
+  setShowProductPopup,
+  selectedProduct,
 }) => {
   const { t } = useTranslation();
   const { data: session } = useSession();
@@ -110,6 +114,8 @@ const QuickReplyPopup: React.FC<QuickReplyPopupProps> = ({
           productType={autoReply.productType ?? MediaProductType.Feed}
           showActiveAutoreply={false}
           shopMediaProductType={shopMediaProductType}
+          setShowProductPopup={setShowProductPopup}
+          selectedProduct={selectedProduct}
         />
       ) : null}
       <Modal

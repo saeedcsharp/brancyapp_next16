@@ -393,17 +393,17 @@ function Setting() {
     fetchData();
   }, [session]);
 
-  if (session && session.user.currentIndex !== -1) router.push("/");
+  // if (session && session.user.currentIndex !== -1) router.push("/");
 
   // اضافه کردن state های جدید برای کنترل نمایش کارت‌ها
   const [isSystemHidden, setIsSystemHidden] = useState(false);
   const [isPartnersHidden, setIsPartnersHidden] = useState(false);
 
   return (
-    session?.user.currentIndex === -1 && (
-      <>
-        <div className="pinContainer">
-          {/* <div className="tooBigCard" style={{ gridRowEnd: isPersonalInfoHidden ? "span 10" : "" }}>
+    // session?.user.currentIndex === -1 &&
+    <>
+      <div className="pinContainer">
+        {/* <div className="tooBigCard" style={{ gridRowEnd: isPersonalInfoHidden ? "span 10" : "" }}>
             <div
               className="headerChild"
               title="↕ Resize the Card"
@@ -672,17 +672,17 @@ function Setting() {
             </div>
           </div> */}
 
-          <System />
-          <UserPartners
-            partners={partners}
-            handleApprovePartner={handleApprovePartner}
-            handleRejectPartner={handleRejectPartner}
-            handleGetNextPartners={handleGetNextPartners}
-          />
-        </div>
+        <System />
+        <UserPartners
+          partners={partners}
+          handleApprovePartner={handleApprovePartner}
+          handleRejectPartner={handleRejectPartner}
+          handleGetNextPartners={handleGetNextPartners}
+        />
+      </div>
 
-        {/* پاپ آپ فرم اضافه کردن یا ویرایش آدرس */}
-        {/* {popupVisible && (
+      {/* پاپ آپ فرم اضافه کردن یا ویرایش آدرس */}
+      {/* {popupVisible && (
           <>
             <div className="dialogBg" onClick={() => setPopupVisible(false)} />
             <div className="popup">
@@ -752,8 +752,8 @@ function Setting() {
           </>
         )} */}
 
-        {/* پاپ‌آپ حذف آدرس */}
-        {/* {deletePopupVisible && (
+      {/* پاپ‌آپ حذف آدرس */}
+      {/* {deletePopupVisible && (
           <>
             <div className="dialogBg" onClick={cancelDelete} />
             <div className={styles.popupdelete}>
@@ -802,8 +802,7 @@ function Setting() {
             </div>
           </>
         )} */}
-      </>
-    )
+    </>
   );
 }
 

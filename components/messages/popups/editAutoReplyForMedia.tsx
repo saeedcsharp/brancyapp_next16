@@ -1715,7 +1715,10 @@ const EditAutoReplyForMedia: React.FC<QuickReplyPopupProps> = ({
                   )}
                   {/*Connect Product */}
                   {session?.user.isShopper &&
-                    (productType === MediaProductType.Live || productType === MediaProductType.Story) && (
+                    (productType === MediaProductType.Live ||
+                      productType === MediaProductType.Story ||
+                      ((productType === MediaProductType.Feed || productType === MediaProductType.Reels) &&
+                        shopMediaProductType !== ShopMediaProductType.Instance)) && (
                       <div className="headerandinput">
                         <RadioButton
                           name="ConnectProduct"

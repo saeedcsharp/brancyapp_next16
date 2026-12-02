@@ -314,150 +314,148 @@ const Delivered = () => {
     }, 500);
   }, []);
   return (
-    session?.user.currentIndex === -1 && (
-      <>
-        {loading && <Loading />}
-        {!loading && (
-          <div
-            className={styles.tableContainer}
-            onMouseDown={handleMouseDown}
-            onMouseLeave={() => setIsDragging(false)}
-            onMouseUp={() => setIsDragging(false)}
-            ref={tableContainerRef}>
-            {/* نمایش پاپ‌آپ در صورت انتخاب شدن یک یا چند چک‌باکس */}
+    // session?.user.currentIndex === -1 &&
+    <>
+      {loading && <Loading />}
+      {!loading && (
+        <div
+          className={styles.tableContainer}
+          onMouseDown={handleMouseDown}
+          onMouseLeave={() => setIsDragging(false)}
+          onMouseUp={() => setIsDragging(false)}
+          ref={tableContainerRef}>
+          {/* نمایش پاپ‌آپ در صورت انتخاب شدن یک یا چند چک‌باکس */}
 
-            <table className={styles.table}>
-              <thead className={styles.headertable}>
-                <tr>
-                  <th style={{ minWidth: "50px" }}>
-                    {/* <MemoizedCheckBoxButton
+          <table className={styles.table}>
+            <thead className={styles.headertable}>
+              <tr>
+                <th style={{ minWidth: "50px" }}>
+                  {/* <MemoizedCheckBoxButton
                       name={"select-all"}
                       handleToggle={handleSelectAll}
                       value={isAllSelected}
                       textlabel={labels.all}
                       title={"Select all"}
                     /> */}
-                    #
-                  </th>
-                  <th style={{ minWidth: "95px" }}>
-                    {labels.orderId}
-                    {isSomeSelected && (
-                      <div className={styles.selectedmenu}>
-                        <p>
-                          {t(LanguageKey.messagesetting_selectedwords)} ( <strong>{state.selectedOrders.size}</strong> )
-                        </p>
-                        <img
-                          onClick={() => dispatch({ type: "DESELECT_ALL" })}
-                          style={{
-                            cursor: "pointer",
-                            width: "30px",
-                            height: "30px",
-                            padding: "var(--padding-5)",
-                          }}
-                          title="ℹ️ close"
-                          src="/deleteHashtag.svg"
-                        />
-                        <img
-                          // onClick={() => {handleMoveToInProgress()}}
-                          style={{
-                            cursor: "pointer",
-                            width: "30px",
-                            height: "30px",
-                            padding: "var(--padding-5)",
-                          }}
-                          title="ℹ️ approve"
-                          src="/click-hashtag.svg"
-                        />
-                      </div>
-                    )}
-                  </th>
-                  <th style={{ minWidth: "160px" }}>{labels.customer}</th>
-                  <th style={{ minWidth: "50px" }}>{labels.items}</th>
-                  <th style={{ minWidth: "100px" }}>{labels.price}</th>
-                  <th style={{ minWidth: "85px" }}>{labels.orderDate}</th>
-                  <th style={{ minWidth: "75px" }}>{labels.delivery}</th>
-                  <th style={{ minWidth: "110px" }}>{labels.destination}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {orders.items.map((order, index) => (
-                  <tr
-                    onClick={() =>
-                      handleRowClick(order.order.id, order.order.trackingId, order.businessProfile?.instagramerId)
-                    }
-                    key={index}
-                    className={styles.row}>
-                    <td
-                      onClick={(e) => {
-                        e.stopPropagation();
-                      }}
-                      style={{ minWidth: "50px" }}>
-                      {/* <MemoizedCheckBoxButton
+                  #
+                </th>
+                <th style={{ minWidth: "95px" }}>
+                  {labels.orderId}
+                  {isSomeSelected && (
+                    <div className={styles.selectedmenu}>
+                      <p>
+                        {t(LanguageKey.messagesetting_selectedwords)} ( <strong>{state.selectedOrders.size}</strong> )
+                      </p>
+                      <img
+                        onClick={() => dispatch({ type: "DESELECT_ALL" })}
+                        style={{
+                          cursor: "pointer",
+                          width: "30px",
+                          height: "30px",
+                          padding: "var(--padding-5)",
+                        }}
+                        title="ℹ️ close"
+                        src="/deleteHashtag.svg"
+                      />
+                      <img
+                        // onClick={() => {handleMoveToInProgress()}}
+                        style={{
+                          cursor: "pointer",
+                          width: "30px",
+                          height: "30px",
+                          padding: "var(--padding-5)",
+                        }}
+                        title="ℹ️ approve"
+                        src="/click-hashtag.svg"
+                      />
+                    </div>
+                  )}
+                </th>
+                <th style={{ minWidth: "160px" }}>{labels.customer}</th>
+                <th style={{ minWidth: "50px" }}>{labels.items}</th>
+                <th style={{ minWidth: "100px" }}>{labels.price}</th>
+                <th style={{ minWidth: "85px" }}>{labels.orderDate}</th>
+                <th style={{ minWidth: "75px" }}>{labels.delivery}</th>
+                <th style={{ minWidth: "110px" }}>{labels.destination}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.items.map((order, index) => (
+                <tr
+                  onClick={() =>
+                    handleRowClick(order.order.id, order.order.trackingId, order.businessProfile?.instagramerId)
+                  }
+                  key={index}
+                  className={styles.row}>
+                  <td
+                    onClick={(e) => {
+                      e.stopPropagation();
+                    }}
+                    style={{ minWidth: "50px" }}>
+                    {/* <MemoizedCheckBoxButton
                         handleToggle={(e) => handleToggleOrder(e, order.id)}
                         value={state.selectedOrders.has(order.id)}
                         textlabel={`${index + 1}`}
                         name={`order-${order.id}`}
                         title={"Toggle order"}
                       /> */}
-                      {index + 1}
-                    </td>
-                    <td
-                      style={{ minWidth: "90px" }}
-                      className={
-                        state.clickedOrders.has(order.order.id) ? styles.ordernumberviewed : styles.ordernumber
-                      }>
-                      {order.order.id}
-                      {/* {clickedOrders.has(order.id) && <span> ✓</span>} */}
-                    </td>
+                    {index + 1}
+                  </td>
+                  <td
+                    style={{ minWidth: "90px" }}
+                    className={state.clickedOrders.has(order.order.id) ? styles.ordernumberviewed : styles.ordernumber}>
+                    {order.order.id}
+                    {/* {clickedOrders.has(order.id) && <span> ✓</span>} */}
+                  </td>
 
-                    <td style={{ minWidth: "160px" }} className={styles.customer}>
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        src={order.businessProfile ? basePictureUrl + order.businessProfile!.profileUrl : ""}
-                        alt="profile"
-                        className="instagramimage"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/no-profile.svg";
-                        }}
-                      />
-                      <div className="instagramprofiledetail">
-                        <div className="instagramusername">
-                          {order.businessProfile
+                  <td style={{ minWidth: "160px" }} className={styles.customer}>
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={order.businessProfile ? basePictureUrl + order.businessProfile!.profileUrl : ""}
+                      alt="profile"
+                      className="instagramimage"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = "/no-profile.svg";
+                      }}
+                    />
+                    <div className="instagramprofiledetail">
+                      <div className="instagramusername">
+                        {order.businessProfile
+                          ? order.businessProfile!.fullName
                             ? order.businessProfile!.fullName
-                              ? order.businessProfile!.fullName
-                              : ""
-                            : ""}
-                        </div>
-                        <div className="instagramid translate">
-                          {order.businessProfile ? "@" + order.businessProfile!.username : ""}
-                        </div>
+                            : ""
+                          : ""}
                       </div>
-                    </td>
-                    <td style={{ minWidth: "50px" }} className={styles.items}>
-                      {order.order.itemCount}
-                    </td>
+                      <div className="instagramid translate">
+                        {order.businessProfile ? "@" + order.businessProfile!.username : ""}
+                      </div>
+                    </div>
+                  </td>
+                  <td style={{ minWidth: "50px" }} className={styles.items}>
+                    {order.order.itemCount}
+                  </td>
 
-                    <td style={{ minWidth: "100px" }} className={styles.fee}>
-                      <PriceFormater
-                        fee={order.order.totalPrice}
-                        pricetype={order.order.priceType}
-                        className={PriceFormaterClassName.PostPrice}
-                      />
-                    </td>
-                    <td style={{ minWidth: "85px" }} className={styles.date}>
-                      {new DateObject({
-                        date: order.order.createdTime * 1000,
-                        calendar: initialzedTime().calendar,
-                        locale: initialzedTime().locale,
-                      }).format("MM/DD/YYYY ")}
-                      <br />
-                      {new DateObject({
-                        date: order.order.createdTime * 1000,
-                        calendar: initialzedTime().calendar,
-                        locale: initialzedTime().locale,
-                      }).format(" hh:mm A")}
-                      {/* <span className={styles.day}>
+                  <td style={{ minWidth: "100px" }} className={styles.fee}>
+                    <PriceFormater
+                      fee={order.order.totalPrice}
+                      pricetype={order.order.priceType}
+                      className={PriceFormaterClassName.PostPrice}
+                    />
+                  </td>
+                  <td style={{ minWidth: "85px" }} className={styles.date}>
+                    {new DateObject({
+                      date: order.order.createdTime * 1000,
+                      calendar: initialzedTime().calendar,
+                      locale: initialzedTime().locale,
+                    }).format("MM/DD/YYYY ")}
+                    <br />
+                    {new DateObject({
+                      date: order.order.createdTime * 1000,
+                      calendar: initialzedTime().calendar,
+                      locale: initialzedTime().locale,
+                    }).format(" hh:mm A")}
+                    {/* <span className={styles.day}>
                     {new DateObject(v.date).format("YYYY")}
                   </span>
                   /
@@ -476,28 +474,25 @@ const Delivered = () => {
                   <span className={styles.hour}>
                     {new DateObject(v.date).format("mm A")}
                   </span> */}
-                    </td>
+                  </td>
 
-                    <td
-                      style={{ minWidth: "75px" }}
-                      className={`${styles.delivery} ${styles[specifyLogistic(order.order.logesticId)]}`}>
-                      {specifyLogistic(order.order.logesticId)}
-                    </td>
-                    <td style={{ minWidth: "110px" }} className={styles.destination}>
-                      {order.order.city ? order.order.city : "--"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        {orderDetail && (
-          <OrderDetailWithParcelInfo removeMask={() => setOrderDetail(null)} orderDetail={orderDetail!} />
-        )}
-        {ticketTitle && <TicketTitle removeMask={() => setTicketTitle(null)} orderId={ticketTitle} />}
-      </>
-    )
+                  <td
+                    style={{ minWidth: "75px" }}
+                    className={`${styles.delivery} ${styles[specifyLogistic(order.order.logesticId)]}`}>
+                    {specifyLogistic(order.order.logesticId)}
+                  </td>
+                  <td style={{ minWidth: "110px" }} className={styles.destination}>
+                    {order.order.city ? order.order.city : "--"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {orderDetail && <OrderDetailWithParcelInfo removeMask={() => setOrderDetail(null)} orderDetail={orderDetail!} />}
+      {ticketTitle && <TicketTitle removeMask={() => setTicketTitle(null)} orderId={ticketTitle} />}
+    </>
   );
 };
 

@@ -93,6 +93,15 @@ export enum InputType {
   IntRange,
   AudioArray,
 }
+
+export enum CharacterType {
+  All = -1,
+  Human = 0,
+  Product = 1,
+  Object = 2,
+  Animal = 3,
+  Custom = 4,
+}
 // #endregion AI
 
 // #region ApiModels
@@ -734,6 +743,9 @@ export enum PushResponseType {
   SuspendAccount,
   AIVideoSuccess,
   AIVideoFailed,
+  // Ordinals assumed to follow the video values; not documented in Swagger.
+  AIAudioFailed,
+  AIAudioSuccess,
 }
 
 export enum PushResponseTitle {
@@ -1010,12 +1022,15 @@ export enum LogisticType {
   IRPost_Pishtaz,
   IRPost_Special,
   IRPost_Tipax,
+  IRPost_Gateway_Pishtaz,
 }
 
 export enum ShippingRequestType {
   None = -1,
   TrackingCode = 0,
-  Platform = 1,
+  PlatformWithoutCollect = 1,
+  PlatformWithCollect = 2,
+  LogesticNotActivated = 3,
 }
 
 export enum ProductSortType {

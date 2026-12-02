@@ -48,7 +48,6 @@ const Tooltip = ({
   // Update visibility when forceShow changes
   useEffect(() => {
     if (forceShow) {
-      setTooltipPosition(null);
       setIsVisible(true);
       // Clear any existing timeout
       if (forceShowTimeoutRef.current) {
@@ -86,7 +85,10 @@ const Tooltip = ({
   const actualPosition = getActualPosition();
 
   useLayoutEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible) {
+      setTooltipPosition(null);
+      return;
+    }
 
     const updateTooltipPosition = () => {
       const container = containerRef.current;
@@ -121,7 +123,6 @@ const Tooltip = ({
   const handleMouseEnter = () => {
     if (hoverEnabled && !clickActive && !forceShow) {
       timeoutRef.current = setTimeout(() => {
-        setTooltipPosition(null);
         setIsVisible(true);
       }, delay);
     }
@@ -140,9 +141,12 @@ const Tooltip = ({
   const handleClick = (e: React.MouseEvent) => {
     if (clickEnabled) {
       e.stopPropagation();
-      setTooltipPosition(null);
-      setClickActive(!clickActive);
-      setIsVisible(!isVisible);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      const nextClickActive = !clickActive;
+      setClickActive(nextClickActive);
+      setIsVisible(nextClickActive);
     }
   };
 

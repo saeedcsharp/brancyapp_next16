@@ -3,9 +3,8 @@ import { ChangeEvent, useCallback, useEffect, useRef, useState } from "react"; /
 import { useTranslation } from "react-i18next";
 import Dotmenu from "brancy/components/design/dotMenu/dotMenu";
 import DragDrop from "brancy/components/design/dragDrop/dragDrop";
-import InputBox from "brancy/components/design/inputBox/inputBox";
-import ToggleCheckBoxButton from "brancy/components/design/switchButton/switchButton";
 import Tooltip from "brancy/components/design/tooltip/tooltip";
+import ToggleCheckBoxButton from "brancy/components/design/switchButton/switchButton";
 import {
   internalNotify,
   InternalResponseType,
@@ -24,20 +23,12 @@ import { Language } from "brancy/models/enums";
 function MessagePanel({
   messagePanel,
   handleLikeRobotReply,
-  handleToggleFollowTemplate,
-  handleChangeTitle,
-  handleChangeContent,
-  handleSaveFollowerTemplate,
   handleSaveLanguage,
   handleChangeDragDrop,
 }: {
   messagePanel: IMessagePanel;
   handleLikeRobotReply: (e: ChangeEvent<HTMLInputElement>) => void;
-  handleToggleFollowTemplate: (e: ChangeEvent<HTMLInputElement>) => void;
-  handleChangeTitle: (e: ChangeEvent<HTMLInputElement>) => void;
-  handleChangeContent: (e: ChangeEvent<HTMLInputElement>) => void;
   handleChangeDragDrop: (id: any) => void;
-  handleSaveFollowerTemplate: () => void;
   handleSaveLanguage: () => void;
 }) {
   const { t } = useTranslation();
@@ -143,7 +134,7 @@ function MessagePanel({
   console.log("messagePanel:", messagePanel);
   return (
     <>
-      <div className="tooBigCard" style={{ gridRowEnd: isHidden ? "span 10" : "span 82" }}>
+      <div className="tooBigCard" style={{ gridRowEnd: isHidden ? "span 10" : "span 50" }}>
         <div className="headerChild" onClick={handleCircleClick}>
           <div className="circle"></div>
           <div className="Title">{t(LanguageKey.AdvanceSettings)}</div>
@@ -211,75 +202,6 @@ function MessagePanel({
                   </div>
                 </div>
                 <div className="explain">{t(LanguageKey.messagesetting_messagePanellanguageExplain)}</div>
-              </div>
-              <div className={styles.answercontainer}>
-                <div className="headerandinput">
-                  <div className="headerparent">
-                    <div className="title2">
-                      {t(LanguageKey.messagesetting_AutoReplyPerFollow)}
-                      <Tooltip
-                        triggerType="tooltip"
-                        tooltipValue={t(LanguageKey.messagesetting_AutoReplyPerFollowtooltip)}
-                        onClick={true}
-                        position="bottom"
-                      />
-                    </div>
-
-                    <ToggleCheckBoxButton
-                      handleToggle={handleToggleFollowTemplate}
-                      checked={messagePanel.followTemplate.isActive}
-                      name="likeRobotReply"
-                      title={"likeRobotReply"}
-                      role={"switch"}
-                    />
-                  </div>
-                  <div className="explain">{t(LanguageKey.messagesetting_AutoReplyPerFollowExplain)}</div>
-                </div>
-
-                <div className={`headerandinput ${!messagePanel.followTemplate.isActive && "fadeDiv"}`}>
-                  <div className="headerandinput">
-                    <div className="headerparent">
-                      <div className="headertext">{t(LanguageKey.messagesetting_AutoReplyPerFollowtitle)}</div>
-                      <div className="counter">
-                        <>{messagePanel.followTemplate.title.length}/50</>
-                      </div>
-                    </div>
-                    <InputBox
-                      name="title"
-                      className={"textinputbox"}
-                      handleInputChange={handleChangeTitle}
-                      value={messagePanel.followTemplate.title}
-                      placeHolder={t(LanguageKey.messagesetting_AutoReplyPerFollowtitlesample)}
-                      fadeTextArea={!messagePanel.followTemplate.isActive}
-                      maxLength={50}
-                    />
-                  </div>
-                  <div className="headerandinput">
-                    <div className="headerparent">
-                      <div className="headertext">{t(LanguageKey.messagesetting_AutoReplyPerFollowbtn)}</div>
-                      <div className="counter">
-                        <>{messagePanel.followTemplate.content.length}/15</>
-                      </div>
-                    </div>
-                    <InputBox
-                      name="content"
-                      handleInputChange={handleChangeContent}
-                      className={"textinputbox"}
-                      value={messagePanel.followTemplate.content}
-                      placeHolder={t(LanguageKey.messagesetting_AutoReplyPerFollowbtnsample)}
-                      fadeTextArea={!messagePanel.followTemplate.isActive}
-                      maxLength={15}
-                    />
-                  </div>
-
-                  <button
-                    disabled={!messagePanel.followTemplate.isActive}
-                    onClick={handleSaveFollowerTemplate}
-                    style={{ minHeight: "40px" }}
-                    className={messagePanel.followTemplate.isActive ? "saveButton" : "disableButton"}>
-                    {t(LanguageKey.save)}
-                  </button>
-                </div>
               </div>
             </div>
           </>

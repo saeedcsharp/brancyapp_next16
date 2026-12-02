@@ -1,7 +1,8 @@
 - Add durable browser/component coverage for inline button-output Edit/Delete controls across Quick Reply, Button Group and gallery items: direct sibling placement beside (not inside) `socketLabel`, Enter/blur commit, Escape cancel, IME, empty/20/40-character values, delete/add socket-ID uniqueness, connection cleanup, Undo/Redo, final-button semantics, and mobile RTL/zoom alignment.
+- Ask the backend to document `Shopper/Product/ChangeThumbnail` (method, `productId`/`mediaId` params, response) and the `InsertProductMedia` response (media id) in Swagger; verify the product-detail change-cover flow (instance and create) against an authenticated backend, including GET vs POST for ChangeThumbnail.
 - Verify title-initial avatars visually in both Flow/AI tabs, including Persian/Latin names, single-character names, drafts, search results, reordered cards, RTL and dark mode. Template SVG icons must remain unchanged.
 - Verify native Not connected text buttons and connection tiles beside existing thumbnails with an authenticated account in both Flow/AI normal/search lists: pointer/Enter/Space activation, no editor opening, draft/access blocking, RTL/mobile and adding multiple posts. Sorting must remain unchanged after removing card-level connection menus.
-- Verify the redesigned Flow/AI dashboard with an authenticated backend, especially complete post-card cursor traversal, post-detail permissions, replacement thumbnail movement, activation-only retry, account changes, searched cursor pages, drafts, saved-flow deep links, mobile RTL and dark mode. Add a dedicated backend automation-to-post listing contract to replace the account-wide `GetPostCards`/`GetPostInfo` scan. Template previews remain non-actionable samples until a real template contract is supplied; replace sample badges and metadata only with verified data.
+- Verify the redesigned Flow/AI dashboard with an authenticated backend, especially related-automation responses (including `GetRelatedPrompts`, whose response shape is assumed identical to `GetRelatedMasterFlows`), story relations that are not yet displayed, whether `relatedGenerals[].id` matches `IGeneralAutoReply.id` (number vs string), replacement thumbnail movement, activation-only retry, account changes, searched cursor pages, drafts, saved-flow deep links, mobile RTL and dark mode. Ask the backend to document the `GetRelatedMasterFlows`/`GetRelatedPrompts` response schema in Swagger. Template previews remain non-actionable samples until a real template contract is supplied; replace sample badges and metadata only with verified data.
 - Verify Flow/AI-card post connections against an authenticated backend, including desktop/mobile RTL, normal/search cards in both toggles, incompatible Flows, permission-denied partners, AI comment replies without message permission, permitted private delivery, keyword preservation, replacement confirmation, and partial activation failure/retry. TypeScript and 23 AI/Flow synthetic cases currently pass; add durable component/browser coverage when a UI test harness is introduced.
 - Add component coverage confirming Character Sheet Undo/Redo restores serializable editor state without persisting or mutating reference object URLs when a UI test harness is introduced.
 
@@ -11,6 +12,7 @@
 - Add component coverage for Character Sheet prompt preview Readable/JSON mode switching, copy/download actions, and safe localStorage draft persistence/restore excluding reference image object URLs when a UI test harness is introduced.
 - Add component coverage confirming Character Sheet Auto mode hides the identity attributes accordion, Advanced mode renders it, and the selected mode is included in the local JSON preview when a UI test harness is introduced.
 - Confirm backend support for the AI Flow `buttongroup` (`data.title`, `data.buttons`, regular `output` plus `buttonOutputs`), `imagegallery` (`data.images`, up to `IMAGE_GALLERY_MAX_ITEMS`), and `ai` (`data.promptId`, `data.promptTitle`, no outputs) node types.
+- Confirm backend support for the AI Flow `masterflow` node type (`data.masterFlowId`, `data.flowTitle`, no outputs, reached only from button sockets).
 - Decide whether the `ai` block should load prompts incrementally (scroll/`useInfiniteScroll`) instead of the current 10-page one-pass fetch, and implement AI replies in Live Test; optionally add a connections list to the `ai` and `buttongroup` tutorials.
 - Verify in the browser that the estimated heights from `getButtonGroupNodeHeight` and `getImageGalleryNodeHeight` align connection lines with the output sockets, and add component coverage for the button limit, 640-character title limit, and 7-image limit when a UI test harness is introduced.
 
@@ -58,7 +60,9 @@
 
 =======
 
-- Add a route smoke test confirming the Dev Panel Character Sheet button navigates to `/dev/characterSheet` and that the AI creator exposes only Image and Video tabs when a UI test harness is introduced.
+- Add a route smoke test confirming the Dev Panel Character Sheet button navigates to `/dev/characterSheet` and that the AI creator exposes Image, Video, Voice, and Character sheet tabs and history filters when a UI test harness is introduced.
+- Verify with the backend that `thumbnailUrl` values from the Character sheet picker are accepted in `referenceImages` (uploaded files send `UploadFile` file names), and whether `GetImages` returns only character sheets when `characterType=-1`.
+- Verify Character Sheet `CreateImage` end-to-end with an authenticated session (reference upload into ImageArray input, `characterType`/`characterName`/`characterDescription`, prompt-length limits).
   > > > > > > > sepehr
 - Add component/browser coverage confirming the constrained AI `MediaLibrary` requests the next image and video cursors when its internal list reaches the end, including independent cursors and duplicate prevention, when a UI test harness is introduced.
 - Add component coverage for the AI generated-media helper, including localized null/boolean metadata values, invalid JSON fallback, shared timestamp output, and image/video modal close ownership when a UI test harness is introduced.
@@ -283,4 +287,5 @@ After modifying related code:
 Keep documentation synchronized with the implementation.
 
 ---
+
 - Patran Swagger MCP onboarding: fresh-process protocol tests and actual Copilot tool calls passed on 2026-10-27. On a teammate's machine or after changing the Copilot host, confirm startup/trust and tool availability using `CONFIGURATIONS.md`; a full VS Code close/reopen was not tested here. Restart the server after backend schema changes because the specification cache lasts for the process lifetime.

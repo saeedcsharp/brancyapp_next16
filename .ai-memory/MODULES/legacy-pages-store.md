@@ -140,6 +140,8 @@ Parent module: `legacy-pages`.
 
 Product-detail pages are consumed through an App Router client wrapper. The wrapper reads the `tempId` query parameter with `useSearchParams` and renders the legacy page beneath Suspense to preserve compatibility with the page's client-only session and legacy router dependencies.
 
+`legacy-pages/store/orders.tsx` guards its initial `fetchData()` (`GetOrdersByStatus` / `GetOrdersByStatuses`) call with `session.user.currentIndex !== -1 && packageStatus(session)` so switching to the User Panel or lacking an active package never triggers shopper order requests.
+
 ## Technical Debt
 
 Needs deeper per-feature enrichment during future work.

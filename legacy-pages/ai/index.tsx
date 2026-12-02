@@ -8,8 +8,9 @@ import {
 } from "brancy/components/notifications/notificationBox";
 import Loading from "brancy/components/notOk/loading";
 import NotFeature from "brancy/components/notOk/notFeature";
-import MediaLibrary from "brancy/components/page/ai/MediaLibrary";
-import MediaCreator, { type MediaTab } from "brancy/components/page/ai/mediaCreator";
+import MediaLibrary from "brancy/components/ai/MediaLibrary";
+import MediaCreator, { type MediaTab } from "brancy/components/ai/mediaCreator";
+import CharacterSheet from "brancy/components/ai/CharacterSheet";
 import { MethodType } from "brancy/helper/api";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
 import convertFirstLetterToLowerCase from "brancy/helper/convertFirstLetterToLowerCase";
@@ -18,7 +19,7 @@ import { handleDecompress } from "brancy/helper/pako";
 import { getHubConnection } from "brancy/helper/pushNotif";
 import { useInfiniteScroll } from "brancy/helper/useInfiniteScroll";
 import { LanguageKey } from "brancy/i18n";
-import { PsgFeatureType, PushResponseType } from "brancy/models/enums";
+import { CharacterType, PsgFeatureType, PushResponseType } from "brancy/models/enums";
 import {
   IGetImageUsageRequest,
   IGetMedia,
@@ -32,45 +33,91 @@ import { t } from "i18next";
 import { useSession } from "next-auth/react";
 import Head from "next/head";
 import router from "next/router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./pageAI.module.css";
-import GeneratedImageModal from "brancy/components/page/ai/popup/GeneratedImageModal";
-import GeneratedVideoModal from "brancy/components/page/ai/popup/GeneratedVideoModal";
-import ImagePromptSuggestions, { ImagePromptDetail } from "brancy/components/page/ai/popup/imagePromptSuggestions";
-import { AiModelListContent } from "brancy/components/page/ai/popup/AiModelList";
-type AiQueryType = "1" | "2";
+import GeneratedImageModal from "brancy/components/ai/popup/GeneratedImageModal";
+import GeneratedVideoModal from "brancy/components/ai/popup/GeneratedVideoModal";
+import GeneratedAudioModal from "brancy/components/ai/popup/GeneratedAudioModal";
+import ImagePromptSuggestions, { ImagePromptDetail } from "brancy/components/ai/popup/imagePromptSuggestions";
+import { AiModelListContent } from "brancy/components/ai/popup/AiModelList";
+type AiQueryType = "1" | "2" | "3" | "4";
+const mediaTypeByQuery: Record<AiQueryType, PendingGeneration["mediaType"]> = {
+  "1": "image",
+  "2": "video",
+  "3": "audio",
+  "4": "charactersheet",
+};
+const creatorTabByMediaType: Record<PendingGeneration["mediaType"], MediaTab> = {
+  image: "createimage",
+  video: "createvideo",
+  audio: "createaudio",
+  charactersheet: "createcharactersheet",
+};
+const createEndpointByMediaType: Record<PendingGeneration["mediaType"], string> = {
+  image: "CreateImage",
+  video: "CreateVideo",
+  audio: "CreateAudio",
+  charactersheet: "CreateImage",
+};
+const requestSentMessage: Record<PendingGeneration["mediaType"], string> = {
+  image: "Image generation request sent.",
+  video: "Video generation request sent.",
+  audio: "Voice generation request sent.",
+  charactersheet: "Character sheet generation request sent.",
+};
 const SUCCESS_MEDIA_STATUS = 2;
 const VIDEO_THUMBNAIL_DELAY_MS = 1000;
-export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
+export default function PageAI({
+  initialType,
+  characterSheet = false,
+}: {
+  initialType?: AiQueryType;
+  characterSheet?: boolean;
+}) {
   const { data: session } = useSession({
     required: true,
     onUnauthenticated() {
       router.push("/");
     },
   });
-  const [activeTab, setActiveTab] = useState<MediaTab>(initialType === "2" ? "video" : "image");
-  const [creatorTab, setCreatorTab] = useState<MediaTab>(initialType === "2" ? "createvideo" : "createimage");
+  const initialLibrary: PendingGeneration["mediaType"] = characterSheet
+    ? "charactersheet"
+    : initialType
+      ? mediaTypeByQuery[initialType]
+      : "image";
+  const [activeTab, setActiveTab] = useState<MediaTab>(initialLibrary);
+  const [creatorTab, setCreatorTab] = useState<MediaTab>(creatorTabByMediaType[initialLibrary]);
   const [images, setImages] = useState<IGetMedia[]>([]);
   const [nextMaxId, setNextMaxId] = useState<string | null>(null);
   const [videos, setVideos] = useState<IGetMedia[]>([]);
   const [nextVideoMaxId, setNextVideoMaxId] = useState<string | null>(null);
+  const [audios, setAudios] = useState<IGetMedia[]>([]);
+  const [nextAudioMaxId, setNextAudioMaxId] = useState<string | null>(null);
+  const [characterSheets, setCharacterSheets] = useState<IGetMedia[]>([]);
+  const [nextCharacterSheetMaxId, setNextCharacterSheetMaxId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [createMediaLoading, setCreateMediaLoading] = useState(false);
   const [loadedImages, setLoadedImages] = useState(false);
   const [loadedVideos, setLoadedVideos] = useState(false);
+  const [loadedAudios, setLoadedAudios] = useState(false);
+  const [loadedCharacterSheets, setLoadedCharacterSheets] = useState(false);
   const [imageHistoryLoading, setImageHistoryLoading] = useState(true);
   const [videoHistoryLoading, setVideoHistoryLoading] = useState(true);
+  const [audioHistoryLoading, setAudioHistoryLoading] = useState(true);
+  const [characterSheetHistoryLoading, setCharacterSheetHistoryLoading] = useState(true);
   const [showFeaturePopup, setShowFeaturePopup] = useState(false);
   const [selectedImage, setSelectedImage] = useState<IGetMedia | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<IGetMedia | null>(null);
+  const [selectedAudio, setSelectedAudio] = useState<IGetMedia | null>(null);
   const [imageCreators, setImageCreators] = useState<IMediaCreator[]>([]);
   const [videoCreators, setVideoCreators] = useState<IMediaCreator[]>([]);
+  const [audioCreators, setAudioCreators] = useState<IMediaCreator[]>([]);
   const [loadedImageCreators, setLoadedImageCreators] = useState(false);
   const [loadedVideoCreators, setLoadedVideoCreators] = useState(false);
+  const [loadedAudioCreators, setLoadedAudioCreators] = useState(false);
   const [error, setError] = useState("");
   const [pendingGenerations, setPendingGenerations] = useState<PendingGeneration[]>([]);
   const pendingGenerationsRef = useRef<PendingGeneration[]>([]);
-  const initialLibrary = initialType === "2" ? "video" : "image";
   const [libraryTab, setLibraryTab] = useState<PendingGeneration["mediaType"]>(initialLibrary);
   const [initialLibraryLoading, setInitialLibraryLoading] = useState(true);
   const [showImagePrompts, setShowImagePrompts] = useState(false);
@@ -78,6 +125,8 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
   const [promptToUse, setPromptToUse] = useState<{ key: string; text: string } | null>(null);
   const [imageModelSelection, setImageModelSelection] = useState({ creatorKey: "", modelName: "" });
   const [videoModelSelection, setVideoModelSelection] = useState({ creatorKey: "", modelName: "" });
+  const [audioModelSelection, setAudioModelSelection] = useState({ creatorKey: "", modelName: "" });
+  const [characterSheetModelSelection, setCharacterSheetModelSelection] = useState({ creatorKey: "", modelName: "" });
   const [showModelList, setShowModelList] = useState(false);
   const fetchImages = useCallback(
     async (cursor: string | null): Promise<IGetMedia[]> => {
@@ -97,6 +146,28 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
       }
       const items = Array.isArray(response.value?.items) ? response.value.items : [];
       setNextMaxId(response.value?.nextMaxId || null);
+      return items;
+    },
+    [session],
+  );
+  const fetchCharacterSheets = useCallback(
+    async (cursor: string | null): Promise<IGetMedia[]> => {
+      if (!session) return [];
+      const response = await clientFetchApi<null, IGetMedias>("/api/mediaai/GetImages", {
+        session,
+        methodType: MethodType.get,
+        queries: [
+          { key: "mediaCreationStatus", value: SUCCESS_MEDIA_STATUS.toString() },
+          { key: "nextMaxId", value: cursor ?? "" },
+          { key: "characterType", value: CharacterType.All.toString() },
+        ],
+      });
+      if (!response.succeeded) {
+        notify(response.info?.responseType ?? ResponseType.Unexpected, NotifType.Error, response.errorMessage);
+        return [];
+      }
+      const items = Array.isArray(response.value?.items) ? response.value.items : [];
+      setNextCharacterSheetMaxId(response.value?.nextMaxId || null);
       return items;
     },
     [session],
@@ -123,6 +194,27 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
     },
     [session],
   );
+  const fetchAudios = useCallback(
+    async (cursor: string | null): Promise<IGetMedia[]> => {
+      if (!session) return [];
+      const response = await clientFetchApi<null, IGetMedias>("/api/mediaai/GetAudios", {
+        session,
+        methodType: MethodType.get,
+        queries: [
+          { key: "mediaCreationStatus", value: SUCCESS_MEDIA_STATUS.toString() },
+          { key: "nextMaxId", value: cursor ?? "" },
+        ],
+      });
+      if (!response.succeeded) {
+        notify(response.info?.responseType ?? ResponseType.Unexpected, NotifType.Error, response.errorMessage);
+        return [];
+      }
+      const items = Array.isArray(response.value?.items) ? response.value.items : [];
+      setNextAudioMaxId(response.value?.nextMaxId || null);
+      return items;
+    },
+    [session],
+  );
   const onCreateMedia = async (request: IGetImageUsageRequest, count: number): Promise<boolean> => {
     if (createMediaLoading) return false;
     setCreateMediaLoading(true);
@@ -145,21 +237,26 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
       return false;
     }
     const requestClientContext = crypto.randomUUID();
-    const mediaType: PendingGeneration["mediaType"] = creatorTab === "createvideo" ? "video" : "image";
+    const mediaType: PendingGeneration["mediaType"] =
+      creatorTab === "createvideo"
+        ? "video"
+        : creatorTab === "createaudio"
+          ? "audio"
+          : creatorTab === "createcharactersheet"
+            ? "charactersheet"
+            : "image";
+    const createEndpoint = createEndpointByMediaType[mediaType];
     const pendingGeneration = { clientContext: requestClientContext, mediaType, prompt: request.prompt };
     pendingGenerationsRef.current = [...pendingGenerationsRef.current, pendingGeneration];
     setPendingGenerations(pendingGenerationsRef.current);
     setActiveTab(mediaType);
     setLibraryTab(mediaType);
-    const response = await clientFetchApi<IGetImageUsageRequest, number>(
-      `/api/mediaai/${creatorTab === "createvideo" ? "CreateVideo" : "CreateImage"}`,
-      {
-        session,
-        methodType: MethodType.post,
-        data: request,
-        queries: [{ key: "clientContext", value: requestClientContext }],
-      },
-    );
+    const response = await clientFetchApi<IGetImageUsageRequest, number>(`/api/mediaai/${createEndpoint}`, {
+      session,
+      methodType: MethodType.post,
+      data: request,
+      queries: [{ key: "clientContext", value: requestClientContext }],
+    });
     if (!response.succeeded) {
       pendingGenerationsRef.current = pendingGenerationsRef.current.filter(
         (item) => item.clientContext !== requestClientContext,
@@ -169,11 +266,7 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
       setCreateMediaLoading(false);
       return false;
     }
-    internalNotify(
-      InternalResponseType.Success,
-      NotifType.Success,
-      creatorTab === "createvideo" ? t("Video generation request sent.") : t("Image generation request sent."),
-    );
+    internalNotify(InternalResponseType.Success, NotifType.Success, t(requestSentMessage[mediaType]));
     setCreateMediaLoading(false);
     return true;
   };
@@ -186,7 +279,6 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
     if (response.succeeded && Array.isArray(response.value)) {
       setImageCreators(response.value);
       setLoadedImageCreators(true);
-      setCreatorTab("createimage");
     } else {
       notify(response.info?.responseType, NotifType.Warning);
     }
@@ -201,7 +293,19 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
     if (response.succeeded && Array.isArray(response.value)) {
       setVideoCreators(response.value);
       setLoadedVideoCreators(true);
-      setCreatorTab("createvideo");
+    } else {
+      notify(response.info?.responseType, NotifType.Warning);
+    }
+    setLoading(false);
+  };
+  const loadAudioCreators = async () => {
+    if (!session) return;
+    setLoading(true);
+    setError("");
+    const response = await clientFetchApi<boolean, IMediaCreator[]>("/api/mediaai/GetAudioCreators", { session });
+    if (response.succeeded && Array.isArray(response.value)) {
+      setAudioCreators(response.value);
+      setLoadedAudioCreators(true);
     } else {
       notify(response.info?.responseType, NotifType.Warning);
     }
@@ -216,12 +320,9 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
     if (!router.isReady) return;
     const queryType = router.query?.type;
     const type = Array.isArray(queryType) ? queryType[0] : queryType;
-    if (type === "1") {
-      setActiveTab("image");
-      setLibraryTab("image");
-    } else if (type === "2") {
-      setActiveTab("video");
-      setLibraryTab("video");
+    if (type === "1" || type === "2" || type === "3" || type === "4") {
+      setActiveTab(mediaTypeByQuery[type]);
+      setLibraryTab(mediaTypeByQuery[type]);
     }
   }, [initialLibrary, initialType, router.isReady, router.query?.type]);
   useEffect(() => {
@@ -253,7 +354,32 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
         setVideoHistoryLoading(false);
       });
   }, [fetchVideos, libraryTab, loadedVideos, session]);
-  const libraryHistoryLoading = libraryTab === "image" ? imageHistoryLoading : videoHistoryLoading;
+  useEffect(() => {
+    if (!session || libraryTab !== "audio" || loadedAudios) return;
+    setLoadedAudios(true);
+    setAudioHistoryLoading(true);
+    fetchAudios(null)
+      .then(setAudios)
+      .finally(() => {
+        setAudioHistoryLoading(false);
+      });
+  }, [fetchAudios, libraryTab, loadedAudios, session]);
+  useEffect(() => {
+    if (!session || libraryTab !== "charactersheet" || loadedCharacterSheets) return;
+    setLoadedCharacterSheets(true);
+    setCharacterSheetHistoryLoading(true);
+    fetchCharacterSheets(null)
+      .then(setCharacterSheets)
+      .finally(() => {
+        setCharacterSheetHistoryLoading(false);
+      });
+  }, [fetchCharacterSheets, libraryTab, loadedCharacterSheets, session]);
+  const libraryHistoryLoading = {
+    image: imageHistoryLoading,
+    video: videoHistoryLoading,
+    audio: audioHistoryLoading,
+    charactersheet: characterSheetHistoryLoading,
+  }[libraryTab];
   useEffect(() => {
     if (!libraryHistoryLoading) setInitialLibraryLoading(false);
   }, [libraryHistoryLoading]);
@@ -291,6 +417,41 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
     containerRef,
     fetchDelay: 0,
   });
+  const fetchMoreAudios = useCallback(() => fetchAudios(nextAudioMaxId), [fetchAudios, nextAudioMaxId]);
+  const handleAudiosFetched = useCallback((newAudios: IGetMedia[]) => {
+    setAudios((current) => [...current, ...newAudios]);
+  }, []);
+  const { isLoadingMore: isLoadingMoreAudios } = useInfiniteScroll<IGetMedia>({
+    hasMore: Boolean(nextAudioMaxId),
+    fetchMore: fetchMoreAudios,
+    onDataFetched: handleAudiosFetched,
+    getItemId: (audio) => audio.id,
+    currentData: audios,
+    isLoading: audioHistoryLoading,
+    enabled: libraryTab === "audio",
+    useContainerScroll: true,
+    containerRef,
+    fetchDelay: 0,
+  });
+  const fetchMoreCharacterSheets = useCallback(
+    () => fetchCharacterSheets(nextCharacterSheetMaxId),
+    [fetchCharacterSheets, nextCharacterSheetMaxId],
+  );
+  const handleCharacterSheetsFetched = useCallback((newItems: IGetMedia[]) => {
+    setCharacterSheets((current) => [...current, ...newItems]);
+  }, []);
+  const { isLoadingMore: isLoadingMoreCharacterSheets } = useInfiniteScroll<IGetMedia>({
+    hasMore: Boolean(nextCharacterSheetMaxId),
+    fetchMore: fetchMoreCharacterSheets,
+    onDataFetched: handleCharacterSheetsFetched,
+    getItemId: (item) => item.id,
+    currentData: characterSheets,
+    isLoading: characterSheetHistoryLoading,
+    enabled: libraryTab === "charactersheet",
+    useContainerScroll: true,
+    containerRef,
+    fetchDelay: 0,
+  });
   const openImageCreator = async () => {
     await loadCreators();
   };
@@ -305,8 +466,14 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
     } else if (activeTab === "video") {
       setCreatorTab("createvideo");
       if (!loadedVideoCreators) openVideoCreator();
+    } else if (activeTab === "audio") {
+      setCreatorTab("createaudio");
+      if (!loadedAudioCreators) loadAudioCreators();
+    } else if (activeTab === "charactersheet") {
+      setCreatorTab("createcharactersheet");
+      if (!loadedImageCreators) openImageCreator();
     }
-  }, [activeTab, loadedImageCreators, loadedVideoCreators, session]);
+  }, [activeTab, loadedImageCreators, loadedVideoCreators, loadedAudioCreators, session]);
   const handleGetNotif = useCallback((notif: string) => {
     try {
       const decombNotif = handleDecompress(notif);
@@ -326,10 +493,12 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
       const pendingGeneration = pendingGenerationsRef.current.find(
         (item) => item.clientContext.toLowerCase() === generatedClientContext.toLowerCase(),
       );
+      console.log("TEMP signalR result", notifObj.ResponseType, generatedImage);
       if (notifObj.ResponseType === PushResponseType.AIImageSuccess) {
         console.log("generatedImage", generatedImage);
         setCreateMediaLoading(false);
-        setImages((current) => {
+        const setTargetList = generatedImage.characterType != null ? setCharacterSheets : setImages;
+        setTargetList((current) => {
           const alreadyAdded = current.some(
             (item) =>
               item.id === generatedImage.id ||
@@ -358,9 +527,24 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
           );
           setPendingGenerations(pendingGenerationsRef.current);
         }, VIDEO_THUMBNAIL_DELAY_MS);
+      } else if (notifObj.ResponseType === PushResponseType.AIAudioSuccess) {
+        setCreateMediaLoading(false);
+        setAudios((current) => {
+          const alreadyAdded = current.some(
+            (item) =>
+              item.id === generatedImage.id ||
+              item.clientContext?.toLowerCase() === generatedClientContext.toLowerCase(),
+          );
+          return alreadyAdded ? current : [generatedImage, ...current];
+        });
+        pendingGenerationsRef.current = pendingGenerationsRef.current.filter(
+          (item) => item.clientContext !== generatedClientContext,
+        );
+        setPendingGenerations(pendingGenerationsRef.current);
       } else if (
         notifObj.ResponseType === PushResponseType.AIImageFailed ||
-        notifObj.ResponseType === PushResponseType.AIVideoFailed
+        notifObj.ResponseType === PushResponseType.AIVideoFailed ||
+        notifObj.ResponseType === PushResponseType.AIAudioFailed
       ) {
         if (!pendingGeneration) return;
         console.log("generatedImagefailed", generatedImage);
@@ -369,10 +553,11 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
           (item) => item.clientContext !== generatedClientContext,
         );
         setPendingGenerations(pendingGenerationsRef.current);
+        const failedMetaData = (generatedImage as IGetMedia & { metaData?: { Error?: string | null } }).metaData;
         internalNotify(
           InternalResponseType.InvalidMetaData,
           NotifType.Warning,
-          generatedImage.metadata || t(", Media generation failed."),
+          failedMetaData?.Error || generatedImage.metadata || t(", Media generation failed."),
         );
       }
     } catch (error) {
@@ -404,12 +589,44 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
       }
     };
   }, [handleGetNotif]);
-  const modelCreators = activeTab === "image" ? imageCreators : videoCreators;
-  const modelSelection = activeTab === "image" ? imageModelSelection : videoModelSelection;
+  const characterSheetCreators = useMemo(
+    () =>
+      imageCreators
+        .map((creator) => ({
+          ...creator,
+          inputModels: creator.inputModels.filter(
+            (model) =>
+              !(model.displayName ?? model.name)
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, "")
+                .includes("texttoimage"),
+          ),
+        }))
+        .filter((creator) => creator.inputModels.length > 0),
+    [imageCreators],
+  );
+  const modelCreators =
+    activeTab === "charactersheet"
+      ? characterSheetCreators
+      : activeTab === "video"
+        ? videoCreators
+        : activeTab === "audio"
+          ? audioCreators
+          : imageCreators;
+  const modelSelection =
+    activeTab === "charactersheet"
+      ? characterSheetModelSelection
+      : activeTab === "video"
+        ? videoModelSelection
+        : activeTab === "audio"
+          ? audioModelSelection
+          : imageModelSelection;
   const handleModelSelectionChange = useCallback(
     (selection: { creatorKey: string; modelName: string }) => {
-      if (activeTab === "image") setImageModelSelection(selection);
-      else setVideoModelSelection(selection);
+      if (activeTab === "charactersheet") setCharacterSheetModelSelection(selection);
+      else if (activeTab === "video") setVideoModelSelection(selection);
+      else if (activeTab === "audio") setAudioModelSelection(selection);
+      else setImageModelSelection(selection);
     },
     [activeTab],
   );
@@ -430,31 +647,51 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
             onFilterChange={setLibraryTab}
             images={images}
             videos={videos}
+            audios={audios}
+            characterSheets={characterSheets}
             loading={libraryHistoryLoading}
             isLoadingMore={isLoadingMore}
             isLoadingMoreVideos={isLoadingMoreVideos}
+            isLoadingMoreAudios={isLoadingMoreAudios}
+            isLoadingMoreCharacterSheets={isLoadingMoreCharacterSheets}
             setSelectedImage={setSelectedImage}
             setSelectedVideo={setSelectedVideo}
+            setSelectedAudio={setSelectedAudio}
             pendingGenerations={pendingGenerations}
             containerRef={containerRef}
+            hideFilters={characterSheet}
           />
         </div>
 
-        {(activeTab === "image" || activeTab === "video") && (
-          <MediaCreator
-            creators={activeTab === "image" ? imageCreators : videoCreators}
-            error={error}
-            onRetry={activeTab === "video" ? loadVideoCreators : loadCreators}
+        {activeTab === "charactersheet" ? (
+          <CharacterSheet
+            creators={characterSheetCreators}
             onCreateMedia={onCreateMedia}
             createMediaLoading={createMediaLoading}
-            setActiveTab={setActiveTab}
-            activeTab={creatorTab}
-            modelSelection={modelSelection}
-            onModelSelectionChange={handleModelSelectionChange}
+            modelSelection={characterSheetModelSelection}
+            onModelSelectionChange={setCharacterSheetModelSelection}
             onOpenModelList={openModelList}
-            onOpenImagePrompts={() => setShowImagePrompts(true)}
-            promptToUse={promptToUse}
+            setActiveTab={characterSheet ? undefined : setActiveTab}
           />
+        ) : (
+          (activeTab === "image" || activeTab === "video" || activeTab === "audio") && (
+            <MediaCreator
+              creators={modelCreators}
+              error={error}
+              onRetry={
+                activeTab === "video" ? loadVideoCreators : activeTab === "audio" ? loadAudioCreators : loadCreators
+              }
+              onCreateMedia={onCreateMedia}
+              createMediaLoading={createMediaLoading}
+              setActiveTab={setActiveTab}
+              activeTab={creatorTab}
+              modelSelection={modelSelection}
+              onModelSelectionChange={handleModelSelectionChange}
+              onOpenModelList={openModelList}
+              onOpenImagePrompts={() => setShowImagePrompts(true)}
+              promptToUse={promptToUse}
+            />
+          )
         )}
       </main>
       <Modal
@@ -502,6 +739,9 @@ export default function PageAI({ initialType }: { initialType?: AiQueryType }) {
       </Modal>
       <Modal closePopup={() => setSelectedVideo(null)} classNamePopup="popupLarge" showContent={selectedVideo !== null}>
         {selectedVideo && <GeneratedVideoModal video={selectedVideo} />}
+      </Modal>
+      <Modal closePopup={() => setSelectedAudio(null)} classNamePopup="popupLarge" showContent={selectedAudio !== null}>
+        {selectedAudio && <GeneratedAudioModal audio={selectedAudio} />}
       </Modal>
     </>
   );

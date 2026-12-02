@@ -29,6 +29,7 @@ export const API_ROUTE_MAP: Record<string, string> = {
   "/api/ai/getPromptAnalysis": "Instagramer/AI/GetPromptAnalysis",
   "/api/ai/hasPageAnalysis": "Instagramer/AI/HasPageAnalysis",
   "/api/ai/getPrompts": "Instagramer/AI/GetPrompts",
+  "/api/ai/getRelatedPrompts": "Instagramer/AI/GetRelatedPrompts",
   "/api/ai/getTools": "Instagramer/AI/GetTools",
   "/api/ai/sendTestMessage": "Instagramer/AI/SendTestMessage",
   "/api/ai/getAllAiModels": "Instagramer/AI/GetAllAiModels",
@@ -46,6 +47,10 @@ export const API_ROUTE_MAP: Record<string, string> = {
   "/api/mediaai/getVideoUsage": "Instagramer/MediaAi/GetVideoUsage",
   "/api/mediaai/createImage": "Instagramer/MediaAi/CreateImage",
   "/api/mediaai/createVideo": "Instagramer/MediaAi/CreateVideo",
+  "/api/mediaai/getAudios": "Instagramer/MediaAi/GetAudios",
+  "/api/mediaai/getAudioCreators": "Instagramer/MediaAi/GetAudioCreators",
+  "/api/mediaai/getAudioUsage": "Instagramer/MediaAi/GetAudioUsage",
+  "/api/mediaai/createAudio": "Instagramer/MediaAi/CreateAudio",
 
   // ── business ─────────────────────────────────────────
   "/api/business/get": "User/Business/Get",
@@ -126,6 +131,7 @@ export const API_ROUTE_MAP: Record<string, string> = {
   "/api/flow/createMasterFlow": "Instagramer/Flow/CreateMasterFlow",
   "/api/flow/getMasterFlow": "Instagramer/Flow/GetMasterFlow",
   "/api/flow/getMasterFlows": "Instagramer/Flow/GetMasterFlows",
+  "/api/flow/getRelatedMasterFlows": "Instagramer/Flow/GetRelatedMasterFlows",
   "/api/flow/getExportPhoneNumbers": "Instagramer/Flow/GetExportPhoneNumbers",
   "/api/flow/getPhoneNumbers": "Instagramer/Flow/GetPhoneNumbers",
   "/api/flow/getShortMasterFlow": "Instagramer/Flow/GetShortMasterFlow",
@@ -213,10 +219,12 @@ export const API_ROUTE_MAP: Record<string, string> = {
   "/api/message/toggleCheckFollowerTemplate": "Instagramer/Message/ToggleCheckFollowerTemplate",
   "/api/message/toggleHideCommentAutoReply": "Instagramer/Message/ToggleHideCommentAutoReply",
   "/api/message/toggleIceBreaker": "Instagramer/Message/ToggleIceBreaker",
+  "/api/message/toggleInitialEngagmentTemplate": "Instagramer/Message/ToggleInitialEngagmentTemplate",
   "/api/message/toggleLikeReplyAutoReply": "Instagramer/Message/ToggleLikeReplyAutoReply",
   "/api/message/togglePersistentMenu": "Instagramer/Message/TogglePersistentMenu",
   "/api/message/updateCheckFollowerTemplate": "Instagramer/Message/UpdateCheckFollowerTemplate",
   "/api/message/updateIceBreaker": "Instagramer/Message/UpdateIceBreaker",
+  "/api/message/updateInitialEngagmentTemplate": "Instagramer/Message/UpdateInitialEngagmentTemplate",
   "/api/message/updatePersistentMenu": "Instagramer/Message/UpdatePersistentMenu",
 
   // ── order ─────────────────────────────────────────────
@@ -231,6 +239,7 @@ export const API_ROUTE_MAP: Record<string, string> = {
   "/api/userorder/getOrdersByStatuses": "User/Order/GetOrdersByStatuses",
   "/api/order/getParcelInfo": "Shopper/Order/GetParcelInfo",
   "/api/userorder/getParcelInfo": "User/Order/GetParcelInfo",
+  "/api/order/getPrintFile": "Shopper/Order/GetPrintFile",
   "/api/userorder/rejectorder": "User/Order/RejectOrder",
   "/api/order/getShippingRequestType": "Shopper/Order/GetShippingRequestType",
   "/api/order/readyOrderForShipping": "Shopper/Order/ReadyOrderForShipping",
@@ -277,6 +286,7 @@ export const API_ROUTE_MAP: Record<string, string> = {
   // ── product ───────────────────────────────────────────
   "api/product/getSuggestedCategory": "shopper/Product/GetSuggestedCategory",
   "/api/product/changeAvailableProduct": "shopper/Product/ChangeAvailableProduct",
+  "/api/product/changeThumbnail": "shopper/Product/ChangeThumbnail",
   "/api/product/createProductInstance": "shopper/Product/CreateProductInstance",
   "/api/product/createProducts": "shopper/Product/CreateProducts",
   "/api/product/createSubProducts": "shopper/Product/CreateSubProducts",

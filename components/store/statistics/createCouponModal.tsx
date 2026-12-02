@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import SetTimeAndDate from "brancy/components/dateAndTime/setTimeAndDate";
 import InputBox from "brancy/components/design/inputBox/inputBox";
@@ -27,25 +27,38 @@ interface CreateCouponModalProps {
   onCreate: (coupon: CreateCouponRequest, couponId?: number) => Promise<boolean>;
 }
 
-const initialForm: CreateCouponRequest = {
+const ONE_HOUR_MS = 3600000;
+const getDefaultExpireTime = () => Date.now() + ONE_HOUR_MS;
+
+const createInitialForm = (): CreateCouponRequest => ({
   code: "",
   discount: 0,
-  expireTime: 0,
+  expireTime: getDefaultExpireTime(),
   maxCount: 0,
   phoneNumber: "",
   showInBio: true,
   maxDiscount: null,
-};
+});
 
 const CreateCouponModal = ({ showContent, closePopup, onCreate }: CreateCouponModalProps) => {
   const { t } = useTranslation();
-  const [form, setForm] = useState<CreateCouponRequest>(initialForm);
+  const [form, setForm] = useState<CreateCouponRequest>(createInitialForm);
   const [isCreating, setIsCreating] = useState(false);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const isFormInvalid = useMemo(
     () => !form.code.trim() || form.discount <= 0 || form.maxCount <= 0,
     [form.code, form.discount, form.maxCount],
   );
+
+  useEffect(() => {
+    if (!showContent) return;
+    const defaultExpireTime = getDefaultExpireTime();
+    setForm((previous) =>
+      previous.expireTime && previous.expireTime >= defaultExpireTime
+        ? previous
+        : { ...previous, expireTime: defaultExpireTime },
+    );
+  }, [showContent]);
 
   const handleClose = () => {
     setShowDatePicker(false);
@@ -71,11 +84,13 @@ const CreateCouponModal = ({ showContent, closePopup, onCreate }: CreateCouponMo
     setIsCreating(true);
     const succeeded = await onCreate({ ...form, code: form.code.trim(), phoneNumber: form.phoneNumber.trim() });
     if (succeeded) {
-      setForm(initialForm);
+      setForm(createInitialForm());
       handleClose();
     }
     setIsCreating(false);
   };
+
+  const defaultExpireTime = form.expireTime || getDefaultExpireTime();
 
   return (
     <Modal closePopup={handleClose} classNamePopup="popup" showContent={showContent}>
@@ -84,8 +99,8 @@ const CreateCouponModal = ({ showContent, closePopup, onCreate }: CreateCouponMo
           removeMask={handleClose}
           saveDateAndTime={handleSaveDate}
           backToNormalPicker={() => setShowDatePicker(false)}
-          startDay={form.expireTime ? form.expireTime : Date.now() + 3600000}
-          fromUnix={Date.now() + 3600000}
+          startDay={defaultExpireTime}
+          fromUnix={getDefaultExpireTime()}
           endUnix={Date.now() + 31536000000}
           title={t(LanguageKey.storestatistics_couponExpiry)}
         />
@@ -109,13 +124,11 @@ const CreateCouponModal = ({ showContent, closePopup, onCreate }: CreateCouponMo
               <div className="headerparent">
                 <button className={styles.dateButton} type="button" onClick={() => setShowDatePicker(true)}>
                   <span>
-                    {form.expireTime
-                      ? new DateObject({
-                          date: form.expireTime,
-                          calendar: initialzedTime().calendar,
-                          locale: initialzedTime().locale,
-                        }).format("YYYY/MM/DD")
-                      : t(LanguageKey.storestatistics_couponExpiry)}
+                    {new DateObject({
+                      date: defaultExpireTime,
+                      calendar: initialzedTime().calendar,
+                      locale: initialzedTime().locale,
+                    }).format("YYYY/MM/DD")}
                   </span>
                   <img src="/selectDate-item.svg" alt="" aria-hidden="true" />
                 </button>

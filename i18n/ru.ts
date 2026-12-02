@@ -1563,6 +1563,7 @@ export default {
 
     Addpeopleexplain: "*После добавления метки людей, настройте метку или дважды щелкните для удаления",
     AdvanceSettings: "Дополнительные настройки",
+    messagesetting_Customization: "Персонализация",
     sharepreviewtofeed: "Поделиться предпросмотром в ленте",
     Videocopyrightbypass: "Обход авторских прав на видео",
     SetScheduledPost: "Запланировать Пост",
@@ -1788,7 +1789,8 @@ export default {
       "При включении этой опции пользователи смогут просматривать все функции Direct на семи языках (английский, персидский, арабский, французский, русский, турецкий и немецкий). Система автоматически выполнит необходимые переводы.",
     messagesetting_ViewStoreandproducts: "Просмотр магазина и товаров",
     messagesetting_ViewStoreandproductsExplain:
-      "С помощью этой опции пользователи могут просматривать ваш каталог товаров в виде списка или альбома, а также детали, такие как наличие, цена и другие характеристики.",
+      "Просмотр товаров магазина, просмотр заказов, а также управление заказами.",
+    messagesetting_StoreManagement: "Управление магазином",
     messagesetting_Visityourwebsite: "Просмотр веб-сайта",
     messagesetting_VisityourwebsiteExplain:
       "Пользователи могут просмотреть адрес вашего веб-сайта и его краткое описание, а при необходимости перейти на него напрямую. (Скорость загрузки страницы будет очень высокой.)",
@@ -1824,11 +1826,18 @@ export default {
     messagesetting_AutoReplyPerFollowExplain:
       "Используйте этот шаблон, когда просите пользователя подписаться на страницу.",
     messagesetting_AutoReplyPerFollowtooltip:
-      "Пользователи, которые не follow вас, сначала получат запрос на Follow. После этого им автоматически будет отправлено сообщение",
+      "Включите эту опцию, чтобы задать собственный текст сообщения и текст кнопки для запроса на Follow",
     messagesetting_AutoReplyPerFollowtitle: "Текст сообщения",
     messagesetting_AutoReplyPerFollowtitlesample: "Пример: Чтобы получить сообщение, сначала Follow нашу страницу",
     messagesetting_AutoReplyPerFollowbtn: "Текст кнопки",
     messagesetting_AutoReplyPerFollowbtnsample: "Пример: Я Follow, отправьте сообщение",
+    messagesetting_InitialEngagement: "Пользовательское первоначальное сообщение",
+    messagesetting_InitialEngagementExplain:
+      "Используйте этот шаблон для первого сообщения, которое начинает диалог с пользователем.",
+    messagesetting_InitialEngagementtooltip:
+      "Включите эту опцию, чтобы задать собственный текст сообщения и текст кнопки для первоначального сообщения",
+    messagesetting_InitialEngagementtitlesample: "Пример: Привет! Нажмите кнопку ниже, чтобы продолжить",
+    messagesetting_InitialEngagementbtnsample: "Пример: Продолжить",
     messagesetting_automaticreplysystemexplain:
       "Система автоматически отвечает заданным текстом при получении любого сообщения или комментария в любом разделе страницы (Лента, История, Рилс, Прямой эфир и т. д.).",
 
@@ -2273,6 +2282,7 @@ export default {
     loadingmoreproducts: "Загрузка дополнительных продуктов...",
     noMoreProducts: "Больше продуктов не найдено",
     storestatistics_lasttwomonth: "Последние Два Месяца",
+    storestatistics_salesCampaignLoyalCustomers: "Кампания Продаж (Лояльные Клиенты)",
     storestatistics_lastmonth: "Прошлый Месяц",
     storestatistics_thismonth: "Этот Месяц",
     storestatistics_sales: "Продажи",
@@ -2344,6 +2354,7 @@ export default {
     Storeorder_ITEM: "Товар",
     Storeorder_PRICE: "Цена",
     Storeorder_OrderDATE: "Дата Заказа",
+    Storeorder_BoxNumber: "Коробка № {{number}}",
     copytrackingcode: "Копировать код отслеживания",
     Storeorder_SentDATE: "Дата Отправки",
     Storeorder_deliverdate: "Дата Доставки",
@@ -2372,6 +2383,15 @@ export default {
     Storeorder_Waybill: "Накладная",
     Storeorder_WaybillExplain:
       "Пожалуйста, распечатайте накладную и прикрепите её к упаковке чётко, ровно и надёжно перед подачей запроса на забор.",
+    Storeorder_WaybillWithoutCollectExplain:
+      "Пожалуйста, распечатайте накладную, прикрепите её к упаковке чётко, ровно и надёжно и самостоятельно сдайте посылку в {{carrier}}.",
+    Storeorder_WaybillWithCollectExplain:
+      "Пожалуйста, распечатайте накладную, прикрепите её к упаковке чётко, ровно и надёжно и ожидайте курьера {{carrier}} для забора посылки.",
+    Storeorder_Logistic_IRPost_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_IRPost_Special: "Iran Post (Специальная)",
+    Storeorder_Logistic_IRPost_Tipax: "Tipax",
+    Storeorder_Logistic_IRPost_Gateway_Pishtaz: "Iran Post (Pishtaz)",
+    Storeorder_Logistic_Default: "службу доставки",
     Storeorder_noneSendExplain:
       "Поскольку эту посылку нельзя было отправить через систему доставки Brancy, и вы отправили её лично под свою ответственность, необходимо подтвердить этот этап.  После подтверждения покупатель будет уведомлён, что посылка отправлена.",
     Storeorder_ManualTrackingExplain:
@@ -2517,6 +2537,7 @@ export default {
       "Предложенные заголовки основаны на характеристиках вашего товара и средних названиях на рынке, чтобы увеличить его видимость в поиске и среди похожих товаров.\n (Эти заголовки могут содержать ошибки)",
     Product_Breakable: "Хрупкий",
     Product_Luquid: "Жидкий",
+    Product_Insurance: "Страхование",
     Product_sack: "Мешок / Сумка",
     Product_sackExplain:
       "Если ваш товар отправляется в мешке, сумке или другом мягком гибком пакете, выберите этот вариант. Это поможет нам лучше организовать размещение, транспортировку и упаковку.",
@@ -2908,6 +2929,9 @@ export default {
     New_Flow_ai_block: "ИИ",
     New_Flow_ai_select: "Выберите ИИ",
     New_Flow_ai_livetest: "Ваш ИИ-блок выполняется здесь",
+    New_Flow_masterflow_block: "Подпоток",
+    New_Flow_masterflow_select: "Выберите поток",
+    New_Flow_masterflow_livetest: "Выбранный подпоток продолжается отсюда",
     New_Flow_Tutorials_buttongroup_title: "Блок группы кнопок",
     New_Flow_Tutorials_buttongroup_description:
       "Этот блок отправляет сообщение с не более чем тремя кнопками; у каждой кнопки свой выход, а у блока есть и обычный выход, продолжающий сценарий.",
@@ -2935,6 +2959,20 @@ export default {
     New_Flow_Tutorials_ai_limitation_1: "Имеет только вход и не имеет выхода, поэтому завершает сценарий",
     New_Flow_Tutorials_ai_limitation_2: "В одном блоке можно выбрать только один ИИ",
     New_Flow_Tutorials_ai_limitation_3: "Не может быть первым блоком потока",
+    New_Flow_Tutorials_masterflow_title: "Блок подпотока",
+    New_Flow_Tutorials_masterflow_description:
+      "Переводит разговор в другой уже созданный поток, когда пользователь нажимает кнопку.",
+    New_Flow_Tutorials_masterflow_usageType: "Повторное использование существующего потока как продолжения кнопки",
+    New_Flow_Tutorials_masterflow_feature_1: "Показывает все созданные вами потоки для выбора",
+    New_Flow_Tutorials_masterflow_feature_2: "Выбранный поток продолжает разговор с этого места",
+    New_Flow_Tutorials_masterflow_tip_1: "Сначала создайте и сохраните целевой поток, чтобы он появился в списке",
+    New_Flow_Tutorials_masterflow_tip_2: "Используйте для общих сценариев (поддержка, цены) между потоками",
+    New_Flow_Tutorials_masterflow_limitation_1: "Имеет только вход и не имеет выхода, поэтому завершает этот поток",
+    New_Flow_Tutorials_masterflow_limitation_2: "Подключается только к кнопкам, а не к обычным выходам",
+    New_Flow_Tutorials_masterflow_limitation_3: "Редактируемый поток нельзя выбрать",
+    New_Flow_Tutorials_masterflow_connection_1: "Кнопки блока быстрого ответа",
+    New_Flow_Tutorials_masterflow_connection_2: "Кнопки блока группы кнопок",
+    New_Flow_Tutorials_masterflow_connection_3: "Кнопки подблока галереи",
     New_Flow_generic_block: "Галерея-блок (Карусель)",
     New_Flow_add_general_block: "Добавить блок галереи",
     New_Flow_add_text_block: "Добавить текстовый блок",
@@ -3573,6 +3611,7 @@ export default {
     InternalNotify_SavePersistenceMenu: "Меню сохранения добавлено успешно",
     InternalNotify_SelectLanguage: "Язык успешно изменен",
     InternalNotify_SaveFollowTemplate: "Шаблон follow успешно сохранен",
+    InternalNotify_SaveInitialEngagementTemplate: "Шаблон первоначального сообщения успешно сохранен",
     InternalNotify_AutoReplyOn: "Автоответ включен успешно",
     InternalNotify_AutoReplyOff: "Автоответ отключен успешно",
     InternalNotify_AutoGeneralOn: "Общий автоответ включен успешно",
@@ -3606,6 +3645,11 @@ export default {
     "Generated artwork and visuals": "Созданные изображения и иллюстрации",
     "AI motion and clips": "Движение и клипы ИИ",
     "Media type": "Тип медиа",
+    "Generate and edit visuals from text or reference images":
+      "Создание и редактирование изображений по тексту или референсам",
+    "Create animated clips from prompts or images": "Создание видеороликов по текстовым запросам или изображениям",
+    "Produce speech, narration, and audio tracks": "Создание речи, озвучки и аудиотреков",
+    "Build consistent visual identities for reuse": "Создание единого визуального образа для повторного использования",
 
     "Generated AI video preview": "Предпросмотр видео, созданного ИИ",
 
@@ -3639,6 +3683,12 @@ export default {
     "Untitled generation": "Создание без названия",
     "No images yet": "Изображений пока нет",
     "No videos yet": "Видео пока нет",
+    "Character sheet": "Лист персонажа",
+    "No character sheets yet": "Листов персонажей пока нет",
+    "Your successful character sheet generations will appear here.":
+      "Здесь появятся успешно созданные листы персонажей.",
+    "Generating character sheet": "Создание листа персонажа",
+    "Character sheet generation request sent.": "Запрос на создание листа персонажа отправлен.",
     "Your successful image generations will appear here.": "Успешно созданные изображения появятся здесь.",
     "Your successful video generations will appear here.": "Успешно созданные видео появятся здесь.",
     "Create your first image": "Создайте первое изображение",

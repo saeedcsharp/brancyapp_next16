@@ -379,7 +379,7 @@ const IngageInfo = (props: {
       {
         description: t(LanguageKey.lastLike),
         value: numberToFormattedString(
-          props.data?.items.find((x) => x.topTileType === TopTileType.LikeCount)?.value ?? 0,
+          props.data?.items?.find((x) => x.topTileType === TopTileType.LikeCount)?.value ?? 0,
         ),
         backdropColor: "var(--color-light-red60)",
         activeDotClassName: styles.paginationdotactivered,
@@ -398,8 +398,8 @@ const IngageInfo = (props: {
       {
         description: t(LanguageKey.pageStatistics_Reach),
         value:
-          props.data?.items.find((x) => x.topTileType === TopTileType.Reach)?.value !== undefined
-            ? numberToFormattedString(props.data?.items.find((x) => x.topTileType === TopTileType.Reach)?.value ?? 0)
+          props.data?.items?.find((x) => x.topTileType === TopTileType.Reach)?.value !== undefined
+            ? numberToFormattedString(props.data?.items?.find((x) => x.topTileType === TopTileType.Reach)?.value ?? 0)
             : t(LanguageKey.notfound),
         backdropColor: "var(--color-firoze60)",
         activeDotClassName: styles.paginationdotactivefiroze,
@@ -419,7 +419,7 @@ const IngageInfo = (props: {
       {
         description: t(LanguageKey.unreadcomment),
         value: numberToFormattedString(
-          props.data?.items.find((x) => x.topTileType === TopTileType.NewCommentCount)?.value ?? 0,
+          props.data?.items?.find((x) => x.topTileType === TopTileType.NewCommentCount)?.value ?? 0,
         ),
         backdropColor: "var(--color-light-green60)",
         activeDotClassName: styles.paginationdotactivegreen,

@@ -116,10 +116,12 @@ function SettingInstance({
   const breakable = [<div id="0">{t(LanguageKey.Yes)}</div>, <div id="1">{t(LanguageKey.No)}</div>];
   const liquid = [<div id="0">{t(LanguageKey.Yes)}</div>, <div id="1">{t(LanguageKey.No)}</div>];
   const sackOptions = [<div id="0">{t(LanguageKey.Yes)}</div>, <div id="1">{t(LanguageKey.No)}</div>];
+  const insuranceOptions = [<div id="0">{t(LanguageKey.Yes)}</div>, <div id="1">{t(LanguageKey.No)}</div>];
+  const hasLimitBox = Boolean(setting.maxSize?.limitBox);
   const deliveryTypes = [
     <div id="-1">{t(LanguageKey.Pleaseselect)}</div>,
     <div id="0">{t(LanguageKey.Storeorder_bymyself)}</div>,
-    <div id="2">{t(LanguageKey.Storeorder_postparselbox)}</div>,
+    ...(hasLimitBox ? [<div id="2">{t(LanguageKey.Storeorder_postparselbox)}</div>] : []),
     <div id="1">{t(LanguageKey.Storeorder_Envelope)}</div>,
   ];
   const renderDimensions = (dimensions: any[]) =>
@@ -176,7 +178,15 @@ function SettingInstance({
       router.push("/");
     },
   });
-  const [settingInfo, setSettingInfo] = useState<IProduct_Setting>(setting);
+  const [settingInfo, setSettingInfo] = useState<IProduct_Setting>({
+    ...setting,
+    weight: setting.weight ?? 0,
+    deliveryType:
+      !hasLimitBox && setting.deliveryType === ParcelPocketDeliveryType.PostBox
+        ? ParcelPocketDeliveryType.NotSet
+        : setting.deliveryType,
+    productBox: !hasLimitBox ? null : setting.productBox,
+  });
   const [loading, setLoading] = useState<boolean>(true);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [hoverData, setHoverData] = useState({
@@ -339,11 +349,17 @@ function SettingInstance({
     setSettingInfo((prev) => ({ ...prev, isLiquid: id == 0 }));
   }
 
+  function handleIsInsurance(id: any) {
+    setSettingInfo((prev) => ({ ...prev, insurance: id == 0 }));
+  }
+
   function handleSackSelect(id: any) {
     setSettingInfo((prev) => ({
       ...prev,
       productBox: {
-        ...prev.productBox!,
+        width: prev.productBox?.width ?? 0,
+        height: prev.productBox?.height ?? 0,
+        length: prev.productBox?.length ?? 0,
         isSack: id == 0,
       },
     }));
@@ -387,8 +403,8 @@ function SettingInstance({
       ...prev,
       deliveryType: Number(id),
       productBox:
-        Number(id) === ParcelPocketDeliveryType.PostBox
-          ? { height: 0, length: 0, width: 0, weight: 0, isSack: false }
+        Number(id) === ParcelPocketDeliveryType.PostBox && hasLimitBox
+          ? { height: 0, length: 0, width: 0, isSack: false }
           : null,
       envelopeAvailableCount: Number(id) === ParcelPocketDeliveryType.PostEnvelope ? 0 : null,
       weight: Number(id) !== ParcelPocketDeliveryType.None ? 0 : prev.weight,
@@ -398,13 +414,16 @@ function SettingInstance({
   function handleChangeCustomWeight(e: ChangeEvent<HTMLInputElement>) {
     const inputValue = e.target.value;
     if (/^\d*$/.test(inputValue)) {
-      console.log("inputValue", inputValue);
       const numValue = inputValue.length > 0 ? parseInt(inputValue) : 0;
+      const fieldName = e.currentTarget.name;
       setSettingInfo((prev) => ({
         ...prev,
         productBox: {
-          ...prev.productBox!,
-          [e.currentTarget.name]: numValue,
+          width: prev.productBox?.width ?? 0,
+          height: prev.productBox?.height ?? 0,
+          length: prev.productBox?.length ?? 0,
+          isSack: prev.productBox?.isSack ?? false,
+          [fieldName]: numValue,
         },
       }));
     }
@@ -499,8 +518,10 @@ function SettingInstance({
         return deliveryTypes.findIndex((x) => x.props.id == "0");
       case ParcelPocketDeliveryType.PostEnvelope:
         return deliveryTypes.findIndex((x) => x.props.id == "1");
-      case ParcelPocketDeliveryType.PostBox:
-        return deliveryTypes.findIndex((x) => x.props.id == "2");
+      case ParcelPocketDeliveryType.PostBox: {
+        const postBoxIndex = deliveryTypes.findIndex((x) => x.props.id == "2");
+        return postBoxIndex !== -1 ? postBoxIndex : deliveryTypes.findIndex((x) => x.props.id == "-1");
+      }
     }
   }
   useEffect(() => {
@@ -606,7 +627,7 @@ function SettingInstance({
                 <div className="headerandinput" style={{ animation: "var(--fadeIn4)" }}>
                   <div className="title">{t(LanguageKey.Product_shippingSize)}</div>
 
-                  {settingInfo.deliveryType === ParcelPocketDeliveryType.PostBox && (
+                  {hasLimitBox && settingInfo.deliveryType === ParcelPocketDeliveryType.PostBox && (
                     <>
                       <div className={styles.basic}>
                         <div className={styles.customsize}>
@@ -626,6 +647,14 @@ function SettingInstance({
                               item={settingInfo.isLiquid ? 0 : 1}
                             />
                           </div>
+                        </div>
+                        <div className="headerandinput">
+                          <div className="headertext">{t(LanguageKey.Product_Insurance)}</div>
+                          <DragDrop
+                            data={insuranceOptions}
+                            handleOptionSelect={handleIsInsurance}
+                            item={settingInfo.insurance ? 0 : 1}
+                          />
                         </div>
                         <div className={styles.customsize}>
                           <div className="headerandinput">
@@ -656,7 +685,9 @@ function SettingInstance({
                               <InputBox
                                 name=""
                                 className={
-                                  settingInfo.weight && settingInfo.weight < setting.maxSize?.limitBox.weight!
+                                  settingInfo.weight &&
+                                  setting.maxSize?.limitBox &&
+                                  settingInfo.weight < setting.maxSize.limitBox.weight
                                     ? "textinputbox"
                                     : "danger"
                                 }
@@ -682,14 +713,14 @@ function SettingInstance({
                               <InputBox
                                 name="length"
                                 className={
-                                  settingInfo.productBox!.length > setting.maxSize?.limitBox.length! ||
-                                  settingInfo.productBox!.length <= 0
+                                  (settingInfo.productBox?.length ?? 0) > (setting.maxSize?.limitBox?.length ?? 0) ||
+                                  (settingInfo.productBox?.length ?? 0) <= 0
                                     ? "danger"
                                     : "textinputbox"
                                 }
                                 placeHolder="Net Price + BOX"
                                 handleInputChange={handleChangeCustomWeight}
-                                value={settingInfo.productBox!.length.toString()}
+                                value={(settingInfo.productBox?.length ?? 0).toString()}
                                 numberType={true}
                                 unit="CM"
                               />
@@ -705,14 +736,14 @@ function SettingInstance({
                               <InputBox
                                 name="width"
                                 className={
-                                  settingInfo.productBox!.width > setting.maxSize?.limitBox.width! ||
-                                  settingInfo.productBox!.width <= 0
+                                  (settingInfo.productBox?.width ?? 0) > (setting.maxSize?.limitBox?.width ?? 0) ||
+                                  (settingInfo.productBox?.width ?? 0) <= 0
                                     ? "danger"
                                     : "textinputbox"
                                 }
                                 placeHolder="Net Price + BOX"
                                 handleInputChange={handleChangeCustomWeight}
-                                value={settingInfo.productBox!.width.toString()}
+                                value={(settingInfo.productBox?.width ?? 0).toString()}
                                 numberType={true}
                                 unit="CM"
                               />
@@ -728,14 +759,14 @@ function SettingInstance({
                               <InputBox
                                 name="height"
                                 className={
-                                  settingInfo.productBox!.height > setting.maxSize?.limitBox.height! ||
-                                  settingInfo.productBox!.height <= 0
+                                  (settingInfo.productBox?.height ?? 0) > (setting.maxSize?.limitBox?.height ?? 0) ||
+                                  (settingInfo.productBox?.height ?? 0) <= 0
                                     ? "danger"
                                     : "textinputbox"
                                 }
                                 placeHolder="Net Price + BOX"
                                 handleInputChange={handleChangeCustomWeight}
-                                value={settingInfo.productBox!.height.toString()}
+                                value={(settingInfo.productBox?.height ?? 0).toString()}
                                 numberType={true}
                                 unit="CM"
                               />
@@ -778,6 +809,14 @@ function SettingInstance({
                         </div>
                       </div>
                       <div className="headerandinput">
+                        <div className="headertext">{t(LanguageKey.Product_Insurance)}</div>
+                        <DragDrop
+                          data={insuranceOptions}
+                          handleOptionSelect={handleIsInsurance}
+                          item={settingInfo.insurance ? 0 : 1}
+                        />
+                      </div>
+                      <div className="headerandinput">
                         <div className="headertext">
                           {t(LanguageKey.Product_Productweights)}
                           <Tooltip
@@ -796,7 +835,7 @@ function SettingInstance({
                             }
                             placeHolder="Net Weight "
                             handleInputChange={handleNetWeightChange}
-                            value={settingInfo.weight!.toString()}
+                            value={(settingInfo.weight ?? 0).toString()}
                             numberType={true}
                             unit={t(LanguageKey.Storeproduct_gram)}
                           />
