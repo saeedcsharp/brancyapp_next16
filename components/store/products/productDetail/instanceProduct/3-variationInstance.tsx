@@ -452,43 +452,44 @@ function IntanceVariation({
       {!loading && (
         <div className={styles.variation}>
           <div className="headerandinput">
-            <div className="headerandinput">
-              <div className="title">{t(LanguageKey.product_SetProperties)}</div>
-              <div className="explain">{t(LanguageKey.product_SetPropertiesexplain)}</div>
-            </div>
-
-            <div className={styles.addmorebtn}>
-              {productInstance.customVariation && (
-                <div className={styles.exitedproperty}>
-                  <div className="frameParent" title="ℹ️ Property">
-                    {productInstance.customVariation}
+            <div className="title">{t(LanguageKey.product_Properties)}</div>
+            {hasAnyProperty ? (
+              <div className={styles.addmorebtn}>
+                {productInstance.customVariation && (
+                  <div className={styles.exitedproperty}>
+                    <div className="frameParent" title="ℹ️ Property">
+                      {productInstance.customVariation}
+                    </div>
+                    <div className={styles.variationexplain}></div>
                   </div>
-                  <div className={styles.variationexplain}></div>
-                </div>
-              )}
-              {productInstance.isColorVariation && (
-                <div className={styles.exitedproperty}>
-                  <div className="frameParent" title="ℹ️ Property">
-                    color
+                )}
+                {productInstance.isColorVariation && (
+                  <div className={styles.exitedproperty}>
+                    <div className="frameParent" title="ℹ️ Property">
+                      {t(LanguageKey.color)}
+                    </div>
+                    <div className={styles.variationexplain}>
+                      {variation.colorCategories.map((x) => x.langValue).join(", ")}
+                    </div>
                   </div>
-                  <div className={styles.variationexplain}>
-                    {variation.colorCategories.map((x) => x.langValue + ", ")}
+                )}
+                {titleVariation.map((v) => (
+                  <div key={v.variationTitleId} className={styles.exitedproperty}>
+                    <div className="frameParent" title="ℹ️ Property">
+                      {v.langValue}
+                    </div>
+                    <div className={styles.variationexplain}>
+                      {variation.variations
+                        .find((x) => x.id === v.variationTitleId)
+                        ?.variations.map((c) => c.langValue)
+                        .join(", ")}
+                    </div>
                   </div>
-                </div>
-              )}
-              {titleVariation.map((v) => (
-                <div key={v.variationTitleId} className={styles.exitedproperty}>
-                  <div className="frameParent" title="ℹ️ Property">
-                    {v.langValue}
-                  </div>
-                  <div className={styles.variationexplain}>
-                    {variation.variations
-                      .find((x) => x.id === v.variationTitleId)!
-                      .variations.map((c) => c.langValue + ", ")}
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="explain">{t(LanguageKey.product_Nopropertyisset)}</div>
+            )}
           </div>
           {createSubProducts.map((sub, i) => (
             <div className={styles.variationparent} key={i}>

@@ -152,7 +152,7 @@
   background-color: var(--color-gray30);
 }
 .exitedproperty {
-  cursor: pointer;
+  cursor: default;
   width: 100%;
   max-width: 250px;
   height: 80px;
