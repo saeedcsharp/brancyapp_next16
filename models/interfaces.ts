@@ -4381,7 +4381,7 @@ export interface IMaxSize {
   supportEnvelope: boolean;
   maxEnvelopeWeight: number;
   supportBox: boolean;
-  limitBox: ILimitBox;
+  limitBox: ILimitBox | null;
 }
 
 interface ILimitBox {

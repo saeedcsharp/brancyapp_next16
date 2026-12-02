@@ -124,10 +124,11 @@ function Setting({
   const liquid = [<div id="0">{t(LanguageKey.Yes)}</div>, <div id="1">{t(LanguageKey.No)}</div>];
   const sackOptions = [<div id="0">{t(LanguageKey.Yes)}</div>, <div id="1">{t(LanguageKey.No)}</div>];
   const insuranceOptions = [<div id="0">{t(LanguageKey.Yes)}</div>, <div id="1">{t(LanguageKey.No)}</div>];
+  const hasLimitBox = Boolean(setting.maxSize?.limitBox);
   const deliveryTypes = [
     <div id="-1">{t(LanguageKey.Pleaseselect)}</div>,
     <div id="0">{t(LanguageKey.Storeorder_bymyself)}</div>,
-    <div id="2">{t(LanguageKey.Storeorder_postparselbox)}</div>,
+    ...(hasLimitBox ? [<div id="2">{t(LanguageKey.Storeorder_postparselbox)}</div>] : []),
     <div id="1">{t(LanguageKey.Storeorder_Envelope)}</div>,
   ];
   const renderDimensions = (dimensions: any[]) =>
@@ -197,7 +198,15 @@ function Setting({
       router.push("/");
     },
   });
-  const [settingInfo, setSettingInfo] = useState<IProduct_Setting>({ ...setting, weight: setting.weight ?? 0 });
+  const [settingInfo, setSettingInfo] = useState<IProduct_Setting>({
+    ...setting,
+    weight: setting.weight ?? 0,
+    deliveryType:
+      !hasLimitBox && setting.deliveryType === ParcelPocketDeliveryType.PostBox
+        ? ParcelPocketDeliveryType.NotSet
+        : setting.deliveryType,
+    productBox: !hasLimitBox ? null : setting.productBox,
+  });
   const [loading, setLoading] = useState<boolean>(true);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [hoverData, setHoverData] = useState({
@@ -245,7 +254,9 @@ function Setting({
     setSettingInfo((prev) => ({
       ...prev,
       productBox: {
-        ...prev.productBox!,
+        width: prev.productBox?.width ?? 0,
+        height: prev.productBox?.height ?? 0,
+        length: prev.productBox?.length ?? 0,
         isSack: id == 0,
       },
     }));
@@ -308,6 +319,10 @@ function Setting({
     setSettingInfo((prev) => ({
       ...prev,
       deliveryType: Number(id),
+      productBox:
+        Number(id) === ParcelPocketDeliveryType.PostBox && hasLimitBox
+          ? (prev.productBox ?? { height: 10, length: 15, width: 10, isSack: false })
+          : null,
     }));
   };
   // function handleChangeBoxWeight(e: ChangeEvent<HTMLInputElement>) {
@@ -329,14 +344,17 @@ function Setting({
   function handleChangeCustomWeight(e: ChangeEvent<HTMLInputElement>) {
     const inputValue = e.target.value;
     if (/^\d*$/.test(inputValue)) {
-      console.log("inputValue", inputValue);
       const numValue = inputValue.length > 0 ? parseInt(inputValue) : 0;
+      const fieldName = e.currentTarget.name;
       // Only update if value is within range
       setSettingInfo((prev) => ({
         ...prev,
         productBox: {
-          ...prev.productBox!,
-          [e.currentTarget.name]: numValue,
+          width: prev.productBox?.width ?? 0,
+          height: prev.productBox?.height ?? 0,
+          length: prev.productBox?.length ?? 0,
+          isSack: prev.productBox?.isSack ?? false,
+          [fieldName]: numValue,
         },
       }));
     }
@@ -475,8 +493,10 @@ function Setting({
         return deliveryTypes.findIndex((x) => x.props.id == "0");
       case ParcelPocketDeliveryType.PostEnvelope:
         return deliveryTypes.findIndex((x) => x.props.id == "1");
-      case ParcelPocketDeliveryType.PostBox:
-        return deliveryTypes.findIndex((x) => x.props.id == "2");
+      case ParcelPocketDeliveryType.PostBox: {
+        const postBoxIndex = deliveryTypes.findIndex((x) => x.props.id == "2");
+        return postBoxIndex !== -1 ? postBoxIndex : deliveryTypes.findIndex((x) => x.props.id == "-1");
+      }
     }
   }
   function handleEvatSelecteselect(id: any) {
@@ -750,7 +770,7 @@ function Setting({
                 <div className="headerandinput" style={{ animation: "var(--fadeIn4)" }}>
                   <div className="title">{t(LanguageKey.Product_shippingSize)}</div>
 
-                  {settingInfo.deliveryType === ParcelPocketDeliveryType.PostBox && (
+                  {hasLimitBox && settingInfo.deliveryType === ParcelPocketDeliveryType.PostBox && (
                     <>
                       <div className={styles.basic1}>
                         <div className={styles.customsize}>
@@ -810,7 +830,9 @@ function Setting({
                               <InputBox
                                 name=""
                                 className={
-                                  settingInfo.weight && settingInfo.weight < setting.maxSize?.limitBox.weight!
+                                  settingInfo.weight &&
+                                  setting.maxSize?.limitBox &&
+                                  settingInfo.weight < setting.maxSize.limitBox.weight
                                     ? "textinputbox"
                                     : "danger"
                                 }
@@ -831,14 +853,14 @@ function Setting({
                               <InputBox
                                 name="length"
                                 className={
-                                  settingInfo.productBox!.length > setting.maxSize?.limitBox.length! ||
-                                  settingInfo.productBox!.length <= 0
+                                  (settingInfo.productBox?.length ?? 0) > (setting.maxSize?.limitBox?.length ?? 0) ||
+                                  (settingInfo.productBox?.length ?? 0) <= 0
                                     ? "danger"
                                     : "textinputbox"
                                 }
                                 placeHolder="Net Price + BOX"
                                 handleInputChange={handleChangeCustomWeight}
-                                value={settingInfo.productBox!.length.toString()}
+                                value={(settingInfo.productBox?.length ?? 0).toString()}
                                 numberType={true}
                                 unit="CM"
                               />
@@ -849,14 +871,14 @@ function Setting({
                               <InputBox
                                 name="width"
                                 className={
-                                  settingInfo.productBox!.width > setting.maxSize?.limitBox.width! ||
-                                  settingInfo.productBox!.width <= 0
+                                  (settingInfo.productBox?.width ?? 0) > (setting.maxSize?.limitBox?.width ?? 0) ||
+                                  (settingInfo.productBox?.width ?? 0) <= 0
                                     ? "danger"
                                     : "textinputbox"
                                 }
                                 placeHolder="Net Price + BOX"
                                 handleInputChange={handleChangeCustomWeight}
-                                value={settingInfo.productBox!.width.toString()}
+                                value={(settingInfo.productBox?.width ?? 0).toString()}
                                 numberType={true}
                                 unit="CM"
                               />
@@ -867,14 +889,14 @@ function Setting({
                               <InputBox
                                 name="height"
                                 className={
-                                  settingInfo.productBox!.height > setting.maxSize?.limitBox.height! ||
-                                  settingInfo.productBox!.height <= 0
+                                  (settingInfo.productBox?.height ?? 0) > (setting.maxSize?.limitBox?.height ?? 0) ||
+                                  (settingInfo.productBox?.height ?? 0) <= 0
                                     ? "danger"
                                     : "textinputbox"
                                 }
                                 placeHolder="Net Price + BOX"
                                 handleInputChange={handleChangeCustomWeight}
-                                value={settingInfo.productBox!.height.toString()}
+                                value={(settingInfo.productBox?.height ?? 0).toString()}
                                 numberType={true}
                                 unit="CM"
                               />
