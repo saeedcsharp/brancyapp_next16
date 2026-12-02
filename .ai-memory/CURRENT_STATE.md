@@ -6,6 +6,34 @@ Product detail Media step supports changing the product cover from a media item 
 
 # Current State
 
+Character Sheet shows identity name, description and prompt before the subject-type accordion.
+
+Character Sheet identity name, description and prompt are always visible instead of appearing in a collapsible prompt section; saved prompt accordion state is ignored.
+
+Character Sheet reference images are now added inside Settings using the video creator's upload and preview styling; Advanced reference categories remain available and the selected model still controls accepted types and capacity.
+
+Character Sheet lists Product, Human and Animal; Object and Custom are merged into Product, which retains shared reference guidance and is sent as `CharacterType.Product`. Human remains the default, and existing Object/Custom local drafts restore as Product.
+
+The Character Sheet reset-all local draft button and its handler have been removed; draft persistence and individual reference removal are unchanged.
+
+Character Sheet accordion headers now match the AI creator settings header and folding icon while retaining section numbers, descriptions and native button accessibility.
+
+The AI creator hides its settings section, including the Character Sheet output-settings accordion, when the selected model has no visible inputs or enum options.
+
+The AI creator's media-type cards also select the matching image, video, audio, or character-sheet history filter; the history dropdown remains independently selectable.
+
+The inline button-output Edit/Delete controls are direct children of `socketwithlabel`, beside (not inside) `socketLabel`. Only the text/editor remains inside the label; event isolation is on the row, with theme-aware action focus and stable editing height.
+
+AI Flow Quick Reply, Button Group and gallery-item blocks now manage buttons directly beside their output labels with native Edit/Delete icons; duplicate body input/delete rows are removed. Edit uses the shared InputBox, Enter/blur commits and Escape cancels. Commits synchronize button data/socket labels atomically through history, deletions clean matching connections, and socket IDs remain unique after delete/add cycles. Existing text/count limits and final-button node-deletion rules are retained; body-height estimates no longer include duplicate rows. Regular outputs and parent-gallery outputs are unchanged.
+
+Inline-button validation also exposed and fixed replay-induced history-index drift: history-backed updates no longer write history inside a React functional state updater, and entry truncation/index advancement use the same rendered index. TypeScript, focused warning-only lint and 86 source-backed runtime assertions pass; actual-editor synthetic imports verify Enter/blur editing, Escape cancellation and data/socket synchronization. Native pointer/mobile/IME and saved-backend reload checks remain follow-ups.
+
+The inline button-output Edit/Delete controls are direct children of `socketwithlabel`, beside (not inside) `socketLabel`. Only the text/editor remains inside the label; event isolation is on the row, with theme-aware action focus and stable editing height.
+
+AI Flow Quick Reply, Button Group and gallery-item blocks now manage buttons directly beside their output labels with native Edit/Delete icons; duplicate body input/delete rows are removed. Edit uses the shared InputBox, Enter/blur commits and Escape cancels. Commits synchronize button data/socket labels atomically through history, deletions clean matching connections, and socket IDs remain unique after delete/add cycles. Existing text/count limits and final-button node-deletion rules are retained; body-height estimates no longer include duplicate rows. Regular outputs and parent-gallery outputs are unchanged.
+
+Inline-button validation also exposed and fixed replay-induced history-index drift: history-backed updates no longer write history inside a React functional state updater, and entry truncation/index advancement use the same rendered index. TypeScript, focused warning-only lint and 86 source-backed runtime assertions pass; actual-editor synthetic imports verify Enter/blur editing, Escape cancellation and data/socket synchronization. Native pointer/mobile/IME and saved-backend reload checks remain follow-ups.
+
 <<<<<<< HEAD
 The AI Flow editor has a `masterflow` block: input only (no output socket), a dropdown of the account's other flows (`/api/flow/GetMasterFlows`, up to 10 pages) stored in `data.masterFlowId`/`data.flowTitle`. It can only be connected from button sockets of quick reply, button group, and gallery sub blocks. Its tutorial (`New_Flow_Tutorials_masterflow_*`) is available in all eight locales.
 
@@ -29,7 +57,7 @@ Saved Flow cards on `/Ai/FlowandAgent`, including searched cards, now have a Con
 
 The AI (`SecondToggle`) saved-prompt cards expose the same Connect to a post action in both normal and searched lists, through the Not connected text or the connection tile beside existing post thumbnails. Both modes reuse `aiflow/popup/connectAutomationToPost.tsx`: AI connections save `AutoReplyPayLoadType.AI` and the selected `promptId`, clear old Flow/product/response references, preserve keyword matching, and disable follower checks. AI comment delivery only requires comment permission and Automatics/Comment partner access; existing private delivery and its confirmation settings are retained only with message permission, otherwise replies use comments with confirmation-only settings cleared. AI does not request Flow compatibility. Activation-only retry and duplicate-save protection remain shared. Connected-post thumbnails are provided by the dashboard index described above; authenticated backend verification remains pending.
 
-The local-only Character Sheet Visual Identity prototype is available at `/dev/characterSheet` from the Dev Panel button and is no longer part of the AI creator tabs. It renders `components/ai/CharacterSheet.tsx` as one page with a subject-type section, up to 14 browser-local reference images, type-specific Advanced reference slots, an Auto/Advanced attribute mode, dynamic section numbering, type-driven local prompt templates, local Undo/Redo for serializable editor state, type-specific identity attributes in Advanced mode, per-attribute lock controls with faded non-editable fields, completion/reset controls, an editable prompt with negative prompt and identity/consistency rules, and output settings. Human, Product, Object, Animal, and Custom schemas expose their restored structure, appearance, material, dimension, branding, and distinctive-feature options. Reference slot metadata and locked attributes are included in the local final prompt payload; locked attributes also carry exact-preservation and reference-image instructions. The prompt preview supports Readable and JSON modes with local copy/download actions. It performs no API requests, uploads, AI analysis, generation, publishing, or server work; safe localStorage draft persistence is limited to serializable fields and excludes reference image binaries/object URLs.
+Character Sheet is available in the AI creator and through `/dev/characterSheet`. It uses image creators, uploads reference images, and submits image-generation requests with identity metadata. Draft persistence excludes reference image binaries and object URLs; see `FEATURES/Visual Identity.md` for current behavior.
 
 > > > > > > > saeed
 > > > > > > > The AI Flow editor also has an `ai` block: input only (no output socket), with a dropdown of the account's created AI prompts loaded from `/api/ai/GetPrompts` (up to 10 pages) and the selection stored in `data.promptId`/`data.promptTitle`. It appears in the desktop toolbar, mobile menu, and tutorial modal; Live Test shows a localized `New_Flow_ai_livetest` bot message ("Your AI block is being executed here") when it reaches it and stops there. The `buttongroup` block now has its tutorial too. All new tutorial and label keys exist in all eight locales.

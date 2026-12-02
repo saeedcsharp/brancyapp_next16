@@ -545,7 +545,7 @@ export const auditRecords: AuditRecord[] = [
   {
     id: "visualIdentityPrototype",
     routes: ["/Ai/creator"],
-    sourceKinds: ["route", "component"],
+    sourceKinds: ["route", "component", "api", "enum"],
   },
   {
     id: "advertisingLifecyclePrototype",

@@ -2,18 +2,19 @@ import InputBox from "brancy/components/design/inputBox/inputBox";
 import SwitchButton from "brancy/components/design/switchButton/switchButton";
 import TextArea from "brancy/components/design/textArea/textArea";
 import { internalNotify, InternalResponseType, NotifType } from "brancy/components/notifications/notificationBox";
-import MediaCreator, { getUniqueModels, type MediaTab } from "brancy/components/ai/mediaCreator";
+import MediaCreator, { getUniqueModels } from "brancy/components/ai/mediaCreator";
 import { UploadFile } from "brancy/helper/api";
 import { CharacterType, InputType } from "brancy/models/enums";
-import { IGetImageUsageRequest, IMediaCreator } from "brancy/models/interfaces";
+import { IGetImageUsageRequest, IMediaCreator, PendingMediaType } from "brancy/models/interfaces";
 import { useSession } from "next-auth/react";
-import { ChangeEvent, Dispatch, ReactNode, SetStateAction, useEffect, useMemo, useRef, useState } from "react";
+import { ChangeEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./CharacterSheet.module.css";
+import creatorStyles from "./mediaCreator.module.css";
 
-type IdentityType = "human" | "product" | "object" | "animal" | "custom";
+type IdentityType = "human" | "product" | "animal";
 type CharacterSheetMode = "auto" | "advanced";
-type SectionKey = "type" | "references" | "prompt" | "settings";
+type SectionKey = "type" | "settings";
 
 interface ReferenceItem {
   id: string;
@@ -38,25 +39,21 @@ interface CharacterSheetProps {
   modelSelection: { creatorKey: string; modelName: string };
   onModelSelectionChange: (selection: { creatorKey: string; modelName: string }) => void;
   onOpenModelList: () => void;
-  setActiveTab?: Dispatch<SetStateAction<MediaTab>>;
+  setActiveTab?: (tab: PendingMediaType) => void;
 }
 
 const CHARACTER_SHEET_DRAFT_KEY = "character-sheet-local-draft-v2";
-const DEFAULT_OPEN_SECTIONS: SectionKey[] = ["type", "references", "prompt", "settings"];
-const SECTION_KEYS: SectionKey[] = ["type", "references", "prompt", "settings"];
+const DEFAULT_OPEN_SECTIONS: SectionKey[] = ["type", "settings"];
+const SECTION_KEYS: SectionKey[] = ["type", "settings"];
 const CHARACTER_TYPE_BY_IDENTITY: Record<IdentityType, CharacterType> = {
   human: CharacterType.Human,
   product: CharacterType.Product,
-  object: CharacterType.Object,
   animal: CharacterType.Animal,
-  custom: CharacterType.Custom,
 };
 const IDENTITY_TYPES: Array<{ id: IdentityType; label: string; description: string }> = [
-  { id: "human", label: "Human", description: "People, characters, faces, clothing, and poses" },
   { id: "product", label: "Product", description: "Products, packaging, materials, and branding" },
-  { id: "object", label: "Object", description: "Objects, shape, scale, texture, and details" },
+  { id: "human", label: "Human", description: "People, characters, faces, clothing, and poses" },
   { id: "animal", label: "Animal", description: "Animals, anatomy, fur, and markings" },
-  { id: "custom", label: "Custom", description: "Any other subject with a flexible identity" },
 ];
 const REFERENCE_SLOTS: Record<IdentityType, ReferenceSlot[]> = {
   human: [
@@ -88,17 +85,11 @@ const REFERENCE_SLOTS: Record<IdentityType, ReferenceSlot[]> = {
       label: "Product details",
       description: "Buttons, ports, seams, caps, and distinctive components.",
     },
-  ],
-  object: [
-    { id: "main-view", label: "Main view", description: "Primary view showing the complete object silhouette." },
-    { id: "all-sides", label: "All sides", description: "Side, back, top, or underside views." },
-    { id: "scale", label: "Scale reference", description: "Object beside a hand, person, table, or known object." },
-    { id: "material", label: "Material and texture", description: "Surface, texture, finish, and material details." },
     { id: "components", label: "Components", description: "Separate parts, attachments, and construction details." },
     {
       id: "distinctive-details",
       label: "Distinctive details",
-      description: "Marks, damage, patterns, or unique features.",
+      description: "Any feature that must remain recognizable.",
     },
   ],
   animal: [
@@ -109,30 +100,14 @@ const REFERENCE_SLOTS: Record<IdentityType, ReferenceSlot[]> = {
     { id: "pose", label: "Pose and movement", description: "Natural standing, sitting, or movement references." },
     { id: "accessories", label: "Accessories", description: "Collar, tags, clothing, or identification details." },
   ],
-  custom: [
-    { id: "main-view", label: "Main view", description: "Primary reference showing the complete subject." },
-    { id: "all-sides", label: "All sides", description: "Additional angles for silhouette and structure." },
-    { id: "scale", label: "Scale reference", description: "A known object or environment for size comparison." },
-    { id: "material", label: "Material and texture", description: "Surface, finish, texture, and material behavior." },
-    { id: "components", label: "Components", description: "Parts, attachments, and internal or external details." },
-    {
-      id: "distinctive-details",
-      label: "Distinctive details",
-      description: "Any feature that must remain recognizable.",
-    },
-  ],
 };
 const TYPE_PROMPTS: Record<IdentityType, string> = {
   human:
     "Create a consistent human character sheet with stable facial features, body proportions, clothing, expressions, and poses across every view.",
   product:
-    "Create a product identity sheet with accurate shape, dimensions, materials, colors, branding, and details across every view.",
-  object:
-    "Create a consistent object identity sheet with clear shape, scale, materials, texture, silhouette, and distinctive details.",
+    "Create a consistent product identity sheet with accurate shape, scale, dimensions, materials, texture, colors, components, and distinctive details across every view. Preserve branding, packaging, and user-defined identity rules where applicable.",
   animal:
     "Create a consistent animal identity sheet with stable species, anatomy, fur, markings, colors, and distinctive features across every view.",
-  custom:
-    "Create a consistent custom subject identity sheet with stable silhouette, materials, colors, components, and user-defined identity rules.",
 };
 
 function TypeIcon({ type }: { type: IdentityType }) {
@@ -160,26 +135,13 @@ function TypeIcon({ type }: { type: IdentityType }) {
         <path d="m4 7 8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10" />
       </svg>
     );
-  if (type === "object")
-    return (
-      <svg {...commonProps}>
-        <path d="M8 21h8M12 17v4M5 5.5 12 2l7 3.5v8L12 17l-7-3.5zM5 5.5l7 4 7-4M12 9.5V17" />
-      </svg>
-    );
-  if (type === "animal")
-    return (
-      <svg {...commonProps}>
-        <circle cx="12" cy="13" r="5" />
-        <circle cx="6" cy="6" r="2" />
-        <circle cx="11" cy="4" r="2" />
-        <circle cx="16" cy="5" r="2" />
-        <circle cx="19" cy="9" r="2" />
-      </svg>
-    );
   return (
     <svg {...commonProps}>
-      <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />
-      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="13" r="5" />
+      <circle cx="6" cy="6" r="2" />
+      <circle cx="11" cy="4" r="2" />
+      <circle cx="16" cy="5" r="2" />
+      <circle cx="19" cy="9" r="2" />
     </svg>
   );
 }
@@ -194,30 +156,36 @@ function AccordionSection({
   children,
 }: {
   sectionKey: SectionKey;
-  sectionNumber: string;
+  sectionNumber?: string;
   title: string;
-  description: string;
+  description?: string;
   openSections: Set<SectionKey>;
   onToggle: (key: SectionKey) => void;
   children: ReactNode;
 }) {
   const isOpen = openSections.has(sectionKey);
   return (
-    <section className={`${styles.accordionSection} ${isOpen ? styles.accordionSectionOpen : ""}`}>
-      <button
-        type="button"
-        className={styles.accordionHeader}
-        aria-expanded={isOpen}
-        onClick={() => onToggle(sectionKey)}>
-        <span className={styles.accordionIndex}>{sectionNumber}</span>
-        <span className={styles.accordionCopy}>
-          <strong>{title}</strong>
-          <small>{description}</small>
+    <section className={`headerandinput ${styles.accordionSection}`}>
+      <button type="button" className="headerparent" aria-expanded={isOpen} onClick={() => onToggle(sectionKey)}>
+        <span className="title2">
+          {sectionNumber && <span dir="ltr">{sectionNumber}</span>} {title}
         </span>
-        <span className={styles.accordionChevron} aria-hidden="true">
-          {isOpen ? "−" : "+"}
-        </span>
+        <svg
+          className={`${creatorStyles.foldingicon} ${styles.accordionIcon}`}
+          width="21"
+          height="21"
+          viewBox="0 0 22 22"
+          fill="none"
+          aria-hidden="true"
+          style={{ transform: `rotate(${isOpen ? -90 : 90}deg)` }}>
+          <path stroke="var(--text-h2)" d="M11 21a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" opacity=".5" />
+          <path
+            fill="var(--text-h1)"
+            d="M10 14.6q-.4 0-.6-.2a1 1 0 0 1 0-1l2.1-2.2.2-.4-.2-.4-2.1-2.1a1 1 0 0 1 0-1q.5-.5 1 0l2.1 2q.6.8.6 1.5 0 .8-.6 1.5l-2 2.1z"
+          />
+        </svg>
       </button>
+      {description && <small className={styles.accordionDescription}>{description}</small>}
       {isOpen && <div className={styles.accordionBody}>{children}</div>}
     </section>
   );
@@ -281,13 +249,15 @@ export default function CharacterSheet({
       const rawDraft = localStorage.getItem(CHARACTER_SHEET_DRAFT_KEY);
       if (!rawDraft) return;
       const draft = JSON.parse(rawDraft) as {
-        identityType?: IdentityType;
+        identityType?: IdentityType | "object" | "custom";
         characterSheetMode?: CharacterSheetMode;
         identityName?: string;
         description?: string;
         openSections?: SectionKey[];
       };
-      if (draft.identityType && IDENTITY_TYPES.some((option) => option.id === draft.identityType)) {
+      if (draft.identityType === "object" || draft.identityType === "custom") {
+        setIdentityType("product");
+      } else if (draft.identityType && IDENTITY_TYPES.some((option) => option.id === draft.identityType)) {
         setIdentityType(draft.identityType);
       }
       if (draft.characterSheetMode === "auto" || draft.characterSheetMode === "advanced") {
@@ -409,38 +379,80 @@ export default function CharacterSheet({
     setUploadProgress(null);
   };
 
-  const resetAllDraft = () => {
-    referenceUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-    referenceUrlsRef.current.clear();
-    setReferences([]);
-    setIdentityType("human");
-    setCharacterSheetMode("auto");
-    setIdentityName("");
-    setDescription("");
-    setOpenSections(new Set(DEFAULT_OPEN_SECTIONS));
-    localStorage.removeItem(CHARACTER_SHEET_DRAFT_KEY);
-  };
-
   const renderAddReferenceButton = (label: string, slotId?: string, slotLabel?: string) => (
-    <label className={canAddReference ? styles.fileButton : styles.fileButtonDisabled}>
-      {label}
+    <label
+      className={`${creatorStyles.uploadBox} ${styles.referenceUpload} ${!canAddReference ? styles.referenceUploadDisabled : ""}`}>
+      <img src="/icon-plus2.svg" width="40" alt="" />
+      <span className={creatorStyles.hint}>
+        ({references.length} / {maxReferences})
+      </span>
+      {isUploading && (
+        <span className={creatorStyles.uploadProgress}>
+          <span style={{ width: `${uploadProgress}%` }} />
+        </span>
+      )}
       <input
+        className={creatorStyles.visuallyHidden}
         type="file"
         accept={referenceAccept}
         multiple={maxReferences > 1}
         onChange={(event) => void handleReferenceFiles(event, slotId, slotLabel)}
         disabled={!canAddReference}
+        aria-label={slotLabel ? `${label}: ${t(slotLabel)}` : label}
       />
     </label>
   );
 
-  const headerContent = (
+  const renderReferencePreviews = (items: ReferenceItem[]) =>
+    items.map((reference) => (
+      <div
+        className={`${creatorStyles.fileItem} ${reference.fileName ? "" : "fadeDiv"}`}
+        key={reference.id}
+        title={`${t(reference.slotLabel)}: ${reference.name}`}>
+        <img className={creatorStyles.mediaPreview} src={reference.url} alt={reference.name} />
+        <button
+          type="button"
+          className={`${creatorStyles.deleteHashtag} ${styles.referenceRemove}`}
+          onClick={() => removeReference(reference)}
+          disabled={!reference.fileName}
+          aria-label={t("Remove reference")}>
+          <img src="/deleteHashtag.svg" alt="" />
+        </button>
+      </div>
+    ));
+  const renderPromptSection = (content: ReactNode) => (
+    <div className="headerandinput">
+      <label className="headerandinput">
+        <span className="headertext">{t("Identity name")}</span>
+        <InputBox
+          value={identityName}
+          handleInputChange={(event) => setIdentityName(event.target.value)}
+          placeholder={t("Example: Alex or Brancy Phone")}
+          clearable={false}
+          ariaLabel={t("Identity name")}
+          aria-required
+        />
+      </label>
+      <label className="headerandinput">
+        <span className="headertext">{t("Identity description")}</span>
+        <TextArea
+          className="textArea"
+          minRows={2}
+          maxRows={5}
+          autoResize
+          value={description}
+          placeholder={t("Describe the subject and the traits that must remain recognizable.")}
+          onChange={(event) => setDescription(event.target.value)}
+        />
+      </label>
+      {content}
+    </div>
+  );
+  const subjectTypeContent = (
     <>
       <AccordionSection
         sectionKey="type"
-        sectionNumber="01"
         title={t("Choose the subject type")}
-        description={t("Select what the character sheet represents.")}
         openSections={openSections}
         onToggle={toggleSection}>
         <div className={styles.typeGrid} role="radiogroup" aria-label={t("Identity type")}>
@@ -459,13 +471,10 @@ export default function CharacterSheet({
                 <strong>{t(option.label)}</strong>
                 <small>{t(option.description)}</small>
               </span>
-              <span className={styles.selectionMark} aria-hidden="true" />
             </button>
           ))}
         </div>
-        <p className={styles.selectionHint}>
-          {t("Selected type")}: <strong>{t(selectedType.label)}</strong>
-        </p>
+
         <div className={styles.modeControl}>
           <div className={styles.modeCopy}>
             <strong>{t("Reference mode")}</strong>
@@ -483,124 +492,52 @@ export default function CharacterSheet({
             <span>{t("Advanced")}</span>
           </div>
         </div>
-        <button
-          type="button"
-          className={styles.dangerButton}
-          onClick={() => {
-            if (window.confirm(t("Reset all local draft data?"))) resetAllDraft();
-          }}>
-          {t("Reset all local draft")}
-        </button>
-      </AccordionSection>
-      <AccordionSection
-        sectionKey="references"
-        sectionNumber="02"
-        title={t("Add reference images")}
-        description={t("The number of reference images comes from the selected model.")}
-        openSections={openSections}
-        onToggle={toggleSection}>
-        {!referenceInput ? (
-          <div className={styles.emptyReferences}>{t("The selected model does not accept reference images.")}</div>
-        ) : (
-          <>
-            {characterSheetMode === "advanced" && (
-              <div className={styles.referenceSlotGrid}>
-                {referenceSlots.map((slot) => (
-                  <article className={styles.referenceSlot} key={slot.id}>
-                    <div className={styles.referenceSlotHeader}>
-                      <div>
-                        <strong>{t(slot.label)}</strong>
-                        <small>{t(slot.description)}</small>
-                      </div>
-                      <span>{references.filter((reference) => reference.slotId === slot.id).length}</span>
-                    </div>
-                    {renderAddReferenceButton(t("Add reference"), slot.id, slot.label)}
-                  </article>
-                ))}
-              </div>
-            )}
-            <div className={styles.referenceToolbar}>
-              <span>
-                ({references.length} / {maxReferences}){isUploading ? ` ${uploadProgress}%` : ""}
-              </span>
-              {renderAddReferenceButton(t(characterSheetMode === "advanced" ? "Add other references" : "Add images"))}
-            </div>
-            {references.length > maxReferences && (
-              <p className={styles.selectionHint}>
-                {t("Only the first references are sent")}: {maxReferences}
-              </p>
-            )}
-            <div className={styles.referenceGrid}>
-              {references.map((reference) => (
-                <article className={styles.referenceCard} key={reference.id}>
-                  <div className={`${styles.referencePreview} ${reference.fileName ? "" : "fadeDiv"}`}>
-                    <img src={reference.url} alt={reference.name} />
-                    <button
-                      type="button"
-                      className={styles.removeReference}
-                      onClick={() => removeReference(reference)}
-                      disabled={!reference.fileName}
-                      aria-label={t("Remove reference")}>
-                      ×
-                    </button>
-                  </div>
-                  <span title={`${reference.slotLabel}: ${reference.name}`}>
-                    <strong>{t(reference.slotLabel)}</strong>
-                    {reference.name}
-                  </span>
-                </article>
-              ))}
-              {!references.length && (
-                <div className={styles.emptyReferences}>{t("No reference images selected yet.")}</div>
-              )}
-            </div>
-          </>
-        )}
       </AccordionSection>
     </>
   );
 
-  const renderPromptSection = (content: ReactNode) => (
-    <AccordionSection
-      sectionKey="prompt"
-      sectionNumber="03"
-      title={t("Write the prompt")}
-      description={t("Start with the prepared prompt and edit it for this identity.")}
-      openSections={openSections}
-      onToggle={toggleSection}>
-      <label className={styles.labeledControl}>
-        <span>{t("Identity name")} *</span>
-        <InputBox
-          value={identityName}
-          handleInputChange={(event) => setIdentityName(event.target.value)}
-          placeholder={t("Example: Alex or Brancy Phone")}
-          clearable={false}
-          ariaLabel={t("Identity name")}
-          aria-required
-        />
-      </label>
-      <label className={styles.labeledControl}>
-        <span>{t("Identity description")}</span>
-        <TextArea
-          className="textArea"
-          minRows={2}
-          maxRows={5}
-          autoResize
-          value={description}
-          placeholder={t("Describe the subject and the traits that must remain recognizable.")}
-          onChange={(event) => setDescription(event.target.value)}
-        />
-      </label>
-      {content}
-    </AccordionSection>
+  const referenceSettings = referenceInput && (
+    <div className="headerandinput">
+      <div className="headertext">{t("Add reference images")}</div>
+      {characterSheetMode === "advanced" && (
+        <div className={styles.referenceSlotGrid}>
+          {referenceSlots.map((slot) => (
+            <article className={styles.referenceSlot} key={slot.id}>
+              <div className={styles.referenceSlotHeader}>
+                <div>
+                  <strong>{t(slot.label)}</strong>
+                  <small>{t(slot.description)}</small>
+                </div>
+                <span>{references.filter((reference) => reference.slotId === slot.id).length}</span>
+              </div>
+              <div className={creatorStyles.fileContainer}>
+                {renderAddReferenceButton(t("Add reference"), slot.id, slot.label)}
+                {renderReferencePreviews(references.filter((reference) => reference.slotId === slot.id))}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+      <div className={creatorStyles.fileContainer}>
+        {renderAddReferenceButton(t(characterSheetMode === "advanced" ? "Add other references" : "Add images"))}
+        {renderReferencePreviews(
+          characterSheetMode === "advanced"
+            ? references.filter((reference) => !referenceSlots.some((slot) => slot.id === reference.slotId))
+            : references,
+        )}
+      </div>
+      {references.length > maxReferences && (
+        <p className={styles.selectionHint}>
+          {t("Only the first references are sent")}: {maxReferences}
+        </p>
+      )}
+    </div>
   );
 
   const renderSettingsSection = (content: ReactNode) => (
     <AccordionSection
       sectionKey="settings"
-      sectionNumber="04"
-      title={t("Configure the output")}
-      description={t("Settings come from the selected model.")}
+      title={t("sidebar_Setting")}
       openSections={openSections}
       onToggle={toggleSection}>
       {content}
@@ -619,7 +556,8 @@ export default function CharacterSheet({
       onOpenModelList={onOpenModelList}
       promptToUse={promptToUse}
       hideMediaTabs={!setActiveTab}
-      headerContent={headerContent}
+      afterPromptContent={subjectTypeContent}
+      settingsContent={referenceSettings}
       externalMediaValues={externalMediaValues}
       requestExtras={requestExtras}
       extraFieldsAreValid={identityName.trim().length > 0}

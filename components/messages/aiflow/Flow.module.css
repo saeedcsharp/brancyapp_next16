@@ -225,9 +225,78 @@
   align-items: center;
   justify-content: flex-end;
 }
-/* html[dir="rtl"] .socketwithlabel {
+html[dir="rtl"] .socketwithlabel {
   justify-content: flex-start;
-} */
+}
+
+.socketButtonRow {
+  min-height: 28px;
+  max-height: 28px;
+}
+
+.socketwithlabel .socketButtonLabel {
+  bottom: 1px;
+  right: 0;
+  min-width: 0;
+  right: -20px;
+  min-height: 30px;
+  max-height: 28px;
+  max-width: calc(100% - 98px);
+  padding: 2px var(--padding-10);
+}
+
+.socketButtonText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  max-height: 28px;
+}
+.socketButtonText > div {
+  max-height: 28px;
+  height: 28px;
+  min-height: 28px;
+}
+.socketButtonText > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.socketButtonText:has(input) {
+  width: 140px;
+  overflow: visible;
+}
+
+.socketButtonText input {
+  padding-inline: var(--padding-8);
+}
+
+.socketLabelAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: var(--padding-8);
+  border: 0;
+  border-radius: var(--br10);
+  background: transparent;
+  color: var(--text-h1);
+  transition: var(--transition2);
+  cursor: pointer;
+}
+
+.socketLabelAction:hover {
+  transition: var(--transition2);
+  background: var(--color-gray10);
+}
+
+.socketLabelAction:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
 
 /* Socket with Icon (for text, image, voice, weblink, onmessage) */
 .socketwithicon {

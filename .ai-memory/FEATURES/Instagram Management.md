@@ -48,6 +48,8 @@ Flow-to-post connection is available in the reverse direction from `/Ai/FlowandA
 
 Both Flow and AI history cards retain title-derived two-character avatars in normal lists, search results and drafts; the sample-template carousel keeps its SVG illustrations.
 
+In the visual Flow editor, Quick Reply, Button Group and gallery-item buttons are managed at their output labels rather than in duplicate input rows. The adjacent Edit icon enables direct text entry; Enter or leaving the field saves, Escape cancels, and Delete removes that button and its outgoing connection. Button limits and existing last-button behavior are unchanged (Quick Reply/Button Group remove the node when its final button is deleted; gallery items remain). Edits and deletions support Undo/Redo.
+
 The AI tab's saved prompt cards, including search results, expose the same clickable Not connected text, additional connection tile and picker. Confirmation saves the selected prompt as the post's AI auto reply and activates it, preserving keyword matching. AI connections require comment permission and Automatics/Comment access but not message permission for comment delivery; existing private delivery is preserved only with message permission, and AI never enables follower checks. The shared modal sends `promptId` rather than `masterFlowId`, skips Flow compatibility requests, and retains activation-only retry.
 
 Live media auto-replies do not expose the must-follow-page option for AI and Flow modes.

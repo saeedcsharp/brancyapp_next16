@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import Dotmenu from "brancy/components/design/dotMenu/dotMenu";
+import InputBox from "brancy/components/design/inputBox/inputBox";
 import Tooltip from "brancy/components/design/tooltip/tooltip";
 import {
   AiNode,
@@ -60,6 +61,90 @@ import styles from "./Flow.module.css";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
 import { ITotalMasterFlow } from "brancy/models/interfaces";
 // #endregion IMPORTS AND EXPORTS
+
+interface ButtonSocketLabelProps {
+  value: string;
+  placeholder: string;
+  maxLength: number;
+  onCommit: (value: string) => void;
+  onDelete: () => void;
+}
+
+const ButtonSocketLabel = ({ value, placeholder, maxLength, onCommit, onDelete }: ButtonSocketLabelProps) => {
+  const { t } = useTranslation();
+  const [isEditing, setIsEditing] = useState(false);
+  const [draft, setDraft] = useState(value);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const editButtonRef = useRef<HTMLButtonElement>(null);
+  const cancelEditRef = useRef(false);
+
+  return (
+    <>
+      <div className={`${styles.socketLabel} ${styles.socketButtonLabel}`}>
+        <div className={styles.socketButtonText}>
+          {isEditing ? (
+            <InputBox
+              ref={inputRef}
+              value={draft}
+              maxLength={maxLength}
+              clearable={false}
+              autoFocus
+              ariaLabel={placeholder}
+              placeHolder={placeholder}
+              handleInputChange={(e) => setDraft(e.target.value)}
+              handleInputonFocus={(e) => e.target.select()}
+              handleInputBlur={() => {
+                if (!cancelEditRef.current && draft !== value) onCommit(draft);
+                setIsEditing(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
+                if (e.key === "Enter" || e.key === "Escape") {
+                  e.preventDefault();
+                  cancelEditRef.current = e.key === "Escape";
+                  e.currentTarget.blur();
+                  editButtonRef.current?.focus();
+                }
+              }}
+            />
+          ) : (
+            <span dir="auto" title={value || placeholder}>
+              {value || placeholder}
+            </span>
+          )}
+        </div>
+      </div>
+      <button
+        ref={editButtonRef}
+        type="button"
+        className={styles.socketLabelAction}
+        aria-label={`${t(isEditing ? LanguageKey.save : LanguageKey.edit)} ${placeholder}`}
+        title={t(isEditing ? LanguageKey.save : LanguageKey.edit)}
+        onMouseDown={(e) => {
+          if (isEditing) e.preventDefault();
+        }}
+        onClick={() => {
+          if (isEditing) {
+            inputRef.current?.blur();
+          } else {
+            cancelEditRef.current = false;
+            setDraft(value);
+            setIsEditing(true);
+          }
+        }}>
+        <img src="/edit-1.svg" alt="" width={20} height={20} />
+      </button>
+      <button
+        type="button"
+        className={styles.socketLabelAction}
+        aria-label={`${t(LanguageKey.delete)} ${placeholder}`}
+        title={t(LanguageKey.delete)}
+        onClick={onDelete}>
+        <img src="/delete-red.svg" alt="" width={20} height={20} />
+      </button>
+    </>
+  );
+};
 
 // #region INTERFACES & TYPE DEFINITIONS
 
@@ -1193,7 +1278,7 @@ export default function Flow({
         });
         return newHistory.slice(-MAX_HISTORY);
       });
-      setHistoryIndex((prev) => Math.min(prev + 1, MAX_HISTORY - 1));
+      setHistoryIndex(Math.min(historyIndex + 1, MAX_HISTORY - 1));
     },
     [historyIndex],
   );
@@ -1223,13 +1308,12 @@ export default function Flow({
    */
   const updateStateWithHistory = useCallback(
     (updater: (prev: EditorState) => EditorState) => {
-      setEditorState((prev) => {
-        const newState = updater(prev);
-        addToHistory(newState);
-        return newState;
-      });
+      const newState = updater(editorState);
+      if (newState === editorState) return;
+      setEditorState(newState);
+      addToHistory(newState);
     },
-    [addToHistory],
+    [editorState, addToHistory],
   );
 
   // #endregion HISTORY MANAGEMENT
@@ -2935,6 +3019,69 @@ export default function Flow({
       nodes: prev.nodes.map((n) => (n.id === nodeId ? { ...n, data: { ...n.data, ...newData } } : n)),
     }));
   }, []);
+
+  const updateButtonLabel = useCallback(
+    (nodeId: string, socketId: string, value: string) => {
+      updateStateWithHistory((prev) => ({
+        ...prev,
+        nodes: prev.nodes.map((node) => {
+          if (node.id !== nodeId) return node;
+          const index = (node.buttonOutputs || []).findIndex((socket) => socket.id === socketId);
+          if (index === -1) return node;
+          const buttons: string[] = [...(node.data?.buttons || [])];
+          buttons[index] = value.slice(0, node.type === "buttongroup" ? 20 : 40);
+          return {
+            ...node,
+            data: { ...node.data, buttons },
+            buttonOutputs: (node.buttonOutputs || []).map((socket, socketIndex) =>
+              socketIndex === index
+                ? { ...socket, label: buttons[index] || `${t(LanguageKey.button)} ${index + 1}` }
+                : socket,
+            ),
+          };
+        }),
+      }));
+    },
+    [updateStateWithHistory, t],
+  );
+
+  const removeButtonOutput = useCallback(
+    (nodeId: string, socketId: string) => {
+      updateStateWithHistory((prev) => {
+        const node = prev.nodes.find((item) => item.id === nodeId);
+        const index = (node?.buttonOutputs || []).findIndex((socket) => socket.id === socketId);
+        if (!node || index === -1) return prev;
+
+        if (node.type !== "genericitem" && node.buttonOutputs?.length === 1) {
+          return {
+            ...prev,
+            nodes: prev.nodes.filter((item) => item.id !== nodeId),
+            connections: prev.connections.filter((c) => c.sourceNodeId !== nodeId && c.targetNodeId !== nodeId),
+          };
+        }
+
+        return {
+          ...prev,
+          nodes: prev.nodes.map((item) =>
+            item.id === nodeId
+              ? {
+                  ...item,
+                  buttonOutputs: (item.buttonOutputs || []).filter((socket) => socket.id !== socketId),
+                  data: {
+                    ...item.data,
+                    buttons: (item.data?.buttons || []).filter(
+                      (_: string, buttonIndex: number) => buttonIndex !== index,
+                    ),
+                  },
+                }
+              : item,
+          ),
+          connections: prev.connections.filter((c) => !(c.sourceNodeId === nodeId && c.sourceSocketId === socketId)),
+        };
+      });
+    },
+    [updateStateWithHistory],
+  );
 
   // #endregion LAYOUT & POSITIONING
 
@@ -5266,7 +5413,6 @@ export default function Flow({
                       <QuickReplyNode
                         node={node}
                         updateNodeData={updateNodeData}
-                        setEditorState={setEditorState}
                         updateStateWithHistory={updateStateWithHistory}
                       />
                     )}
@@ -5274,7 +5420,6 @@ export default function Flow({
                       <ButtonGroupNode
                         node={node}
                         updateNodeData={updateNodeData}
-                        setEditorState={setEditorState}
                         updateStateWithHistory={updateStateWithHistory}
                       />
                     )}
@@ -5424,7 +5569,15 @@ export default function Flow({
                     {(node.type === "quickreply" || node.type === "buttongroup" || node.type === "genericitem") &&
                       (node.buttonOutputs || []).map((socket, index) => {
                         return (
-                          <div key={socket.id} className={styles.socketwithlabel}>
+                          <div
+                            key={socket.id}
+                            className={`${styles.socketwithlabel} ${styles.socketButtonRow}`}
+                            onMouseDown={(e) => e.stopPropagation()}
+                            onTouchStart={(e) => e.stopPropagation()}
+                            onClick={(e) => e.stopPropagation()}
+                            onDoubleClick={(e) => e.stopPropagation()}
+                            onContextMenu={(e) => e.stopPropagation()}
+                            onKeyDown={(e) => e.stopPropagation()}>
                             <div
                               className={styles.socketOutput}
                               onMouseDown={(e) => handleSocketMouseDown(e, node.id, socket.id, "output")}
@@ -5449,7 +5602,13 @@ export default function Flow({
                                 data-socket-type="output"
                               />
                             </div>
-                            <span className={styles.socketLabel}>{socket.label}</span>
+                            <ButtonSocketLabel
+                              value={node.data?.buttons?.[index] ?? socket.label}
+                              placeholder={`${t(LanguageKey.button)} ${index + 1}`}
+                              maxLength={node.type === "buttongroup" ? 20 : 40}
+                              onCommit={(value) => updateButtonLabel(node.id, socket.id, value)}
+                              onDelete={() => removeButtonOutput(node.id, socket.id)}
+                            />
                           </div>
                         );
                       })}

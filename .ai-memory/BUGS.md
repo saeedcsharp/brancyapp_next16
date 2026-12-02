@@ -2,6 +2,9 @@
 
 ## Known Bugs
 
+AI Flow history could advance its index beyond the stored entries when initialization or state updaters were replayed, causing Undo to throw while testing inline button editing. Fixed on 2026-10-29 by computing history-backed updates outside React's functional state updater and deriving the next history index from the same rendered index used to truncate entries. Source-backed tests cover replayed initialization/updaters, atomic button edits/deletions, Undo/Redo, the 50-entry bound and redo branching.
+
+Quick Reply and gallery-item additions previously reused an existing socket ID after deleting a non-final button. Fixed on 2026-10-29 by checking retained IDs before assigning the next output ID; connections to surviving buttons retain their identities.
 The home dashboard could crash with "Cannot read properties of undefined (reading 'find')" when `GetTiles` (or other home requests) failed or returned a value without `items`, e.g. during PWA first launch before the session was fully ready. Fixed on 2026-11-30 by only storing successful responses and guarding `items.find`. Live PWA verification pending.
 
 New Direct threads created by an incoming SignalR message showed all items as owner-sent because `GetThread` returned `sentByOwner: true` for every item at that moment. Worked around on 2026-11-06 in `directInbox.tsx` by deriving `sentByOwner` from the hook sender's `UserId`; the backend `GetThread` response for freshly created threads should still be checked.

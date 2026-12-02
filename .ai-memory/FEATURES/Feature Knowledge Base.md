@@ -56,6 +56,10 @@ The existing AI prompts/visual Flows record also documents Connect to a post on 
 
 That record now describes the card dashboard, full-width editors, loaded-item search/sorting and verified connected-post thumbnails. Post connection opens directly from a saved card's Not connected text, or from the connection tile beside existing post thumbnails; card-level three-dot menus are removed. `automationTemplatesPrototype` is a separate audit-only record: its clearly labeled sample carousel cannot create an automation and must not be marketed as working templates. The structured `aiFlows` catalog record remains accurate without a schema/access change; active record counts are unchanged.
 
+The same record's English/Persian descriptions now document inline editing/deletion beside Quick Reply, Button Group and gallery-item output labels, including Enter/blur save and Escape cancel. `featureCatalog.ts` was reviewed: this refines the existing `aiFlows` component-backed workflow, with no new record, access change or count change.
+
+The audit-only `visualIdentityPrototype` record and English/Persian descriptions reflect the Product-centered merge of Object and Custom into the Character Sheet Product option; Human and Animal remain separate. Reference images are configured in Settings with the shared creator upload appearance and retain Advanced category slots.
+
 Role totals overlap because a single record can serve more than one role.
 
 ## Access Model
