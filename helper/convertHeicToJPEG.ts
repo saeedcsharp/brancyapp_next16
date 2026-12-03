@@ -13,8 +13,12 @@ export const convertHeicToJpeg = async (file: File): Promise<File> => {
       toType: "image/jpeg",
       quality: 0.8,
     });
+    const jpegBlob = Array.isArray(convertedBlob) ? convertedBlob[0] : convertedBlob;
+    const jpegName = /\.(heic|heif)$/i.test(file.name)
+      ? file.name.replace(/\.(heic|heif)$/i, ".jpg")
+      : `${file.name.replace(/\.[^/.]+$/, "") || "image"}.jpg`;
 
-    return new File([convertedBlob as Blob], file.name.replace(/\.heic$/, ".jpg"), {
+    return new File([jpegBlob], jpegName, {
       type: "image/jpeg",
       lastModified: Date.now(),
     });
@@ -25,11 +29,11 @@ export const convertHeicToJpeg = async (file: File): Promise<File> => {
 };
 
 /**
- * Checks if a file is a HEIC file by analyzing its magic number.
+ * Checks if a file is a HEIC/HEIF file by analyzing its magic number.
  */
 const checkHeicFile = async (file: File): Promise<boolean> => {
   const buffer = await file.slice(0, 12).arrayBuffer();
   const uint8Array = new Uint8Array(buffer);
   const header = new TextDecoder().decode(uint8Array);
-  return /ftyp(heic|heix|mif1|msf1)/.test(header);
+  return /ftyp(heic|heix|hevc|hevx|heim|heis|hevm|hevs|mif1|msf1)/i.test(header);
 };

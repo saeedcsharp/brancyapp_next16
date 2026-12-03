@@ -62,10 +62,11 @@ Exports are defined by source files in the module.
 - `helper/counterDownHelper.ts` calculates countdowns with separate days, hours, minutes, and seconds and formats full-day values as `Xd HH:MM:SS`.
 - `helper/api.ts` delays successful `UploadFile` results by one second before exposing their media URLs, giving the upload server time to make newly uploaded media fetchable by the browser.
 - `helper/textByteLength.ts` provides reusable UTF-8 byte counting and Unicode-safe truncation for text limits.
-- `helper/apiBaseUrl.ts` exports `resolvePublicDomain`, which maps local and legacy base domains to the public link domain for the active runtime host. It preserves paths because callers append paths after resolving the base.
+- `helper/apiBaseUrl.ts` exports `resolvePublicDomain`, which maps local and legacy base domains to the public link domain for the active runtime host. It preserves paths because callers append paths after resolving the base. Its default app domain (`baseAppUrl` for `CONFIG.app`) reads `NEXT_PUBLIC_BASE_APP_URL` (default `brancy.app`), and `redirectHostUrl()` reads `NEXT_PUBLIC_REDIRECT_HOST_URL` (falling back to `baseAppUrl` / `brancy.app`), normalizing either bare hostnames or full URLs via `getHostname`.
 - `helper/apiRouteMap.ts` maps `/api/preinstagramer/checkUserIsNew` to `PreInstagramer/CheckUserIsNew` for the landing-page first-login decision.
 - `helper/clientFetchApi.ts` redirects browser requests to `/upgrade` when either the direct backend call or `/api/user/*` proxy returns HTTP 402.
 - `helper/checkFeature.ts` exports `checkPackageFeature` for single-entitlement checks through `/api/feature/hasFeature`, plus package-detail and time-window helpers. `/page/tools` uses only `checkPackageFeature` for lottery access and does not request package details.
+- `helper/convertHeicToJPEG.ts` detects HEIC/HEIF containers case-insensitively across `heic|heix|hevc|hevx|heim|heis|hevm|hevs|mif1|msf1` magic bytes, unwraps array results from `heic2any` (multi-image HEIC), and normalizes converted filenames case-insensitively to `.jpg` with `image/jpeg`.
 
 ## Internal APIs
 
@@ -153,7 +154,8 @@ PWA, Next, browser, or backend caching applies only where configured.
 
 ## Environment Variables
 
-No module-specific env vars documented unless related files read them.
+- `NEXT_PUBLIC_BASE_APP_URL`: configures `baseAppUrl` (`CONFIG.app` endpoints) in `helper/apiBaseUrl.ts` (default `brancy.app`).
+- `NEXT_PUBLIC_REDIRECT_HOST_URL`: optionally overrides `redirectHostUrl()` in `helper/apiBaseUrl.ts` (defaults to `NEXT_PUBLIC_BASE_APP_URL`, then `brancy.app`).
 
 ## Related Files
 

@@ -17,7 +17,6 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import ImageCompressor from "compressorjs";
 import { useSession } from "next-auth/react";
 import React, { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -38,13 +37,6 @@ import { IProduct_Media, ISuggestedMedia } from "brancy/models/interfaces";
 import { MediaType } from "brancy/models/enums";
 const basePictureUrl = getClientMediaBaseUrl();
 const MAX_UPLOADS = 5;
-const SUPPORTED_IMAGE_TYPES = ["image/jpeg", "image/png"];
-const IMAGE_COMPRESSION_OPTIONS = {
-  quality: 0.95,
-  maxWidth: 700,
-  maxHeight: 700,
-  mimeType: "jpeg",
-} as const;
 
 const restrictToHorizontalAxis: Modifier = ({ transform }) => ({
   ...transform,
@@ -176,7 +168,7 @@ function SortableItem({
         {/* ✅ INFO BAR */}
         <div className={styles.thumbnailmediainfo}>
           {/* Drag disabled during upload */}
-          <div {...(!isUploading ? { ...attributes, ...listeners } : {})}>
+          <div className={styles.draghandle} {...(!isUploading ? { ...attributes, ...listeners } : {})}>
             <img
               style={{ width: "35px", opacity: isUploading ? 0.3 : 1 }}
               title="ℹ️ Drag to Move"
@@ -268,14 +260,27 @@ export default function Media({
   const compressAndUpload = useCallback(
     async (file: File) => {
       try {
-        // 1) Compress image
+        // Normalize empty MIME types (e.g. from iOS pickers) so Compressor accepts the image
+        const normalizedFile =
+          file.type.length > 0
+            ? file
+            : new File([file], file.name, { type: "image/jpeg", lastModified: file.lastModified });
+
+        // 1) Compress image as JPEG with a matching .jpg filename
         const compressedFile = await new Promise<File>((resolve, reject) => {
-          new Compressor(file!, {
+          new Compressor(normalizedFile, {
             quality: 0.95,
             maxWidth: 700,
             maxHeight: 700,
+            mimeType: "image/jpeg",
             success(result) {
-              resolve(new File([result], file!.name, { type: result.type }));
+              const baseName = normalizedFile.name.replace(/\.[^/.]+$/, "") || "image";
+              resolve(
+                new File([result], `${baseName}.jpg`, {
+                  type: "image/jpeg",
+                  lastModified: Date.now(),
+                }),
+              );
             },
             error(err) {
               reject(err);
@@ -313,6 +318,21 @@ export default function Media({
               ),
             );
           });
+
+          if (!upload.fileName) {
+            setProductMediaInfo((prev) =>
+              prev.map((x) =>
+                x.index !== selectedIndex
+                  ? x
+                  : {
+                      ...x,
+                      isUploading: false,
+                      uploadProgress: 0,
+                    },
+              ),
+            );
+            return;
+          }
 
           // Final update after upload finished
           setProductMediaInfo((prev) =>
@@ -366,6 +386,11 @@ export default function Media({
           });
         });
 
+        if (!upload.fileName) {
+          setProductMediaInfo((prev) => prev.filter((x) => !x.isUploading).map((x, i) => ({ ...x, index: i })));
+          return;
+        }
+
         // Replace temp item with real uploaded item
         setProductMediaInfo((prev) => {
           const updated = [...prev];
@@ -381,32 +406,47 @@ export default function Media({
         console.error("Image compression failed:", error);
         notify(ResponseType.Unexpected, NotifType.Error);
 
-        // Remove uploading temp item if something fails
-        setProductMediaInfo((prev) => prev.filter((x) => !x.isUploading));
+        if (selectedIndex !== null) {
+          setProductMediaInfo((prev) =>
+            prev.map((x) => (x.index !== selectedIndex ? x : { ...x, isUploading: false, uploadProgress: 0 })),
+          );
+        } else {
+          // Remove uploading temp item if something fails
+          setProductMediaInfo((prev) => prev.filter((x) => !x.isUploading).map((x, i) => ({ ...x, index: i })));
+        }
       }
     },
     [selectedIndex, session],
   );
 
-  const handleFileDrop = useCallback(
-    (file: File) => {
-      compressAndUpload(file);
-    },
-    [compressAndUpload],
-  );
-
-  const isSupportedExtension = useCallback((file: File) => {
-    return SUPPORTED_IMAGE_TYPES.includes(file.type);
+  const isSupportedImage = useCallback((file: File) => {
+    return file.type.startsWith("image/") || file.type.length === 0;
   }, []);
+
+  const processSelectedFile = useCallback(
+    async (selectedFile: File) => {
+      let file: File;
+      try {
+        file = await convertHeicToJpeg(selectedFile);
+      } catch {
+        internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+        return;
+      }
+      if (!isSupportedImage(file)) {
+        internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+        return;
+      }
+      await compressAndUpload(file);
+    },
+    [compressAndUpload, isSupportedImage],
+  );
 
   const handleImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
-    let file = await convertHeicToJpeg(e.target.files?.[0]!);
-    if (!file) return;
-    if (file && isSupportedExtension(file)) {
-      compressAndUpload(file);
-    }
+    const selectedFile = e.target.files?.[0];
     e.target.value = "";
+    if (!selectedFile) return;
+    await processSelectedFile(selectedFile);
   };
 
   const handleUploadImage = () => {
@@ -428,7 +468,7 @@ export default function Media({
     }
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>): void => {
+  const handleDrop = async (e: React.DragEvent<HTMLDivElement>): Promise<void> => {
     e.preventDefault();
     const customCount = productMediaInfo.filter((x) => !x.isDefault && !x.key && !x.fromSuggestion);
     if (customCount.length >= MAX_UPLOADS) {
@@ -436,8 +476,8 @@ export default function Media({
       return;
     }
     const droppedFile = e.dataTransfer.files?.[0];
-    if (droppedFile && isSupportedExtension(droppedFile)) {
-      handleFileDrop(droppedFile);
+    if (droppedFile) {
+      await processSelectedFile(droppedFile);
     }
   };
 
@@ -641,7 +681,7 @@ export default function Media({
             onChange={handleImageChange}
             ref={inputRef}
             type="file"
-            accept="image/png, image/jpeg"
+            accept="image/*"
             style={{ display: "none" }}
             aria-label="File input"
           />
@@ -649,7 +689,7 @@ export default function Media({
             onChange={handleImageChange}
             ref={inputRefReplace}
             type="file"
-            accept="image/png, image/jpeg"
+            accept="image/*"
             style={{ display: "none" }}
           />
           <svg width="50px" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">

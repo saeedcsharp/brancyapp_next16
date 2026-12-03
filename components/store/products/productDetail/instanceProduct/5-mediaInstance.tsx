@@ -191,6 +191,7 @@ function SortableItem({
 
         <div className={styles.thumbnailmediainfo}>
           <img
+            className={styles.draghandle}
             style={{ width: "35px", opacity: isUploading ? 0.3 : 1 }}
             title="ℹ️ Drag to Move"
             src="/draginline.svg"
@@ -301,13 +302,26 @@ export default function MediaInstance({
 
   async function compressAndUpload(file: File) {
     try {
+      // Normalize empty MIME types (e.g. from iOS pickers) so Compressor accepts the image
+      const normalizedFile =
+        file.type.length > 0
+          ? file
+          : new File([file], file.name, { type: "image/jpeg", lastModified: file.lastModified });
+
       const compressedFile = await new Promise<File>((resolve, reject) => {
-        new Compressor(file!, {
+        new Compressor(normalizedFile, {
           quality: 0.95,
           maxWidth: 700,
           maxHeight: 700,
+          mimeType: "image/jpeg",
           success(result) {
-            resolve(new File([result], file!.name, { type: result.type }));
+            const baseName = normalizedFile.name.replace(/\.[^/.]+$/, "") || "image";
+            resolve(
+              new File([result], `${baseName}.jpg`, {
+                type: "image/jpeg",
+                lastModified: Date.now(),
+              }),
+            );
           },
           error(err) {
             reject(err);
@@ -344,6 +358,21 @@ export default function MediaInstance({
           );
         });
 
+        if (!upload.fileName) {
+          setProductMediaInfo((prev) =>
+            prev.map((x) =>
+              x.index !== selectedIndex
+                ? x
+                : {
+                    ...x,
+                    isUploading: false,
+                    uploadProgress: 0,
+                  },
+            ),
+          );
+          return;
+        }
+
         setProductMediaInfo((prev) =>
           prev.map((x) =>
             x.index !== selectedIndex
@@ -363,7 +392,6 @@ export default function MediaInstance({
         );
       } else {
         // حالت افزودن عکس جدید (در ابتدای لیست)
-        let newIndex = 0; // چون در ابتدای آرایه قرار می‌گیرد
 
         // 1) آیتم موقت در حال آپلود را در ابتدا قرار بده
         const tempItem: IMediaInstanceInfo = {
@@ -399,6 +427,11 @@ export default function MediaInstance({
           });
         });
 
+        if (!upload.fileName) {
+          setProductMediaInfo((prev) => prev.filter((x) => !x.isUploading).map((x, i) => ({ ...x, index: i })));
+          return;
+        }
+
         // 3) بعد از پایان آپلود، آیتم اول را آپدیت کن
         setProductMediaInfo((prev) => {
           const newArray = prev.map((x, i) =>
@@ -420,18 +453,38 @@ export default function MediaInstance({
         });
       }
     } catch (error) {
-      // اگر هنگام آپلود خطا شد بهتر است آیتم موقت را حذف کنیم
-      setProductMediaInfo((prev) => prev.filter((x) => !x.isUploading));
+      if (selectedIndex !== null) {
+        setProductMediaInfo((prev) =>
+          prev.map((x) => (x.index !== selectedIndex ? x : { ...x, isUploading: false, uploadProgress: 0 })),
+        );
+      } else {
+        // اگر هنگام آپلود خطا شد بهتر است آیتم موقت را حذف کنیم
+        setProductMediaInfo((prev) => prev.filter((x) => !x.isUploading).map((x, i) => ({ ...x, index: i })));
+      }
     }
   }
+
+  const processSelectedFile = async (selectedFile: File) => {
+    let file: File;
+    try {
+      file = await convertHeicToJpeg(selectedFile);
+    } catch {
+      internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+      return;
+    }
+    if (file.type.startsWith("image/") || file.type.length === 0) {
+      await compressAndUpload(file);
+    } else {
+      internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+    }
+  };
+
   const handleImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
-    let file = await convertHeicToJpeg(e.target.files?.[0]!);
-    if (!file) return;
-    if (file.type.startsWith("image/")) {
-      compressAndUpload(file);
-    }
+    const selectedFile = e.target.files?.[0];
     e.target.value = "";
+    if (!selectedFile) return;
+    await processSelectedFile(selectedFile);
   };
 
   const handleUploadImage = () => {
@@ -467,7 +520,7 @@ export default function MediaInstance({
     setSelectedSuggestions((prev) => prev.filter((x) => x.key !== key));
   }
 
-  const handleDrop = (e: React.DragEvent) => {
+  const handleDrop = async (e: React.DragEvent) => {
     e.preventDefault();
     const customCount = productMediaInfo.filter((x) => x.customMedia);
     const uploadMedia = productMediaInfo.filter((x) => x.uploadMedia);
@@ -477,8 +530,8 @@ export default function MediaInstance({
     }
     const droppedFiles: File[] = Array.from(e.dataTransfer.files);
     const file = droppedFiles[0];
-    if (file && file.type === "image/jpeg") {
-      compressAndUpload(file);
+    if (file) {
+      await processSelectedFile(file);
     }
   };
 
@@ -683,20 +736,20 @@ export default function MediaInstance({
           </div>
         )}
 
-        <input onChange={handleImageChange} ref={inputRefReplace} type="file" style={{ display: "none" }} />
+        <input
+          onChange={handleImageChange}
+          ref={inputRefReplace}
+          type="file"
+          accept="image/*"
+          style={{ display: "none" }}
+        />
         <div
           className={styles.uploadmedia}
           onDrop={handleDrop}
           onDragOver={handleDragOver}
           onClick={handleUploadImage}
           title="ℹ️ upload media">
-          <input
-            onChange={handleImageChange}
-            ref={inputRef}
-            type="file"
-            accept="image/jpeg"
-            style={{ display: "none" }}
-          />
+          <input onChange={handleImageChange} ref={inputRef} type="file" accept="image/*" style={{ display: "none" }} />
           <svg width="50px" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
             <path
               d="M8 .5h24A7.5 7.5 0 0 1 39.5 8v24a7.5 7.5 0 0 1-7.5 7.5H8A7.5 7.5 0 0 1 .5 32V8A7.5 7.5 0 0 1 8 .5Z"

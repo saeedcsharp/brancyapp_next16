@@ -14,6 +14,8 @@
 - `web.config`: IIS/iisnode rewrite to `server.js`.
 - `.env`: local environment file, values intentionally undocumented.
   - `IRAN_EXTRA_COUNTRY_CODES` (server-only, runtime): comma-separated country codes treated like `IR` by `app/redirectInterface/page.tsx` (e.g. `AZ`). Empty/unset means only `IR`.
+  - `NEXT_PUBLIC_BASE_APP_URL` (client/build-time): default/international app domain hostname used by `helper/apiBaseUrl.ts` for `CONFIG.app` endpoints (defaults to `brancy.app`; protocol/trailing slashes are normalized via `getHostname`).
+  - `NEXT_PUBLIC_REDIRECT_HOST_URL` (client/build-time, optional): redirect host domain returned by `redirectHostUrl()` in `helper/apiBaseUrl.ts` (defaults to `NEXT_PUBLIC_BASE_APP_URL`, then `brancy.app`).
 - `.vscode/mcp.json`: team-shared, documentation-only Patran Swagger MCP configuration.
 
 ## Modification Guidelines

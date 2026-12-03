@@ -4,18 +4,23 @@
   position: relative;
   display: flex;
   width: 100%;
+  min-width: 0;
   height: 100%;
   padding: var(--paddingboxmobile);
   gap: var(--gap-20);
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
+  overflow-x: hidden;
   overflow-y: auto;
   animation: var(--top08);
   background-color: var(--color-white);
   border-radius: var(--br20);
   transition: var(--transition3);
-  touch-action: pan-y; /* Allow vertical scrolling */
+}
+.Media > div {
+  max-width: 100%;
+  min-width: 0;
 }
 @media (max-width: 768px) {
   .Media {
@@ -25,8 +30,8 @@
 
 .test {
   display: flex;
+  flex-shrink: 0;
   white-space: nowrap;
-  touch-action: none;
 }
 .test > div {
   top: 0px !important;
@@ -36,12 +41,15 @@
 
 .medialist {
   width: 100%;
-  max-width: 1460px;
+  max-width: min(100%, 1460px);
+  min-width: 0;
   display: flex;
   overflow-x: auto;
   overflow-y: hidden;
   position: relative;
-  touch-action: pan-x; /* Allow horizontal scrolling */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
 }
 @media (max-width: 1460px) {
   .thumbnailmediapicture,
@@ -90,16 +98,15 @@
   width: 100%;
   display: flex;
   flex-direction: row;
-  touch-action: none;
 }
 .thumbnailmedia {
   position: relative;
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   gap: var(--gap-10);
   padding: var(--padding-10);
   height: max-content;
-  touch-action: none;
 }
 .thumbnailmedia:hover .thumbnailmediapicture {
   box-shadow: 0px 0px 0px 4px var(--color-gray30);
@@ -113,7 +120,6 @@
   border: 3px solid transparent;
   transition: var(--transition3);
   aspect-ratio: 1/1;
-  touch-action: none;
 }
 .thumbnailmediainfo {
   position: relative;
@@ -123,6 +129,17 @@
   gap: var(--gap-10);
   justify-content: left;
   align-items: center;
+}
+.draghandle {
+  display: flex;
+  align-items: center;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.draghandle:active {
+  cursor: grabbing;
 }
 .pictureorder {
   border: 1px solid var(--color-gray30);
@@ -139,7 +156,6 @@
   justify-content: center;
   cursor: pointer;
   transition: var(--transition2);
-  touch-action: none;
 }
 .pictureorder:hover {
   border: 1px solid var(--color-gray);
@@ -162,7 +178,6 @@
   justify-content: center;
   cursor: pointer;
   transition: var(--transition2);
-  touch-action: none;
 }
 
 .thumbnailmediasetting,
@@ -181,7 +196,6 @@
   align-content: space-between;
   justify-content: space-between;
   flex-direction: column;
-  touch-action: none;
 }
 
 .thumbnailicon {
@@ -191,7 +205,6 @@
   background-color: var(--color-black80);
   backdrop-filter: blur(5px);
   border-radius: var(--br10);
-  touch-action: none;
 }
 .thumbnailiconstg {
   padding: var(--padding-8);
@@ -203,7 +216,6 @@
   border: 1px solid transparent;
   transition: var(--transition2);
   cursor: pointer;
-  touch-action: none;
 }
 .thumbnailiconstg:hover {
   border: 1px solid var(--color-gray);
@@ -278,7 +290,6 @@
   transition: var(--transition3);
   cursor: pointer;
   gap: var(--gap-10);
-  touch-action: none;
 }
 .uploadmedia:hover {
   background-color: var(--color-gray10);
@@ -373,17 +384,21 @@
 /* ___suggstion___ */
 .suggestedmedia {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
   border-radius: var(--br20);
   background-color: var(--color-gray10);
   transition: var(--transition3);
   overflow-x: auto;
+  overflow-y: hidden;
   justify-content: flex-start;
   cursor: pointer;
-  touch-action: pan-x; /* Allow horizontal scrolling */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
 }
 .uploadmedianew {
   width: 100%;
@@ -403,7 +418,6 @@
   transition: var(--transition3);
   cursor: pointer;
   gap: var(--gap-10);
-  touch-action: none;
 }
 .uploadmedianew:hover {
   background-color: var(--color-gray10);
@@ -433,11 +447,11 @@
 .thumbnailmediasuggested {
   position: relative;
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   gap: var(--gap-10);
   padding: var(--padding-10);
   height: max-content;
-  touch-action: none;
 }
 .thumbnailmediasuggested:hover .thumbnailmediapicture {
   box-shadow: 0px 0px 0px 4px var(--color-gray30);

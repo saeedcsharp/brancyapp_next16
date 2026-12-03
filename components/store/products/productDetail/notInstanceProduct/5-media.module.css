@@ -4,18 +4,24 @@
   position: relative;
   display: flex;
   width: 100%;
+  min-width: 0;
   height: 100%;
   padding: var(--paddingboxmobile);
   gap: var(--gap-20);
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
+  overflow-x: hidden;
   overflow-y: auto;
   animation: var(--top08);
   background-color: var(--color-white);
   border-radius: var(--br20);
   transition: var(--transition3);
-  touch-action: pan-y; /* Allow vertical scrolling */
+}
+
+.Media > div {
+  max-width: 100%;
+  min-width: 0;
 }
 
 @media (max-width: 768px) {
@@ -26,8 +32,8 @@
 
 .test {
   display: flex;
+  flex-shrink: 0;
   white-space: nowrap;
-  touch-action: none;
 }
 
 .test > div {
@@ -38,11 +44,15 @@
 
 .medialist {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   overflow-x: auto;
   overflow-y: hidden;
   position: relative;
-  touch-action: pan-x; /* Allow horizontal scrolling */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
 }
 
 @media (max-width: 1460px) {
@@ -97,18 +107,17 @@
   width: 100%;
   display: flex;
   flex-direction: row;
-  touch-action: none;
 }
 
 .thumbnailmedia {
   position: relative;
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   gap: var(--gap-10);
   padding: var(--padding-10);
   height: max-content;
   animation: slide-in-blurred-left 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
-  touch-action: none;
 }
 
 html[dir="rtl"] .thumbnailmedia {
@@ -148,11 +157,11 @@ html[dir="rtl"] .thumbnailmedia {
 .thumbnailmediasuggested {
   position: relative;
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   gap: var(--gap-10);
   padding: var(--padding-10);
   height: max-content;
-  touch-action: none;
 }
 
 .thumbnailmediasuggested:hover .thumbnailmediapicture {
@@ -168,7 +177,6 @@ html[dir="rtl"] .thumbnailmedia {
   border: 3px solid transparent;
   transition: var(--transition3);
   aspect-ratio: 1/1;
-  touch-action: none;
 }
 
 .thumbnailmediainfo {
@@ -179,6 +187,19 @@ html[dir="rtl"] .thumbnailmedia {
   gap: var(--gap-10);
   justify-content: left;
   align-items: center;
+}
+
+.draghandle {
+  display: flex;
+  align-items: center;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.draghandle:active {
+  cursor: grabbing;
 }
 
 .pictureorder {
@@ -196,7 +217,6 @@ html[dir="rtl"] .thumbnailmedia {
   justify-content: center;
   cursor: pointer;
   transition: var(--transition2);
-  touch-action: none;
 }
 
 .pictureorder:hover {
@@ -222,7 +242,6 @@ html[dir="rtl"] .thumbnailmedia {
   justify-content: center;
   cursor: pointer;
   transition: var(--transition2);
-  touch-action: none;
 }
 
 .thumbnailmediasetting,
@@ -239,7 +258,6 @@ html[dir="rtl"] .thumbnailmedia {
   align-content: space-between;
   justify-content: space-between;
   flex-direction: column;
-  touch-action: none;
 }
 
 .thumbnailicon {
@@ -249,7 +267,6 @@ html[dir="rtl"] .thumbnailmedia {
   background-color: var(--color-black80);
   backdrop-filter: blur(5px);
   border-radius: var(--br10);
-  touch-action: none;
 }
 
 .thumbnailiconstg {
@@ -262,7 +279,6 @@ html[dir="rtl"] .thumbnailmedia {
   border: 1px solid transparent;
   transition: var(--transition2);
   cursor: pointer;
-  touch-action: none;
 }
 
 .thumbnailiconstg:hover {
@@ -333,7 +349,6 @@ html[dir="rtl"] .thumbnailmedia {
   transition: var(--transition3);
   cursor: pointer;
   gap: var(--gap-10);
-  touch-action: none;
 }
 
 .uploadmedia:hover {
@@ -432,17 +447,21 @@ html[dir="rtl"] .thumbnailmedia {
 /* ___suggstion___ */
 .suggestedmedia {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
   border-radius: var(--br20);
   background-color: var(--color-gray10);
   transition: var(--transition3);
   overflow-x: auto;
+  overflow-y: hidden;
   justify-content: flex-start;
   cursor: pointer;
-  touch-action: pan-x; /* Allow horizontal scrolling */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
 }
 
 .uploadmedianew {
@@ -463,7 +482,6 @@ html[dir="rtl"] .thumbnailmedia {
   transition: var(--transition3);
   cursor: pointer;
   gap: var(--gap-10);
-  touch-action: none;
 }
 
 .uploadmedianew:hover {
