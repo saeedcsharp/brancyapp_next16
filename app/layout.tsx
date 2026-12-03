@@ -78,6 +78,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="theme-color" content="#edf4ff" />
         <link rel="apple-touch-icon" href="/icons/icon-152x152.png" />
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/api/runtime-config" />
       </head>
       <body>
         <LocalBusinessJsonLd />

@@ -62,7 +62,7 @@ Exports are defined by source files in the module.
 - `helper/counterDownHelper.ts` calculates countdowns with separate days, hours, minutes, and seconds and formats full-day values as `Xd HH:MM:SS`.
 - `helper/api.ts` delays successful `UploadFile` results by one second before exposing their media URLs, giving the upload server time to make newly uploaded media fetchable by the browser.
 - `helper/textByteLength.ts` provides reusable UTF-8 byte counting and Unicode-safe truncation for text limits.
-- `helper/apiBaseUrl.ts` exports `resolvePublicDomain`, which maps local and legacy base domains to the public link domain for the active runtime host. It preserves paths because callers append paths after resolving the base. Its default app domain (`baseAppUrl` for `CONFIG.app`) reads `NEXT_PUBLIC_BASE_APP_URL` (default `brancy.app`), and `redirectHostUrl()` reads `NEXT_PUBLIC_REDIRECT_HOST_URL` (falling back to `baseAppUrl` / `brancy.app`), normalizing either bare hostnames or full URLs via `getHostname`.
+- `helper/apiBaseUrl.ts` exports `resolvePublicDomain`, which maps local and legacy base domains to the public link domain for the active runtime host. It preserves paths because callers append paths after resolving the base. It also exports `getAppDomain()` and `redirectHostUrl()`, which resolve the runtime `APP_DOMAIN` environment variable (injected into `window.__APP_CONFIG__` on the client by `app/api/runtime-config/route.ts` and loaded synchronously via `<script src="/api/runtime-config" />` in `app/layout.tsx`, or read directly from `process.env.APP_DOMAIN` on the server), falling back to `NEXT_PUBLIC_BASE_APP_URL` and then `brancy.app` (normalized via `getHostname`). Both `getClientConfig()` (for non-IR/non-localhost hosts) and `redirectHostUrl()` use `getAppDomain()`.
 - `helper/apiRouteMap.ts` maps `/api/preinstagramer/checkUserIsNew` to `PreInstagramer/CheckUserIsNew` for the landing-page first-login decision.
 - `helper/clientFetchApi.ts` redirects browser requests to `/upgrade` when either the direct backend call or `/api/user/*` proxy returns HTTP 402.
 - `helper/checkFeature.ts` exports `checkPackageFeature` for single-entitlement checks through `/api/feature/hasFeature`, plus package-detail and time-window helpers. `/page/tools` uses only `checkPackageFeature` for lottery access and does not request package details.
@@ -154,8 +154,8 @@ PWA, Next, browser, or backend caching applies only where configured.
 
 ## Environment Variables
 
-- `NEXT_PUBLIC_BASE_APP_URL`: configures `baseAppUrl` (`CONFIG.app` endpoints) in `helper/apiBaseUrl.ts` (default `brancy.app`).
-- `NEXT_PUBLIC_REDIRECT_HOST_URL`: optionally overrides `redirectHostUrl()` in `helper/apiBaseUrl.ts` (defaults to `NEXT_PUBLIC_BASE_APP_URL`, then `brancy.app`).
+- `APP_DOMAIN`: runtime environment variable (set per deployment in `docker-compose.yml` without rebuilding) configuring the default app domain for `helper/apiBaseUrl.ts` client endpoints and `redirectHostUrl()` (served to the browser via `GET /api/runtime-config`; defaults to `NEXT_PUBLIC_BASE_APP_URL`, then `brancy.app`).
+- `NEXT_PUBLIC_BASE_APP_URL`: optional build-time fallback for `APP_DOMAIN` in `helper/apiBaseUrl.ts`.
 
 ## Related Files
 

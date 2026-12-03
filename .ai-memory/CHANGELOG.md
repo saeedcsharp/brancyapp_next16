@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 
+- 2026-12-03: Replaced build-time `baseAppUrl`/`redirectHostUrl()` config with runtime `APP_DOMAIN` env var support (`helper/apiBaseUrl.ts`, `app/api/runtime-config/route.ts`, `app/layout.tsx`) so a single Docker image can run on different domains (e.g. `brancy.app`, `patran.ir`) via `docker-compose.yml` `environment` without rebuilding.
 - 2026-12-03: Fixed MyLink banner overlay misalignment when all bio-link features are disabled (`components/market/myLink/banner.module.css`): changed `.banner` from `height: 100%; min-height: 400px; max-height: 500px` to `height: 400px; flex-shrink: 0` (`height: auto; max-height: 400px` on `<= 768px`) so it matches the `400px`-capped banner image and never stretches overlays outside the image.
 - 2026-12-03: Removed the permanent Home (`FeatureType.FeaturesBox`) item from the MyLink menubar in `legacy-pages/market/mylink.tsx`; `Menubar` now renders only when at least one active feature exists and initializes on the first active feature.
 - 2026-12-03: Fixed MyLink (`legacy-pages/market/mylink.tsx`) still rendering the Products section and menubar item when Products is disabled in Market Properties (`features.tsx`): `handleFeatureInfo` now checks `mediaLink.products && mediaLink.products.isActive` instead of only `mediaLink.products`.

@@ -13,9 +13,9 @@
 - `Dockerfile`: multi-stage Node 24 Alpine standalone build.
 - `web.config`: IIS/iisnode rewrite to `server.js`.
 - `.env`: local environment file, values intentionally undocumented.
+  - `APP_DOMAIN` (runtime, server + client via `/api/runtime-config`): app domain hostname used by `helper/apiBaseUrl.ts` for non-IR/non-localhost client endpoints (`api`, `ilink`, `uupload`, `minisocket`, `socket`) and `redirectHostUrl()` (e.g. `brancy.app` or `patran.ir`; defaults to `NEXT_PUBLIC_BASE_APP_URL`, then `brancy.app`; protocol/trailing slashes normalized via `getHostname`). Can be set per server in `docker-compose.yml` without rebuilding the Docker image.
   - `IRAN_EXTRA_COUNTRY_CODES` (server-only, runtime): comma-separated country codes treated like `IR` by `app/redirectInterface/page.tsx` (e.g. `AZ`). Empty/unset means only `IR`.
-  - `NEXT_PUBLIC_BASE_APP_URL` (client/build-time): default/international app domain hostname used by `helper/apiBaseUrl.ts` for `CONFIG.app` endpoints (defaults to `brancy.app`; protocol/trailing slashes are normalized via `getHostname`).
-  - `NEXT_PUBLIC_REDIRECT_HOST_URL` (client/build-time, optional): redirect host domain returned by `redirectHostUrl()` in `helper/apiBaseUrl.ts` (defaults to `NEXT_PUBLIC_BASE_APP_URL`, then `brancy.app`).
+  - `NEXT_PUBLIC_BASE_APP_URL` (client/build-time, optional fallback): build-time fallback for `APP_DOMAIN` in `helper/apiBaseUrl.ts` when `APP_DOMAIN` is not set at runtime.
 - `.vscode/mcp.json`: team-shared, documentation-only Patran Swagger MCP configuration.
 
 ## Modification Guidelines

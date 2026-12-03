@@ -2,35 +2,33 @@
 // ✏️  ONLY EDIT THIS SECTION — everything else updates automatically
 // =============================================================================
 const baseIRUrl = "brancy.ir";
-const baseAppUrl = "brancy.app";
+const DEFAULT_APP_URL = "brancy.app";
 const baseLocalUrl = "patran.ir";
+
+declare global {
+  interface Window {
+    __APP_CONFIG__?: {
+      appDomain?: string;
+    };
+  }
+}
+
+function buildEndpoints(domain: string) {
+  return {
+    api: `https://api.${domain}/`,
+    media: `https://ilink.${domain}/`,
+    upload: `https://uupload.${domain}/file`,
+    socket: `https://minisocket.${domain}`,
+    graph: `https://socket.${domain}`,
+  };
+}
+
 const CONFIG = {
   // ── brancy.ir (داخل ایران) ───────────────────────────────────────────────
-  ir: {
-    api: `https://api.${baseIRUrl}/`,
-    media: `https://ilink.${baseIRUrl}/`,
-    upload: `https://uupload.${baseIRUrl}/file`,
-    socket: `https://minisocket.${baseIRUrl}`,
-    graph: `https://socket.${baseIRUrl}`,
-  },
-
-  // ── brancy.app (پیش‌فرض / خارج از ایران) ────────────────────────────────
-  app: {
-    api: `https://api.${baseAppUrl}/`,
-    media: `https://ilink.${baseAppUrl}/`,
-    upload: `https://uupload.${baseAppUrl}/file`,
-    socket: `https://minisocket.${baseAppUrl}`,
-    graph: `https://socket.${baseAppUrl}`,
-  },
+  ir: buildEndpoints(baseIRUrl),
 
   // ── patran.ir (localhost / محیط توسعه) ───────────────────────────────────
-  local: {
-    api: `https://api.${baseLocalUrl}/`,
-    media: `https://ilink.${baseLocalUrl}/`,
-    upload: `https://uupload.${baseLocalUrl}/file`,
-    socket: `https://minisocket.${baseLocalUrl}`,
-    graph: `https://socket.${baseLocalUrl}`,
-  },
+  local: buildEndpoints(baseLocalUrl),
 };
 
 // =============================================================================
@@ -56,6 +54,20 @@ function getHostname(value: string): string {
   } catch {
     return normalized.split("/")[0].split(":")[0];
   }
+}
+
+/**
+ * Resolves the runtime app domain (e.g. "brancy.app" or "patran.ir").
+ * Reads `APP_DOMAIN` at runtime (injected into `window.__APP_CONFIG__` on the
+ * client via `/api/runtime-config`, or read directly from `process.env` on the
+ * server), falling back to `NEXT_PUBLIC_BASE_APP_URL` and then `brancy.app`.
+ */
+export function getAppDomain(): string {
+  const raw =
+    typeof window !== "undefined"
+      ? (window.__APP_CONFIG__?.appDomain ?? process.env.NEXT_PUBLIC_BASE_APP_URL)
+      : (process.env.APP_DOMAIN ?? process.env.NEXT_PUBLIC_BASE_APP_URL);
+  return getHostname(raw ?? "") || DEFAULT_APP_URL;
 }
 
 /** Resolves a link base to the public domain for the current runtime environment. */
@@ -101,7 +113,7 @@ function clientIsLocal(): boolean {
 function getClientConfig() {
   if (clientIsLocal()) return CONFIG.local;
   if (clientIsIr()) return CONFIG.ir;
-  return CONFIG.app;
+  return buildEndpoints(getAppDomain());
 }
 
 /** Direct browser → backend API base URL. */
@@ -137,6 +149,7 @@ export function getClientGraphBaseUrl(): string {
 export function supportsDirectCalls(): boolean {
   return clientIsIr() || clientIsLocal();
 }
-export function redirectHostUrl() {
-  return "brancy.app";
+
+export function redirectHostUrl(): string {
+  return getAppDomain();
 }
