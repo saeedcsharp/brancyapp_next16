@@ -2,8 +2,7 @@
 // ✏️  ONLY EDIT THIS SECTION — everything else updates automatically
 // =============================================================================
 const baseIRUrl = "brancy.ir";
-const baseAppUrl = resolveConfiguredHost(process.env.NEXT_PUBLIC_BASE_APP_URL, "brancy.app");
-const baseRedirectHostUrl = resolveConfiguredHost(process.env.NEXT_PUBLIC_REDIRECT_HOST_URL, baseAppUrl);
+const baseAppUrl = "patran.ir";
 const baseLocalUrl = "patran.ir";
 const CONFIG = {
   // ── brancy.ir (داخل ایران) ───────────────────────────────────────────────
@@ -57,10 +56,6 @@ function getHostname(value: string): string {
   } catch {
     return normalized.split("/")[0].split(":")[0];
   }
-}
-
-function resolveConfiguredHost(value: string | undefined, fallback: string): string {
-  return getHostname(value ?? "") || fallback;
 }
 
 /** Resolves a link base to the public domain for the current runtime environment. */
@@ -142,6 +137,6 @@ export function getClientGraphBaseUrl(): string {
 export function supportsDirectCalls(): boolean {
   return clientIsIr() || clientIsLocal();
 }
-export function redirectHostUrl(): string {
-  return baseRedirectHostUrl;
+export function redirectHostUrl() {
+  return "patran.ir";
 }
