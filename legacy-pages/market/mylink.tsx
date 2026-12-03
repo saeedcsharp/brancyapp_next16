@@ -88,7 +88,7 @@ function handleFeatureInfo(mediaLink: IMyLink) {
       isActive: mediaLink.onlineStreaming.isActive,
     });
   }
-  if (mediaLink.products) {
+  if (mediaLink.products && mediaLink.products.isActive) {
     featureArray.push({
       orderId: mediaLink.products.orderId,
       title: mediaLink.products.title,
@@ -391,15 +391,7 @@ const MyLink = () => {
 
   const featurInfos = useMemo(() => {
     if (!myLink) return [];
-    return [
-      {
-        orderId: -1,
-        title: "home",
-        featureType: FeatureType.FeaturesBox,
-        isActive: true,
-      },
-      ...handleFeatureInfo(myLink.data),
-    ];
+    return handleFeatureInfo(myLink.data);
   }, [myLink]);
 
   const handleShowTerms = useCallback(() => setActiveModal("terms"), []);
@@ -426,7 +418,7 @@ const MyLink = () => {
         {/* head for SEO */}
         <main className={styles.pincontainer}>
           <Banner data={myLink.bannerInfo} />
-          {myLink && <Menubar data={featurInfos} featureType={FeatureType.FeaturesBox} />}
+          {myLink && featurInfos.length > 0 && <Menubar data={featurInfos} featureType={featurInfos[0].featureType} />}
           {myLink.data.orderItems.isActiveFeatureBox && (
             <FeatureBox
               data={myLink.featureBox}

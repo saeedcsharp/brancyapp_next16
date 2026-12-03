@@ -184,7 +184,9 @@ Shortcut expiration values are Unix timestamps in seconds. `CountdownTimerForLin
 
 `components/market/myLink/menubar.tsx` keeps feature navigation in free horizontal mode. The intersection observer uses a stable viewport anchor and the rendered feature list to update the active menu item during manual page scrolling and smooth feature navigation; the active button is then centered inside the menubar. Reduced-motion users receive an instant reposition instead of smooth scrolling.
 
-The MyLink page prepends a permanent Home menu item for `FeatureType.FeaturesBox` and initializes the menubar on that item. `ContactAndMap` does not autofocus a contact link during mount, so rendering the section cannot pull the browser viewport away from the top FeatureBox section.
+The MyLink menubar lists only active features returned by `handleFeatureInfo` (no permanent Home/`FeatureType.FeaturesBox` item), initializes on the first active feature, and is omitted when no features are active. `ContactAndMap` does not autofocus a contact link during mount, so rendering the section cannot pull the browser viewport away from the top of the page.
+
+`components/market/myLink/banner.module.css` fixes `.banner` to `height: 400px; flex-shrink: 0;` on desktop (`height: auto; max-height: 400px;` below 768px) instead of `height: 100%; max-height: 500px;`, keeping the banner overlays (play/pause, pagination, and profile info) aligned with the `400px`-capped banner image even when all bio-link features are disabled.
 
 ## Domain Manager
 
