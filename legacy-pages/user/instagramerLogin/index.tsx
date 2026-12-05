@@ -1,5 +1,5 @@
 import { getClientMediaBaseUrl } from "brancy/helper/apiBaseUrl";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { createPortal } from "react-dom";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
@@ -20,6 +20,7 @@ import { LanguageKey } from "brancy/i18n";
 import { MethodType } from "brancy/helper/api";
 import styles from "./instagramerLogin.module.css";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
+import { performClientSignOut } from "brancy/helper/clientSignOut";
 import { InstagramerAccountInfo, SendCodeResult } from "brancy/models/interfaces";
 
 const baseMediaUrl = getClientMediaBaseUrl();
@@ -227,14 +228,9 @@ export default function InstaLogin(props: { removeMask: () => void }) {
   );
 
   const handleSignOut = useCallback(async () => {
-    try {
-      // await sendSessionId();
-    } catch (error) {}
-
-    await signOut({ redirect: false });
     props.removeMask();
-    router.replace("/");
-  }, [props, router]);
+    await performClientSignOut("/");
+  }, [props]);
 
   const handleSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {

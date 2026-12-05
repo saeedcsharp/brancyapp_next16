@@ -1,9 +1,10 @@
 "use client";
 import { getClientMediaBaseUrl } from "brancy/helper/apiBaseUrl";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { MouseEvent, use, useEffect, useRef, useState } from "react";
 import { InstaInfoContext } from "brancy/context/instaInfoContext";
+import { performClientSignOut } from "brancy/helper/clientSignOut";
 import { LoginStatus, packageStatus } from "brancy/helper/loadingStatus";
 import { handleDecompress } from "brancy/helper/pako";
 import { getHubConnection } from "brancy/helper/pushNotif";
@@ -54,9 +55,8 @@ const NavbarHeader = (props: {
     if (!decombNotif) return;
     const notifObj = JSON.parse(decombNotif) as PushNotif;
     if (notifObj.ResponseType === PushResponseType.DeauthorizedInstaAccount) {
-      await signOut({ redirect: false });
-      router.replace("/");
       props.removeMask();
+      await performClientSignOut("/");
       return;
     }
     if (notifObj.IsNavbar && sessionRef.current && sessionRef.current.user.currentIndex > -1) {

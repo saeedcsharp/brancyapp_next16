@@ -1,7 +1,7 @@
 "use client";
 import { signOut, signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { clearClientAuthState } from "brancy/helper/clientSignOut";
 import Loading from "../notOk/loading";
 import { IRefreshToken } from "brancy/models/interfaces";
 type DirectLogin = {
@@ -10,7 +10,6 @@ type DirectLogin = {
   instagramerId: number;
 };
 export default function DirectLoginClient({ res, redirectUrl, instagramerId }: DirectLogin) {
-  const router = useRouter();
   const hasRun = useRef(false);
   const currentIndex = res.role.instagramerIds.indexOf(instagramerId);
   useEffect(() => {
@@ -18,6 +17,7 @@ export default function DirectLoginClient({ res, redirectUrl, instagramerId }: D
     hasRun.current = true;
 
     (async () => {
+      await clearClientAuthState();
       await signOut({ redirect: false });
       const result = await signIn("direct-token", {
         token: res.token,
@@ -28,10 +28,10 @@ export default function DirectLoginClient({ res, redirectUrl, instagramerId }: D
         redirect: false,
       });
       if (result?.ok) {
-        router.push(redirectUrl || "/");
+        window.location.replace(redirectUrl || "/");
       } else {
         console.error("Direct login failed:", result?.error);
-        router.push("/");
+        window.location.replace("/");
       }
     })();
   }, []);

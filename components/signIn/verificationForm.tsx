@@ -1,5 +1,4 @@
-import { signIn, useSession } from "next-auth/react";
-import { useRouter } from "next/router";
+import { signIn } from "next-auth/react";
 import {
   ChangeEvent,
   ClipboardEvent,
@@ -14,6 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { LanguageKey } from "brancy/i18n";
 import RingLoader from "brancy/components/design/loader/ringLoder";
+import { clearClientAuthState } from "brancy/helper/clientSignOut";
 import { convertDigitsToEnglish } from "brancy/helper/numberFormater";
 import { NotifType, notify } from "brancy/components/notifications/notificationBox";
 import styles from "./verificationForm.module.css";
@@ -44,8 +44,6 @@ export default function VerificationForm(props: {
   backToPhone: (nationalNumber: string, countryCode: string) => void;
   sendPhonenumber: () => void;
 }) {
-  const router = useRouter();
-  const { update: updateSession } = useSession();
   const [code, setCode] = useState<string[]>(new Array(CODE_LENGTH).fill(""));
   const [timeLeft, setTimeLeft] = useState(RESEND_DELAY_SECONDS);
   const [canResend, setCanResend] = useState(false);
@@ -165,6 +163,7 @@ export default function VerificationForm(props: {
     setVerifyLoading(true);
 
     try {
+      await clearClientAuthState();
       const res = await signIn("credentials", {
         redirect: false,
         preuserToken: props.preuserToken,
@@ -172,9 +171,8 @@ export default function VerificationForm(props: {
       });
 
       if (res && !res.error) {
-        await updateSession();
         if (isMountedRef.current) {
-          await router.replace("/home");
+          window.location.replace("/home");
         }
         return;
       }
@@ -196,7 +194,7 @@ export default function VerificationForm(props: {
         setVerifyLoading(false);
       }
     }
-  }, [isCodeComplete, props.preuserToken, router, timeLeft, triggerErrorAnimation, updateSession, verificationCode]);
+  }, [isCodeComplete, props.preuserToken, timeLeft, triggerErrorAnimation, verificationCode]);
 
   useEffect(() => {
     if (isCodeComplete) {

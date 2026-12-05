@@ -1,9 +1,11 @@
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useRef } from "react";
 import { NotifType, notify, notPackageNotify, ResponseType } from "brancy/components/notifications/notificationBox";
 import { MethodType } from "brancy/helper/api";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
+import { performClientSignOut } from "brancy/helper/clientSignOut";
+import { stopSignalR } from "brancy/helper/pushNotif";
 import { InstagramerAccountInfo, IOrderUserInfo, IRefreshToken, PushNotif } from "brancy/models/interfaces";
 
 type SharedStateContextType = {
@@ -21,6 +23,22 @@ export const InstaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [userInfo, setUserInfo] = React.useState<IOrderUserInfo | null>(null);
   const lastUpdateRef = useRef<number>(0);
   const isUpdatingRef = useRef<boolean>(false);
+  const prevAccountKeyRef = useRef<string | null>(null);
+  const accountKey = session
+    ? `${session.user.id}:${session.user.currentIndex}:${session.user.instagramerIds?.[session.user.currentIndex] ?? -1}`
+    : null;
+
+  useEffect(() => {
+    if (prevAccountKeyRef.current === accountKey) return;
+    prevAccountKeyRef.current = accountKey;
+    setUserInfo(null);
+    setValue([]);
+    lastUpdateRef.current = 0;
+    isUpdatingRef.current = false;
+    if (!accountKey) {
+      stopSignalR();
+    }
+  }, [accountKey]);
 
   const refreshToken = useCallback(
     async (accountInfo?: InstagramerAccountInfo) => {
@@ -100,9 +118,7 @@ export const InstaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         onUploadProgress: undefined,
       });
       if (res.info.responseType === ResponseType.Forbidden) {
-        await signOut({
-          redirect: false, // Don't redirect the user after signing out
-        });
+        await performClientSignOut("/");
       } else if (res.info.responseType === ResponseType.PartnerNotExist) {
         await refreshToken(res.value);
       } else if (!res.succeeded) {

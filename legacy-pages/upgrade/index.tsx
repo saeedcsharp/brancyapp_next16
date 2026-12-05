@@ -6,6 +6,7 @@ import PriceFormater, { PriceFormaterClassName } from "brancy/components/priceFo
 import { MethodType } from "brancy/helper/api";
 import { getClientMediaBaseUrl, redirectHostUrl } from "brancy/helper/apiBaseUrl";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
+import { performClientSignOut } from "brancy/helper/clientSignOut";
 import { RoleAccess } from "brancy/helper/loadingStatus";
 import { convertMillisecondsToDays, convertToMilliseconds } from "brancy/helper/manageTimer";
 import { LanguageKey } from "brancy/i18n";
@@ -18,7 +19,7 @@ import {
   UserPackageInfo,
 } from "brancy/models/interfaces";
 import { generateMockFeaturesList, generateMockUserPackageInfo, getMockCurrentUserPlan } from "brancy/models/mockData";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import {
@@ -168,12 +169,11 @@ const Upgrade = memo(function Upgrade() {
 
   const handleSignOut = useCallback(async () => {
     try {
-      await signOut({ redirect: false });
-      router.replace("/");
+      await performClientSignOut("/");
     } catch (error) {
       console.error("Sign out error:", error);
     }
-  }, [router]);
+  }, []);
 
   const handleClose = useCallback(() => {
     if (isClosingRef.current || router.pathname === "/home") return;

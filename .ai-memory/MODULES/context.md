@@ -104,6 +104,8 @@ Mostly React local state, context, NextAuth session, or external state from back
 
 `InstaInfoContext` exposes `refreshAccountInfo()` (the provider's `GetAccountInfo`) to force a `GetInfo` session update; it resolves `false` when skipped because another account/token update is running. `/payment/success` uses it so a purchased package reaches the session immediately.
 
+`InstaProvider` resets `userInfo`, `value`, `lastUpdateRef`, and `isUpdatingRef` whenever the active session account key (`id:currentIndex:instagramerId`) changes or clears, stops SignalR when unauthenticated, and delegates `ResponseType.Forbidden` sign-outs to `performClientSignOut("/")`. `DirectionProvider` calls `stopSignalR()` when `session` becomes `null`.
+
 ## External Integrations
 
 External services are accessed through Brancy backend APIs unless this module documents another integration.

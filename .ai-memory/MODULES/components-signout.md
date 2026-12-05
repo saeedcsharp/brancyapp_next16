@@ -22,7 +22,7 @@ components/signout/.
 
 ## Execution Flow
 
-Execution starts from imports, route rendering, or helper calls depending on the module.
+Execution starts from imports, route rendering, or helper calls depending on the module. `components/signout/signOut.tsx` persists `sessionId` (when present) and notifies `/api/user/signout`, then calls `performClientSignOut("/")` (`helper/clientSignOut.ts`) to stop SignalR, clear `sessionStorage` and any `html-pages` Cache Storage entry, await NextAuth `signOut({ redirect: false })`, and perform a full `window.location.replace("/")` navigation.
 
 ## Data Flow
 
@@ -155,13 +155,14 @@ Add examples, endpoint schemas, and diagrams when this module is changed.
 This document is part of the project knowledge base.
 
 Before modifying related code:
+
 - Read this document.
 - Understand the documented architecture and rules.
 
 After modifying related code:
+
 - Update this document if information changed.
 
 Keep documentation synchronized with the implementation.
 
 ---
-

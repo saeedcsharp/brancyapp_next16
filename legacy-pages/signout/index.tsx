@@ -1,30 +1,12 @@
-import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/router";
+import { performClientSignOut } from "brancy/helper/clientSignOut";
 import styles from "./index.module.css";
 
 const SignOut = () => {
   const router = useRouter();
-  const { data: session, update } = useSession();
 
   const signOut2 = async () => {
-    await signOut({
-      redirect: false, // Don't redirect the user after signing out
-    });
-
-    // Commented code for csrf token and custom signout
-    // const res = await fetch("/api/auth/csrf");
-    // const csrf = await res.text();
-    // var res2 = await fetch("/api/auth/signout", {
-    //   method: "POST",
-    //   headers: {
-    //     'Content-Type': 'application/json'
-    //   },
-    //   body: csrf
-    // });
-    // console.log(res2);
-    // await update(null);
-
-    router.push("/"); // Redirect to the home page
+    await performClientSignOut("/");
   };
 
   return (

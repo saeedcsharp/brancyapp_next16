@@ -1,17 +1,18 @@
-import { signOut, useSession } from "next-auth/react";
-import { useRouter } from "next/router";
+import { useSession } from "next-auth/react";
 import { useTranslation } from "react-i18next";
 import { LanguageKey } from "brancy/i18n";
 import { MethodType } from "brancy/helper/api";
 import styles from "./signOut.module.css";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
+import { performClientSignOut } from "brancy/helper/clientSignOut";
 function SignOut(props: { removeMask: () => void }) {
-  const router = useRouter();
   const { data: session } = useSession();
 
   async function sendSessionId() {
     // Always save session ID and set deleteSession to false
-    window.localStorage.setItem("sessionId", session!.user.sessionId);
+    if (session?.user?.sessionId) {
+      window.localStorage.setItem("sessionId", session.user.sessionId);
+    }
     const deleteSession = false;
 
     await clientFetchApi<boolean, boolean>("/api/user/signout", {
@@ -28,11 +29,7 @@ function SignOut(props: { removeMask: () => void }) {
     try {
       await sendSessionId();
     } catch (error) {}
-    await signOut({ redirect: false });
-
-    // Commented code for csrf token and custom signout
-    props.removeMask();
-    router.replace("/"); // Redirect to the home page
+    await performClientSignOut("/");
   };
   const { t } = useTranslation();
   // Removed checkBox state since we're always saving the session

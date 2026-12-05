@@ -2,7 +2,7 @@ import { useSession } from "next-auth/react";
 import React, { createContext, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { LoginStatus, packageStatus } from "brancy/helper/loadingStatus";
-import startSignalR from "brancy/helper/pushNotif";
+import startSignalR, { stopSignalR } from "brancy/helper/pushNotif";
 
 type Direction = "ltr" | "rtl";
 
@@ -22,7 +22,11 @@ export const DirectionProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [direction]);
 
   useEffect(() => {
-    if (!session || !LoginStatus(session) || !packageStatus(session)) return;
+    if (!session) {
+      stopSignalR();
+      return;
+    }
+    if (!LoginStatus(session) || !packageStatus(session)) return;
     startSignalR(session);
   }, [session]);
 

@@ -3,9 +3,10 @@ import { NotifType, notify, ResponseType } from "brancy/components/notifications
 import { MethodType } from "brancy/helper/api";
 import { getClientMediaBaseUrl } from "brancy/helper/apiBaseUrl";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
+import { performClientSignOut } from "brancy/helper/clientSignOut";
 import { LanguageKey } from "brancy/i18n";
 import { InstagramerAccountInfo } from "brancy/models/interfaces";
-import { signOut, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -168,16 +169,9 @@ export default function NotLogin({ removeMask, onInvalidIp }: NotLoginProps) {
   );
 
   const handleSignOut = useCallback(async () => {
-    try {
-    } catch (error) {}
-
-    await signOut({ redirect: false });
-
-    // Commented code for csrf token and custom signout
-
     removeMask();
-    router.replace("/");
-  }, [removeMask, router]);
+    await performClientSignOut("/");
+  }, [removeMask]);
 
   const handleImageError = useCallback((e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     (e.target as HTMLImageElement).src = "/no-profile.svg";

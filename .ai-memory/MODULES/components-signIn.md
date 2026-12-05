@@ -34,7 +34,7 @@ The verification form uses the Web OTP API when available. Its request is aborte
 
 The verification form normalizes Persian and Arabic-Indic digits, manages all input focus through refs, supports Backspace and arrow-key navigation, focuses the last input after a valid paste, and exposes per-input accessible labels and invalid state. Verification uses a single in-flight guard, validates a complete numeric six-digit code before calling NextAuth, clears loading in `finally`, and cleans up shake/error timers on unmount. Incorrect codes still clear the inputs, trigger the existing shake/error styling, and show the backend notification.
 
-The form uses functional state updates for digit editing, a memoized joined code/completion check, stable regex and duration constants, typed WebOTP credentials, multi-digit autofill support, select-on-focus behavior, and `router.replace("/home")` after success. The timer is referenced by `aria-describedby`, while the input group announces error state through `aria-live`. `verificationCode` and `removeMask` are not part of the form props because the form does not use them.
+The form uses functional state updates for digit editing, a memoized joined code/completion check, stable regex and duration constants, typed WebOTP credentials, multi-digit autofill support, select-on-focus behavior, `clearClientAuthState()` before signing in, and `window.location.replace("/home")` after success for a clean reload without stale client state. The timer is referenced by `aria-describedby`, while the input group announces error state through `aria-live`. `verificationCode` and `removeMask` are not part of the form props because the form does not use them.
 related files and dependency docs.
 
 ## Reverse Dependencies

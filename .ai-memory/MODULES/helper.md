@@ -67,6 +67,8 @@ Exports are defined by source files in the module.
 - `helper/clientFetchApi.ts` redirects browser requests to `/upgrade` when either the direct backend call or `/api/user/*` proxy returns HTTP 402.
 - `helper/checkFeature.ts` exports `checkPackageFeature` for single-entitlement checks through `/api/feature/hasFeature`, plus package-detail and time-window helpers. `/page/tools` uses only `checkPackageFeature` for lottery access and does not request package details.
 - `helper/convertHeicToJPEG.ts` detects HEIC/HEIF containers case-insensitively across `heic|heix|hevc|hevx|heim|heis|hevm|hevs|mif1|msf1` magic bytes, unwraps array results from `heic2any` (multi-image HEIC), and normalizes converted filenames case-insensitively to `.jpg` with `image/jpeg`.
+- `helper/clientSignOut.ts` exports `clearClientAuthState()` (stops SignalR, clears `sessionStorage`, and deletes any `html-pages` Cache Storage entry) and `performClientSignOut(redirectTo = "/")` (clears client auth state, awaits NextAuth `signOut({ redirect: false })`, and performs a full `window.location.replace(redirectTo)`).
+- `helper/pushNotif.ts` tracks the active SignalR session identity key, exports `stopSignalR()` to disconnect and cancel pending reconnect timers/buffers, and reconnects cleanly when the authenticated user or selected Instagramer account changes.
 
 ## Internal APIs
 

@@ -1,9 +1,9 @@
 import { Session } from "next-auth";
-import { signOut } from "next-auth/react";
 import { MethodType, IResult, StringDitionaryItem } from "brancy/helper/api";
 import { ResponseType } from "brancy/components/notifications/notificationBox";
 import { resolveBackendSubUrl } from "brancy/helper/apiRouteMap";
 import { getClientApiBaseUrl } from "brancy/helper/apiBaseUrl";
+import { performClientSignOut } from "brancy/helper/clientSignOut";
 
 function normalizeResult<J>(raw: any, statusCode = 500, errorMessage = ""): IResult<J> {
   return {
@@ -132,8 +132,7 @@ async function fetchDirect<TRes>(
     }
 
     if (res.status === 401 && session?.user?.loginByInsta) {
-      await signOut({ redirect: false });
-      window.location.replace("/");
+      await performClientSignOut("/");
       return normalizeResult<TRes>(null, 401, "Unauthorized");
     }
 
@@ -183,8 +182,7 @@ async function fetchViaProxy<TRes>(
     }
 
     if (res.status === 401 && session?.user?.loginByInsta) {
-      await signOut({ redirect: false });
-      window.location.replace("/");
+      await performClientSignOut("/");
       return normalizeResult<TRes>(null, 401, "Unauthorized");
     }
 

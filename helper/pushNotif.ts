@@ -5,11 +5,39 @@ import { getClientSocketBaseUrl } from "brancy/helper/apiBaseUrl";
 import { PushNotif } from "brancy/models/interfaces";
 var hubConnection: HubConnection | null = null;
 let sessionVar: Session | null = null;
+let activeSessionKey: string | null = null;
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
 var objsVar: OnInstance[] = [];
 var navbarNotifs: PushNotif[] = [];
 let retryCount = 0;
 let isRetrying = false;
 const maxRetries = 5;
+
+function getSessionKey(session: Session): string {
+  const currentIndex = session.user.currentIndex;
+  const instagramerId = currentIndex >= 0 ? (session.user.instagramerIds?.[currentIndex] ?? -1) : -1;
+  return `${session.user.id}:${currentIndex}:${instagramerId}:${session.user.socketAccessToken ?? ""}`;
+}
+
+export function stopSignalR() {
+  if (retryTimer) {
+    clearTimeout(retryTimer);
+    retryTimer = null;
+  }
+  const previousConnection = hubConnection;
+  hubConnection = null;
+  sessionVar = null;
+  activeSessionKey = null;
+  objsVar = [];
+  navbarNotifs = [];
+  retryCount = 0;
+  isRetrying = false;
+
+  if (previousConnection) {
+    void previousConnection.stop().catch(() => {});
+    notifyConnectionStatus("disconnected");
+  }
+}
 
 // Connection status state
 let connectionStatusCallbacks: ((status: ConnectionStatus) => void)[] = [];
@@ -28,14 +56,28 @@ function notifyConnectionStatus(status: ConnectionStatus) {
 }
 
 export default function startSignalR(session: Session | null) {
-  if (
-    hubConnection?.state === HubConnectionState.Connected ||
-    hubConnection?.state === HubConnectionState.Connecting ||
-    (session?.user.currentIndex !== -1 && !LoginStatus(session) && !packageStatus(session))
-  )
+  if (session == null) {
+    stopSignalR();
     return;
+  }
+  if (session.user.currentIndex !== -1 && !LoginStatus(session) && !packageStatus(session)) {
+    return;
+  }
+
+  const nextSessionKey = getSessionKey(session);
+  if (
+    activeSessionKey === nextSessionKey &&
+    (hubConnection?.state === HubConnectionState.Connected || hubConnection?.state === HubConnectionState.Connecting)
+  ) {
+    return;
+  }
+
+  if (hubConnection && activeSessionKey !== nextSessionKey) {
+    stopSignalR();
+  }
+
   sessionVar = session;
-  if (session == null) return;
+  activeSessionKey = nextSessionKey;
   let instagramerId = session?.user.instagramerIds[session?.user.currentIndex];
   let userSession = { accessToken: session?.user.socketAccessToken };
   let instagramerSession = {
@@ -43,7 +85,7 @@ export default function startSignalR(session: Session | null) {
     instagramerId: instagramerId,
   };
   let str = JSON.stringify(session.user.currentIndex === -1 ? userSession : instagramerSession);
-  hubConnection = new HubConnectionBuilder()
+  const connection = new HubConnectionBuilder()
     .withUrl(getClientSocketBaseUrl() + "/Hubs/PushClient?access_token=" + str)
     .withAutomaticReconnect({
       nextRetryDelayInMilliseconds: (retryContext) => {
@@ -51,14 +93,18 @@ export default function startSignalR(session: Session | null) {
       },
     })
     .build();
+  hubConnection = connection;
 
   // Add event listeners for automatic reconnection
-  hubConnection.onclose((error) => {
+  connection.onclose((error) => {
     console.log("SignalR connection closed", error);
+    if (connection !== hubConnection || !sessionVar) return;
     if (retryCount < maxRetries && !isRetrying) {
       isRetrying = true;
       retryCount++;
-      setTimeout(() => {
+      retryTimer = setTimeout(() => {
+        retryTimer = null;
+        if (connection !== hubConnection || !sessionVar) return;
         console.log(`Attempting to reconnect SignalR... (Attempt ${retryCount}/${maxRetries})`);
         isRetrying = false;
         startSignalR(sessionVar);
@@ -70,27 +116,31 @@ export default function startSignalR(session: Session | null) {
     }
   });
 
-  hubConnection.onreconnecting((error) => {
+  connection.onreconnecting((error) => {
+    if (connection !== hubConnection) return;
     console.log("SignalR reconnecting", error);
     notifyConnectionStatus("connecting");
   });
 
-  hubConnection.onreconnected((connectionId) => {
+  connection.onreconnected((connectionId) => {
+    if (connection !== hubConnection) return;
     console.log("SignalR reconnected", connectionId);
     retryCount = 0;
     isRetrying = false;
     notifyConnectionStatus("connected");
   });
 
-  hubConnection
+  connection
     .start()
     .then(() => {
+      if (connection !== hubConnection) return;
       console.log("SignalR Connected.");
       retryCount = 0;
       isRetrying = false;
       notifyConnectionStatus("connected");
     })
     .catch((error) => {
+      if (connection !== hubConnection || !sessionVar) return;
       console.log(error);
       retryCount++;
       if (retryCount >= maxRetries) {
@@ -98,7 +148,9 @@ export default function startSignalR(session: Session | null) {
       }
       if (!isRetrying) {
         isRetrying = true;
-        setTimeout(() => {
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          if (connection !== hubConnection || !sessionVar) return;
           console.log(`Attempting to reconnect SignalR... (Attempt ${retryCount}/${maxRetries})`);
           isRetrying = false;
           startSignalR(sessionVar);
