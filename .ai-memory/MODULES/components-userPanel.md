@@ -100,6 +100,8 @@ No local database objects were discovered. Data persists through external backen
 
 Mostly React local state, context, NextAuth session, or external state from backend APIs.
 
+In `components/userPanel/orders/card_adddress.tsx`, the checkout Continue button (both mobile and desktop) derives `defaultAddress` (`addresses.find((x) => x.isDefault)`) and remains disabled (`disableButton`, `disabled`) until a default delivery address is selected and logistics are supported; `handleCreateOrder` also guards against missing `defaultAddress`.
+
 ## External Integrations
 
 External services are accessed through Brancy backend APIs unless this module documents another integration.
@@ -155,13 +157,14 @@ Add examples, endpoint schemas, and diagrams when this module is changed.
 This document is part of the project knowledge base.
 
 Before modifying related code:
+
 - Read this document.
 - Understand the documented architecture and rules.
 
 After modifying related code:
+
 - Update this document if information changed.
 
 Keep documentation synchronized with the implementation.
 
 ---
-

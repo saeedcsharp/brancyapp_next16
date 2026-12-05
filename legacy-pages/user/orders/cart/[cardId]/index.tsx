@@ -585,6 +585,7 @@ const OrdersCart = () => {
         });
 
         if (res.succeeded) {
+          dispatch({ type: "SET_NOT_SUPPORTED_LOGISTIC", payload: false });
           dispatch({ type: "SET_LOGISTIC_PRICE", payload: res.value });
           if (res.value.length > 0) {
             dispatch({ type: "SET_SELECTED_LOGISTIC_ID", payload: res.value[0].id });

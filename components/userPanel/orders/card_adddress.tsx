@@ -98,15 +98,20 @@ export default function CardAddress({
   const couponId = `${uniqueId}-coupon`;
   const noteId = `${uniqueId}-note`;
 
+  const defaultAddress = useMemo(() => addresses.find((x) => x.isDefault), [addresses]);
+
   const [state, dispatch] = useReducer(orderReducer, {
     couponCode: "",
     coupon: undefined,
     loadingCoupon: false,
     note: "",
-    activeButton: addresses.length === 0,
+    activeButton: isNotSupported,
     loadingCreateOrder: false,
     isMobile: false,
   });
+
+  const isContinueUnavailable = !defaultAddress || state.activeButton;
+  const isContinueDisabled = isContinueUnavailable || state.loadingCreateOrder;
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -218,6 +223,7 @@ export default function CardAddress({
   );
 
   const handleCreateOrder = useCallback(async () => {
+    if (!defaultAddress || state.activeButton || state.loadingCreateOrder) return;
     dispatch({ type: "SET_LOADING_CREATE_ORDER", payload: true });
     const items: ICreateOrder["items"] = products.flatMap((product) =>
       product.subProducts.map((sub) => ({
@@ -226,7 +232,7 @@ export default function CardAddress({
       })),
     );
     const order: ICreateOrder = {
-      addressId: addresses.find((x) => x.isDefault)!.id,
+      addressId: defaultAddress.id,
       couponCode: state.couponCode,
       items: items,
       logesticType: selectedLogisticId,
@@ -267,7 +273,9 @@ export default function CardAddress({
   }, [
     session,
     products,
-    addresses,
+    defaultAddress,
+    state.activeButton,
+    state.loadingCreateOrder,
     state.couponCode,
     selectedLogisticId,
     isNotSupported,
@@ -343,14 +351,28 @@ export default function CardAddress({
             <div className={styles.addresssection}>
               <div className={styles.boxheader}> {t(LanguageKey.Storeorder_SendtotheAddress)}</div>
 
-              {addresses.length === 0 && inputTypeAddress !== null && (
+              {!defaultAddress && addresses.length === 0 && inputTypeAddress !== null && (
                 <>
                   <button onClick={() => handleShowCreateAddress(inputTypeAddress!)} className="saveButton">
                     {t(LanguageKey.userpanel_AddNewAddress)}
                   </button>
                 </>
               )}
-              {addresses.length > 0 && (
+              {!defaultAddress && addresses.length > 0 && (
+                <div className={styles.changeaddress} onClick={() => handleShowAddresses(true)}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 22 22"
+                    stroke="var(--color-dark-blue)"
+                    strokeWidth="2"
+                    width="20">
+                    <path d="m15 2-7.8 8q-.5.6-.7 1.3l-.4 3Q6 16 7.8 16l3-.4q.7-.1 1.3-.7L20 7c1.3-1.4 2-3 0-5S16.4.7 15 2 M14 3.2A7 7 0 0 0 18.8 8 M10 1H8C3 1 1 3 1 8v6c0 5 2 7 7 7h6c5 0 7-2 7-7v-2" />
+                  </svg>
+                  {t(LanguageKey.Storeorder_changeofaddress)}
+                </div>
+              )}
+              {defaultAddress && (
                 <>
                   <div className="frameParent" style={{ height: "fit-content" }}>
                     <div className="title">
@@ -364,7 +386,7 @@ export default function CardAddress({
                         }}
                         src="/tickff.svg"
                       />
-                      {addresses.find((x) => x.isDefault)!.subject}
+                      {defaultAddress.subject}
                     </div>
                     <div className={styles.changeaddress} onClick={() => handleShowAddresses(true)}>
                       <svg
@@ -391,27 +413,27 @@ export default function CardAddress({
                         <ellipse cx="12" cy="17.5" rx="7" ry="3.5" />
                         <circle cx="12" cy="7" r="4" />
                       </svg>
-                      {addresses.find((x) => x.isDefault)!.receiver}
+                      {defaultAddress.receiver}
                     </div>
                     <div className={styles.addressContentsection}>
                       <img style={{ width: "20px", height: "20px" }} title="ℹ️ location" src="/order_location.svg" />
-                      {addresses.find((x) => x.isDefault)!.postalCode}
+                      {defaultAddress.postalCode}
                     </div>
 
                     {/* <div className={styles.addressContentsection}>
                       <img style={{ width: "20px", height: "20px" }} title="ℹ️ call" src="/order_call.svg" />
-                      {addresses.find((x) => x.isDefault)!.phone}???????????
+                      {defaultAddress.phone}???????????
                     </div> */}
 
                     <div className={styles.addressContentsection}>
                       <img style={{ width: "20px", height: "20px" }} title="ℹ️ address" src="/order_address.svg" />
-                      {addresses.find((x) => x.isDefault)!.address}
+                      {defaultAddress.address}
                     </div>
 
-                    {addresses.find((x) => x.isDefault)!.note.length > 0 && (
+                    {defaultAddress.note.length > 0 && (
                       <div className={styles.addressContentsection}>
                         <img style={{ width: "20px", height: "20px" }} title="ℹ️ note" src="/order_note.svg" />
-                        {addresses.find((x) => x.isDefault)!.note}
+                        {defaultAddress.note}
                       </div>
                     )}
                   </div>
@@ -606,14 +628,16 @@ export default function CardAddress({
               </div>
             </div>
             <button
+              type="button"
               style={{
                 borderRadius: "var(--br25)",
                 height: "40px",
               }}
-              className={state.activeButton ? "disableButton" : "saveButton"}
-              disabled={state.activeButton || state.loadingCreateOrder}
+              className={isContinueUnavailable ? "disableButton" : "saveButton"}
+              disabled={isContinueDisabled}
               onClick={handleCreateOrder}
               onKeyDown={(e) => {
+                if (isContinueDisabled) return;
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   handleCreateOrder();
@@ -768,14 +792,16 @@ export default function CardAddress({
             </div>
           </div>
           <button
+            type="button"
             style={{
               borderRadius: "var(--br25)",
               height: "40px",
             }}
-            className={state.activeButton ? "disableButton" : "saveButton"}
-            // disabled={state.activeButton || state.loadingCreateOrder}
+            className={isContinueUnavailable ? "disableButton" : "saveButton"}
+            disabled={isContinueDisabled}
             onClick={handleCreateOrder}
             onKeyDown={(e) => {
+              if (isContinueDisabled) return;
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 handleCreateOrder();
