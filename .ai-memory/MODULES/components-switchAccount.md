@@ -138,7 +138,7 @@ When an account switch starts, the component notifies the hosting page before up
 
 The Add Account IP check reports an Iranian or undetected IP and its redirect continuation through the optional `onInvalidIp` callback; the hosting layout owns the localized invalid-IP modal, warning SVG, explanatory automatic-Instagram-redirect message, and shared `CounterDownNotRing` ten-second countdown. Continue or timeout redirects, while Close/backdrop dismissal clears the continuation and does not call the redirect API. Other detected countries and IP lookup failures continue through the Instagram redirect flow. Instagram destinations use full browser navigation with the runtime host, preventing external redirect URLs from being interpreted as Next.js internal routes or returning to the current site.
 
-The modal body is implemented by `invalidIpModalContent.tsx`; the layout supplies the fixed expiry timestamp and action callbacks.
+The modal body is implemented by `invalidIpModalContent.tsx` as a fragment rendered directly inside the host `<Modal classNamePopup="popupMini">` container (without a duplicate inner `.popupMini` wrapper); the layout supplies the fixed expiry timestamp and action callbacks.
 
 ## Technical Debt
 
@@ -150,7 +150,7 @@ Add examples, endpoint schemas, and diagrams when this module is changed.
 
 ## Last Updated
 
-2026-08-17
+2026-12-06
 
 ---
 

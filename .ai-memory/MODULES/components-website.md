@@ -14,7 +14,7 @@ Owns the folder/module concerns described by its file tree and exports.
 
 ## Architecture
 
-Follows existing Next/React/TypeScript project conventions. Website component styling is kept in feature-local CSS Modules; `InstallPrompt` uses `installPrompt.module.css` for both banner and iOS fallback presentation. `SeoJsonLd` provides structured data for public pages, while `content/TopicPage.tsx` renders static topic resources with visible FAQs and internal links. The local Footer branch provides source-backed LocalBusiness JSON-LD for the verified address and phone already present in the UI.
+Follows existing Next/React/TypeScript project conventions. Website component styling is kept in feature-local CSS Modules; `InstallPrompt` uses `installPrompt.module.css` for both banner and iOS fallback presentation, and exposes close/dismiss controls (top-corner close icon and shared `ButtonContainer` with `cancelButton` alongside the `saveButton` install action) on the Android/non-iOS banner in addition to the iOS fallback dismiss button. `SeoJsonLd` provides structured data for public pages, while `content/TopicPage.tsx` renders static topic resources with visible FAQs and internal links. The local Footer branch provides source-backed LocalBusiness JSON-LD for the verified address and phone already present in the UI.
 
 ## Folder Structure
 

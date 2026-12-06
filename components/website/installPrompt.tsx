@@ -217,6 +217,14 @@ export default function InstallPrompt() {
   );
   const renderDefaultBanner = () => (
     <div className={styles.container} dir={isRtl ? "rtl" : "ltr"}>
+      <button
+        type="button"
+        className={styles.closeIconBtn}
+        onClick={onClose}
+        aria-label={t(LanguageKey.close)}
+        title={t(LanguageKey.close)}>
+        ×
+      </button>
       <div className={styles.iosIconWrap}>
         <img src="/Brancy.svg" alt="Brancy" className={styles.iosIconImg} />
       </div>
@@ -230,9 +238,14 @@ export default function InstallPrompt() {
         </li>
         <li>{t(LanguageKey.installStep3)}</li>
       </ol>
-      <button className="saveButton" onClick={onInstallClick}>
-        {t(LanguageKey.install)}
-      </button>
+      <div className="ButtonContainer">
+        <button type="button" className="cancelButton" onClick={onClose}>
+          {t(LanguageKey.close)}
+        </button>
+        <button type="button" className="saveButton" onClick={onInstallClick}>
+          {t(LanguageKey.install)}
+        </button>
+      </div>
     </div>
   );
   return isIOS ? renderIOSFallback() : renderDefaultBanner();

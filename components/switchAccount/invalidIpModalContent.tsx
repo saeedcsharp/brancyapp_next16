@@ -12,7 +12,7 @@ function InvalidIpModalContent({ expireTime, onContinue, onClose }: InvalidIpMod
   const { t } = useTranslation();
 
   return (
-    <div className="popupMini">
+    <>
       <div style={{ display: "flex", justifyContent: "center" }}>
         <svg
           width="64"
@@ -46,7 +46,7 @@ function InvalidIpModalContent({ expireTime, onContinue, onClose }: InvalidIpMod
           {t(LanguageKey.close)}
         </button>
       </div>
-    </div>
+    </>
   );
 }
 

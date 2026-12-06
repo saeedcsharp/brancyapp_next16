@@ -71,6 +71,7 @@
   color: #888;
   padding: 4px;
   flex-shrink: 0;
+  align-self: flex-end;
 }
 
 .installBtn {
