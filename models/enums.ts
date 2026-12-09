@@ -838,6 +838,7 @@ export enum PlatformTicketType {
 export enum AiTextModel {
   Chatgpt4oMini = 0,
   Gemeni25Pro = 2,
+  Chatgpt62Sol = 5,
 }
 
 export enum AiVoiceModel {
