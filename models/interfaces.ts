@@ -9,8 +9,6 @@ import {
   AdsTimeType,
   AdsType,
   AdvertiserStatus,
-  AiTextModel,
-  AiVoiceModel,
   AutoReplyPayLoadType,
   AvailabilityStatus,
   BrowserType,
@@ -4116,13 +4114,13 @@ export interface ICreateMedia {
 export interface IAiModels {
   texModels: {
     name: string;
-    id: AiTextModel;
+    id: number;
     input: number;
     output: number;
   }[];
   voiceModels: {
     name: string;
-    id: AiVoiceModel;
+    id: number;
     input: number;
     output: number;
   }[];
@@ -4130,10 +4128,10 @@ export interface IAiModels {
 
 export interface IGetAiModel {
   fbId: number;
-  aiTextModel: AiTextModel;
+  aiTextModel: number;
   aiImageModel: number;
-  aiVoice2TextModel: AiVoiceModel;
-  aiText2VoiceModel: AiVoiceModel;
+  aiVoice2TextModel: number;
+  aiText2VoiceModel: number;
   aiVideoModel: number;
   aiVectorGenModel: number;
   isDirectImageSupport: boolean;
@@ -4143,8 +4141,8 @@ export interface IGetAiModel {
 }
 
 export interface IGeneralAiModels {
-  aiTextModel: AiTextModel;
-  aiVoice2TextModel: AiVoiceModel;
+  aiTextModel: number;
+  aiVoice2TextModel: number;
   isDirectVoiceSupport: boolean;
 }
 // #endregion Setting

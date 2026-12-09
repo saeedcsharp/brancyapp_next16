@@ -18,7 +18,7 @@ import { useSession } from "next-auth/react";
 import { ChangeEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./general.module.css";
-import { AiTextModel, AiVoiceModel, PartnerRole } from "brancy/models/enums";
+import { PartnerRole } from "brancy/models/enums";
 import { IAiModels, IGetAiModel, IGeneralAiModels } from "brancy/models/interfaces";
 
 function AiModels() {
@@ -33,8 +33,8 @@ function AiModels() {
     voiceModels: [],
   });
 
-  const [selectedTextModel, setSelectedTextModel] = useState<AiTextModel>(AiTextModel.Chatgpt4oMini);
-  const [selectedVoiceModel, setSelectedVoiceModel] = useState<AiVoiceModel>(AiVoiceModel.ChatgptWhisper1);
+  const [selectedTextModel, setSelectedTextModel] = useState<number>(0);
+  const [selectedVoiceModel, setSelectedVoiceModel] = useState<number>(0);
   const [isDirectVoiceSupport, setIsDirectVoiceSupport] = useState(false);
 
   const handleCircleClick = () => {
