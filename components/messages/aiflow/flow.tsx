@@ -1095,6 +1095,7 @@ export default function Flow({
   initialEditorState?: EditorState;
 }) {
   const { data: session } = useSession();
+  const isShopper = Boolean(session?.user?.isShopper);
   // ============================================================================
   // TRANSLATION
   // ============================================================================
@@ -1370,6 +1371,8 @@ export default function Flow({
    */
   const addNode = useCallback(
     (type: NodeData["type"], data?: any, position?: Position) => {
+      if (type === "product" && !isShopper) return;
+
       // 🎯 پیدا کردن آخرین نودی که خروجی‌اش به هیچ بلاکی وصل نیست
       const findLastUnconnectedNode = (): Position => {
         // فیلتر نودهایی که حداقل یک output دارند
@@ -1468,7 +1471,7 @@ export default function Flow({
         }, 100);
       }
     },
-    [editorState.nodes, editorState.pan, editorState.scale, snapToGridEnabled, updateStateWithHistory],
+    [editorState.nodes, editorState.pan, editorState.scale, isShopper, snapToGridEnabled, updateStateWithHistory],
   );
 
   /**
@@ -4596,22 +4599,24 @@ export default function Flow({
                 </button>
               </Tooltip>
 
-              <Tooltip tooltipValue={t(LanguageKey.New_Flow_add_product_block)} position="top">
-                <button onClick={() => addNode("product")} className={styles.toolbardesktopitem}>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    stroke="var(--text-h1)"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                    width="24px"
-                    height="24px"
-                    fill="none"
-                    viewBox="0 0 24 25">
-                    <path d="M6 3.5 3 7.5v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-13l-3-4ZM3 7.5h18M16 11.5a4 4 0 0 1-8 0" />
-                  </svg>
-                </button>
-              </Tooltip>
+              {isShopper && (
+                <Tooltip tooltipValue={t(LanguageKey.New_Flow_add_product_block)} position="top">
+                  <button onClick={() => addNode("product")} className={styles.toolbardesktopitem}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      stroke="var(--text-h1)"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="1.5"
+                      width="24px"
+                      height="24px"
+                      fill="none"
+                      viewBox="0 0 24 25">
+                      <path d="M6 3.5 3 7.5v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-13l-3-4ZM3 7.5h18M16 11.5a4 4 0 0 1-8 0" />
+                    </svg>
+                  </button>
+                </Tooltip>
+              )}
 
               <Tooltip tooltipValue={t(LanguageKey.New_Flow_add_image_block)} position="top">
                 <button onClick={() => addNode("image")} className={styles.toolbardesktopitem}>
@@ -5192,26 +5197,28 @@ export default function Flow({
                       viewBox="0 0 24 25">
                       <path d="M8.3 10.6V9.3h7.4v1.3M12 9.3v7.4m-1.7 0h3.4M7.7 4h8.5c3 0 4.8 2 4.8 5v8c0 3-1.8 5-4.8 5H7.8c-3 0-4.8-2-4.8-5V9c0-3 1.8-5 4.8-5" />
                     </svg>
-                    <span>{t(LanguageKey.New_Flow_add_text_block)}</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      addNode("product");
-                      setShowMobileMenu(false);
-                    }}
-                    className={styles.mobilemenuitem}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      stroke="var(--text-h1)"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="1.5"
-                      width="20px"
-                      height="20px"
-                      fill="none"
-                      viewBox="0 0 24 25">
-                      <path d="M6 3.5 3 7.5v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-13l-3-4ZM3 7.5h18M16 11.5a4 4 0 0 1-8 0" />
-                    </svg>
+                    {isShopper && (
+                      <button
+                        onClick={() => {
+                          addNode("product");
+                          setShowMobileMenu(false);
+                        }}
+                        className={styles.mobilemenuitem}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          stroke="var(--text-h1)"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="1.5"
+                          width="20px"
+                          height="20px"
+                          fill="none"
+                          viewBox="0 0 24 25">
+                          <path d="M6 3.5 3 7.5v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-13l-3-4ZM3 7.5h18M16 11.5a4 4 0 0 1-8 0" />
+                        </svg>
+                        <span>{t(LanguageKey.New_Flow_add_product_block)}</span>
+                      </button>
+                    )}
                     <span>{t(LanguageKey.New_Flow_add_product_block)}</span>
                   </button>
                   <label className={styles.mobilemenuitem}>
@@ -5857,6 +5864,7 @@ export default function Flow({
         })()}
 
       {typeof document !== "undefined" &&
+        isShopper &&
         createPortal(
           <Modal
             closePopup={() => setProductPickerNodeId(null)}

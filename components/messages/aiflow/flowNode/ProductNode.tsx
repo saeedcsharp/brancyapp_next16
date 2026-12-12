@@ -26,7 +26,7 @@ export const ProductNode: React.FC<ProductNodeProps> = ({ node, onOpenProductPic
   const [fetchedMeta, setFetchedMeta] = useState<{ productId: string; title: string; imageUrl: string } | null>(null);
 
   useEffect(() => {
-    if (!session || !productId || (storedTitle && storedImageUrl)) return;
+    if (!session?.user?.isShopper || !productId || (storedTitle && storedImageUrl)) return;
     let cancelled = false;
     (async () => {
       try {
