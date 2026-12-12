@@ -1,5 +1,10 @@
 export { TextNode, getTextNodeHeight, textNodeClassName } from "brancy/components/messages/aiflow/flowNode/TextNode";
 export {
+  ProductNode,
+  getProductNodeHeight,
+  productNodeClassName,
+} from "brancy/components/messages/aiflow/flowNode/ProductNode";
+export {
   ImageNode,
   getImageNodeHeight,
   imageNodeClassName,

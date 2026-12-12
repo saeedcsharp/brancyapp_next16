@@ -2932,6 +2932,21 @@ export default {
     New_Flow_masterflow_block: "Подпоток",
     New_Flow_masterflow_select: "Выберите поток",
     New_Flow_masterflow_livetest: "Выбранный подпоток продолжается отсюда",
+    New_Flow_product_block: "Блок товара",
+    New_Flow_add_product_block: "Добавить товар",
+    New_Flow_product_select: "Выберите товар",
+    New_Flow_product_livetest: "Выбранный товар отправляется здесь",
+    New_Flow_Tutorials_product_title: "Блок товара",
+    New_Flow_Tutorials_product_description:
+      "Этот блок отправляет пользователю карточку выбранного товара из вашего магазина, а затем продолжает сценарий через свой выход.",
+    New_Flow_Tutorials_product_usageType:
+      "Подходит для показа конкретного товара, направления покупателей к покупке и сочетания товарных предложений со следующими шагами.",
+    New_Flow_Tutorials_product_feature_1: "Выбор любого активного товара из каталога вашего магазина",
+    New_Flow_Tutorials_product_feature_2: "Поддерживает те же входные и выходные соединения, что и блок «Текст»",
+    New_Flow_Tutorials_product_tip_1: "Выберите точный товар, который хотите показать на этом шаге сценария",
+    New_Flow_Tutorials_product_tip_2: "Подключите выход к следующему сообщению, быстрому ответу или следующему блоку",
+    New_Flow_Tutorials_product_limitation_1: "Для этого блока необходимо выбрать товар из магазина",
+    New_Flow_Tutorials_product_limitation_2: "Следует тем же правилам подключения, что и блок «Текст»",
     New_Flow_Tutorials_buttongroup_title: "Блок группы кнопок",
     New_Flow_Tutorials_buttongroup_description:
       "Этот блок отправляет сообщение с не более чем тремя кнопками; у каждой кнопки свой выход, а у блока есть и обычный выход, продолжающий сценарий.",
@@ -3069,8 +3084,8 @@ export default {
     New_Flow_Tutorials_text_connection_4: "✅ Блок текстового сообщения",
     New_Flow_Tutorials_text_connection_5: "✅ Блок быстрого ответа",
     New_Flow_Tutorials_text_connection_6: "✅ Блок изображений и видео",
-    New_Flow_Tutorials_text_connection_7: "❌ Блок галереи",
-    New_Flow_Tutorials_text_connection_8: "✅ Блок подветви галереи",
+    New_Flow_Tutorials_text_connection_7: "✅ Блок галереи",
+    New_Flow_Tutorials_text_connection_8: "❌ Блок подветви галереи",
 
     New_Flow_Tutorials_image_title: "Блок Изображение и Видео",
     New_Flow_Tutorials_image_description:

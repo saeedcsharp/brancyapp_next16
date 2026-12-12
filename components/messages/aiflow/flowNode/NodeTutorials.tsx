@@ -59,6 +59,31 @@ export const getNodeTutorials = (t: any): Record<string, TutorialContent> => ({
     ],
   },
 
+  product: {
+    title: t(LanguageKey.New_Flow_Tutorials_product_title),
+    description: t(LanguageKey.New_Flow_Tutorials_product_description),
+    usageType: t(LanguageKey.New_Flow_Tutorials_product_usageType),
+    features: [
+      t(LanguageKey.New_Flow_Tutorials_product_feature_1),
+      t(LanguageKey.New_Flow_Tutorials_product_feature_2),
+    ],
+    tips: [t(LanguageKey.New_Flow_Tutorials_product_tip_1), t(LanguageKey.New_Flow_Tutorials_product_tip_2)],
+    limitations: [
+      t(LanguageKey.New_Flow_Tutorials_product_limitation_1),
+      t(LanguageKey.New_Flow_Tutorials_product_limitation_2),
+    ],
+    connections: [
+      t(LanguageKey.New_Flow_Tutorials_text_connection_1),
+      t(LanguageKey.New_Flow_Tutorials_text_connection_2),
+      t(LanguageKey.New_Flow_Tutorials_text_connection_3),
+      t(LanguageKey.New_Flow_Tutorials_text_connection_4),
+      t(LanguageKey.New_Flow_Tutorials_text_connection_5),
+      t(LanguageKey.New_Flow_Tutorials_text_connection_6),
+      t(LanguageKey.New_Flow_Tutorials_text_connection_7),
+      t(LanguageKey.New_Flow_Tutorials_text_connection_8),
+    ],
+  },
+
   image: {
     title: t(LanguageKey.New_Flow_Tutorials_image_title),
     description: t(LanguageKey.New_Flow_Tutorials_image_description),
@@ -355,7 +380,7 @@ export const getNodeTutorials = (t: any): Record<string, TutorialContent> => ({
       t(LanguageKey.New_Flow_Tutorials_text_connection_4),
       t(LanguageKey.New_Flow_Tutorials_phonenumbergrabber_connection_2),
       t(LanguageKey.New_Flow_Tutorials_text_connection_6),
-      t(LanguageKey.New_Flow_Tutorials_text_connection_7),
+      t(LanguageKey.New_Flow_Tutorials_image_connection_7),
       t(LanguageKey.New_Flow_Tutorials_phonenumbergrabber_connection_3),
     ],
   },

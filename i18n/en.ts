@@ -2905,6 +2905,21 @@ export default {
     New_Flow_masterflow_block: "Sub Flow",
     New_Flow_masterflow_select: "Select a flow",
     New_Flow_masterflow_livetest: "The selected sub flow continues from here",
+    New_Flow_product_block: "Product Block",
+    New_Flow_add_product_block: "Add Product",
+    New_Flow_product_select: "Select a product",
+    New_Flow_product_livetest: "The selected product is sent here",
+    New_Flow_Tutorials_product_title: "Product Block",
+    New_Flow_Tutorials_product_description:
+      "This block sends a selected store product card to the user and then continues the flow through its output.",
+    New_Flow_Tutorials_product_usageType:
+      "Suitable for showcasing a specific product, guiding shoppers to purchase, and combining product offers with follow-up steps.",
+    New_Flow_Tutorials_product_feature_1: "Select any active product from your store catalog",
+    New_Flow_Tutorials_product_feature_2: "Supports the same input and output connections as the Text block",
+    New_Flow_Tutorials_product_tip_1: "Choose the exact product you want to present at this step of the flow",
+    New_Flow_Tutorials_product_tip_2: "Connect the output to a follow-up message, quick reply, or next block",
+    New_Flow_Tutorials_product_limitation_1: "A store product must be selected for this block",
+    New_Flow_Tutorials_product_limitation_2: "Follows the same connection rules as the Text block",
     New_Flow_Tutorials_buttongroup_title: "Button Group Block",
     New_Flow_Tutorials_buttongroup_description:
       "This block sends a message with up to three buttons; each button has its own output, and the block also has a regular output that continues the flow.",
@@ -3044,8 +3059,8 @@ export default {
     New_Flow_Tutorials_text_connection_4: "✅ Text Message Block",
     New_Flow_Tutorials_text_connection_5: "✅ Quick Reply Block",
     New_Flow_Tutorials_text_connection_6: "✅ Image & Video Block",
-    New_Flow_Tutorials_text_connection_7: "❌ Gallery Block",
-    New_Flow_Tutorials_text_connection_8: "✅ Gallery Sub-branch Block",
+    New_Flow_Tutorials_text_connection_7: "✅ Gallery Block",
+    New_Flow_Tutorials_text_connection_8: "❌ Gallery Sub-branch Block",
 
     New_Flow_Tutorials_image_title: "Image & Video Block",
     New_Flow_Tutorials_image_description:

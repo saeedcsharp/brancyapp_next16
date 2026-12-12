@@ -2963,6 +2963,23 @@ export default {
     New_Flow_masterflow_block: "Unterflow",
     New_Flow_masterflow_select: "Flow auswählen",
     New_Flow_masterflow_livetest: "Der ausgewählte Unterflow wird hier fortgesetzt",
+    New_Flow_product_block: "Produkt-Block",
+    New_Flow_add_product_block: "Produkt hinzufügen",
+    New_Flow_product_select: "Produkt auswählen",
+    New_Flow_product_livetest: "Das ausgewählte Produkt wird hier gesendet",
+    New_Flow_Tutorials_product_title: "Produkt-Block",
+    New_Flow_Tutorials_product_description:
+      "Dieser Block sendet ein ausgewähltes Shop-Produkt an den Nutzer und setzt den Flow anschließend über seinen Ausgang fort.",
+    New_Flow_Tutorials_product_usageType:
+      "Geeignet, um ein bestimmtes Produkt zu präsentieren, Käufer zum Kauf zu führen und Produktangebote mit Folgeschritten zu kombinieren.",
+    New_Flow_Tutorials_product_feature_1: "Wählen Sie ein beliebiges aktives Produkt aus Ihrem Shop-Katalog",
+    New_Flow_Tutorials_product_feature_2: "Unterstützt dieselben Ein- und Ausgangsverbindungen wie der Text-Block",
+    New_Flow_Tutorials_product_tip_1:
+      "Wählen Sie genau das Produkt aus, das in diesem Flow-Schritt gezeigt werden soll",
+    New_Flow_Tutorials_product_tip_2:
+      "Verbinden Sie den Ausgang mit einer Folgenachricht, Schnellantwort oder dem nächsten Block",
+    New_Flow_Tutorials_product_limitation_1: "Für diesen Block muss ein Shop-Produkt ausgewählt werden",
+    New_Flow_Tutorials_product_limitation_2: "Folgt denselben Verbindungsregeln wie der Text-Block",
     New_Flow_Tutorials_buttongroup_title: "Schaltflächengruppen-Block",
     New_Flow_Tutorials_buttongroup_description:
       "Dieser Block sendet eine Nachricht mit bis zu drei Schaltflächen; jede Schaltfläche hat einen eigenen Ausgang, und der Block hat zusätzlich einen normalen Ausgang, der den Flow fortsetzt.",
@@ -3110,8 +3127,8 @@ export default {
     New_Flow_Tutorials_text_connection_4: "✅ Textnachrichten-Block",
     New_Flow_Tutorials_text_connection_5: "✅ Schnellantwort-Block",
     New_Flow_Tutorials_text_connection_6: "✅ Bild & Video Block",
-    New_Flow_Tutorials_text_connection_7: "❌ Galerie-Block",
-    New_Flow_Tutorials_text_connection_8: "✅ Galerie-Unterblock",
+    New_Flow_Tutorials_text_connection_7: "✅ Galerie-Block",
+    New_Flow_Tutorials_text_connection_8: "❌ Galerie-Unterblock",
 
     New_Flow_Tutorials_image_title: "Bild- & Video-Block",
     New_Flow_Tutorials_image_description:

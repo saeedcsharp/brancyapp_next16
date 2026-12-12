@@ -228,6 +228,31 @@ export const LiveTestModal: React.FC<LiveTestModalProps> = ({ isOpen, onClose, e
           await cont();
           break;
         }
+        case "product": {
+          const productTitle = node.data?.title as string | undefined;
+          const productImage = node.data?.imageUrl ? baseMediaUrl + node.data.imageUrl : null;
+          setTyping(true);
+          await delay(450);
+          setTyping(false);
+          if (productImage || productTitle) {
+            appendBot({
+              kind: "generic",
+              items: [
+                {
+                  id: `prd_${node.id}`,
+                  nodeId: node.id,
+                  title: productTitle || t(LanguageKey.New_Flow_product_block),
+                  image: productImage,
+                },
+              ],
+              nodeId: node.id,
+            });
+          } else {
+            appendBot({ kind: "text", text: t(LanguageKey.New_Flow_product_livetest) });
+          }
+          await cont();
+          break;
+        }
         case "image": {
           const url = node.data?.tempUrl || baseMediaUrl + node.data.imageUrl;
           if (url) {

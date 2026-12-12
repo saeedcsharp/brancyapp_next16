@@ -2863,6 +2863,21 @@ export default {
     New_Flow_masterflow_block: "زیر فلو",
     New_Flow_masterflow_select: "یک فلو انتخاب کنید",
     New_Flow_masterflow_livetest: "زیر فلوی انتخاب‌شده از اینجا ادامه می‌یابد",
+    New_Flow_product_block: "بلوک محصول",
+    New_Flow_add_product_block: "اضافه‌کردن محصول",
+    New_Flow_product_select: "یک محصول انتخاب کنید",
+    New_Flow_product_livetest: "محصول انتخاب‌شده در اینجا ارسال می‌شود",
+    New_Flow_Tutorials_product_title: "بلوک محصول",
+    New_Flow_Tutorials_product_description:
+      "این بلوک محصول انتخاب‌شده از فروشگاه شما را برای کاربر ارسال می‌کند و سپس فلو را از خروجی خود ادامه می‌دهد.",
+    New_Flow_Tutorials_product_usageType:
+      "مناسب معرفی یک محصول مشخص، هدایت مشتری به خرید و ترکیب پیشنهاد محصول با مراحل بعدی فلو.",
+    New_Flow_Tutorials_product_feature_1: "امکان انتخاب محصول از لیست محصولات فروشگاه شما",
+    New_Flow_Tutorials_product_feature_2: "پشتیبانی از اتصالات ورودی و خروجی مشابه بلوک متن",
+    New_Flow_Tutorials_product_tip_1: "محصول دقیق مورد نظر خود را برای این مرحله از فلو انتخاب کنید",
+    New_Flow_Tutorials_product_tip_2: "خروجی بلوک را به پیام پیگیری، پاسخ سریع یا بلوک بعدی متصل کنید",
+    New_Flow_Tutorials_product_limitation_1: "برای این بلوک باید یک محصول انتخاب شود",
+    New_Flow_Tutorials_product_limitation_2: "قوانین اتصال این بلوک مشابه بلوک متن است",
     New_Flow_Tutorials_buttongroup_title: "بلوک گروه دکمه",
     New_Flow_Tutorials_buttongroup_description:
       "این بلوک پیامی با حداکثر سه دکمه می‌فرستد؛ هر دکمه خروجی مستقل دارد و بلوک یک خروجی معمولی هم دارد که فلو را ادامه می‌دهد.",
@@ -3008,8 +3023,8 @@ export default {
     New_Flow_Tutorials_text_connection_4: "✅ بلوک پیام متنی",
     New_Flow_Tutorials_text_connection_5: "✅ بلوک پاسخ سریع",
     New_Flow_Tutorials_text_connection_6: "✅ بلوک تصویر و ویدیو",
-    New_Flow_Tutorials_text_connection_7: "❌ بلوک گالری",
-    New_Flow_Tutorials_text_connection_8: "✅ بلوک زیرشاخه گالری",
+    New_Flow_Tutorials_text_connection_7: "✅ بلوک گالری",
+    New_Flow_Tutorials_text_connection_8: "❌ بلوک زیرشاخه گالری",
 
     // image
     New_Flow_Tutorials_image_title: "بلوک تصویر و ویدیو",

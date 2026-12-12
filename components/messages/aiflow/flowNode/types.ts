@@ -15,6 +15,7 @@ export interface NodeData {
   id: string;
   type:
     | "text"
+    | "product"
     | "image"
     | "imagegallery"
     | "voice"

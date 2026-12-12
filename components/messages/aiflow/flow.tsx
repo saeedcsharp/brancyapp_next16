@@ -1,11 +1,14 @@
 // #region IMPORTS AND EXPORTS
 import { useSession } from "next-auth/react";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import Dotmenu from "brancy/components/design/dotMenu/dotMenu";
 import InputBox from "brancy/components/design/inputBox/inputBox";
+import Modal from "brancy/components/design/modal";
 import Tooltip from "brancy/components/design/tooltip/tooltip";
+import SelectProduct from "brancy/components/messages/popups/selectProduct";
 import {
   AiNode,
   aiNodeClassName,
@@ -16,6 +19,7 @@ import {
   ImageGalleryNode,
   OnMessageNode,
   PhoneNumberGrabberNode,
+  ProductNode,
   QuickReplyNode,
   ButtonGroupNode,
   MasterFlowNode,
@@ -34,6 +38,7 @@ import {
   getImageGalleryNodeHeight,
   getOnMessageNodeHeight,
   getPhoneNumberGrabberNodeHeight,
+  getProductNodeHeight,
   getQuickReplyNodeHeight,
   getTextNodeHeight,
   getVoiceNodeHeight,
@@ -42,6 +47,7 @@ import {
   imagegalleryNodeClassName,
   onmessageNodeClassName,
   phonenumbergrabberNodeClassName,
+  productNodeClassName,
   quickreplyNodeClassName,
   textNodeClassName,
   voiceNodeClassName,
@@ -202,6 +208,7 @@ interface NodeData {
   id: string;
   type:
     | "text"
+    | "product"
     | "image"
     | "imagegallery"
     | "voice"
@@ -310,6 +317,7 @@ type NodeType =
   | "weblink"
   | "voice"
   | "text"
+  | "product"
   | "quickreply"
   | "buttongroup"
   | "image"
@@ -361,6 +369,19 @@ const INPUT_CONNECTION_RULES: Record<NodeType, Partial<Record<NodeType, number>>
     weblink: 1,
     voice: 1,
     text: 1,
+    product: 1,
+    quickreply: 1,
+    image: 1,
+    generic: 0,
+    genericitem: 1,
+    phonenumbergrabber: 1,
+  },
+  product: {
+    onmessage: 1,
+    weblink: 1,
+    voice: 1,
+    text: 1,
+    product: 1,
     quickreply: 1,
     image: 1,
     generic: 0,
@@ -494,6 +515,19 @@ const OUTPUT_CONNECTION_RULES: Record<NodeType, Partial<Record<NodeType, number>
     weblink: 1,
     voice: 1,
     text: 1,
+    product: 1,
+    quickreply: 1,
+    image: 1,
+    generic: 1,
+    genericitem: 0,
+    phonenumbergrabber: 1,
+  },
+  product: {
+    onmessage: 0,
+    weblink: 1,
+    voice: 1,
+    text: 1,
+    product: 1,
     quickreply: 1,
     image: 1,
     generic: 1,
@@ -740,6 +774,7 @@ const generateId = () => `node_${Date.now()}_${Math.random().toString(36).substr
 const getNodeClassName = (nodeType: string): string => {
   const classNameMap: Record<string, string> = {
     text: textNodeClassName,
+    product: productNodeClassName,
     image: imageNodeClassName,
     imagegallery: imagegalleryNodeClassName,
     voice: voiceNodeClassName,
@@ -764,6 +799,7 @@ const getNodeClassName = (nodeType: string): string => {
 const getNodeTypeTranslationKey = (nodeType: string): LanguageKey => {
   const translationMap: Record<string, LanguageKey> = {
     text: LanguageKey.New_Flow_text_block,
+    product: LanguageKey.New_Flow_product_block,
     image: LanguageKey.New_Flow_imageorvideo_block,
     imagegallery: LanguageKey.New_Flow_imagegallery_block,
     voice: LanguageKey.New_Flow_voice_block,
@@ -815,6 +851,7 @@ const snapToGrid = (value: number, gridSize: number, enabled: boolean): number =
 const getNodeTypeColor = (nodeType: string): string => {
   const colorMap: Record<string, string> = {
     text: "#E934DD",
+    product: "#0984e3",
     image: "#8F3AFF",
     imagegallery: "#B06BFF",
     voice: "#e74c3c",
@@ -926,6 +963,8 @@ const autoLayout = (nodes: NodeData[], connections: Connection[]): NodeData[] =>
     switch (node.type) {
       case "text":
         return getTextNodeHeight(node);
+      case "product":
+        return getProductNodeHeight(node);
       case "image":
         return getImageNodeHeight(node);
       case "imagegallery":
@@ -1137,6 +1176,7 @@ export default function Flow({
 
   // State برای نمایش مودال تنظیمات (Settings Modal)
   const [settingModalVisible, setSettingModalVisible] = useState<boolean>(false);
+  const [productPickerNodeId, setProductPickerNodeId] = useState<string | null>(null);
 
   // State برای شناسه یکتا و عنوان Flow
   const [flowTitle, setFlowTitle] = useState<string>(() => {
@@ -1411,6 +1451,9 @@ export default function Flow({
       if (type === "masterflow") {
         newNode.outputs = [];
         newNode.data = { masterFlowId: "", flowTitle: "" };
+      }
+      if (type === "product") {
+        newNode.data = { productId: "", title: "", imageUrl: "" };
       }
       updateStateWithHistory((prev) => ({
         ...prev,
@@ -2140,6 +2183,8 @@ export default function Flow({
       switch (node.type) {
         case "text":
           return getTextNodeHeight(node);
+        case "product":
+          return getProductNodeHeight(node);
         case "image":
           return getImageNodeHeight(node);
         case "imagegallery":
@@ -2955,6 +3000,9 @@ export default function Flow({
       switch (node.type) {
         case "text":
           bodyHeight = getTextNodeHeight(node);
+          break;
+        case "product":
+          bodyHeight = getProductNodeHeight(node);
           break;
         case "image":
           bodyHeight = getImageNodeHeight(node);
@@ -4548,6 +4596,23 @@ export default function Flow({
                 </button>
               </Tooltip>
 
+              <Tooltip tooltipValue={t(LanguageKey.New_Flow_add_product_block)} position="top">
+                <button onClick={() => addNode("product")} className={styles.toolbardesktopitem}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    stroke="var(--text-h1)"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="1.5"
+                    width="24px"
+                    height="24px"
+                    fill="none"
+                    viewBox="0 0 24 25">
+                    <path d="M6 3.5 3 7.5v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-13l-3-4ZM3 7.5h18M16 11.5a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </Tooltip>
+
               <Tooltip tooltipValue={t(LanguageKey.New_Flow_add_image_block)} position="top">
                 <button onClick={() => addNode("image")} className={styles.toolbardesktopitem}>
                   <svg
@@ -5129,6 +5194,26 @@ export default function Flow({
                     </svg>
                     <span>{t(LanguageKey.New_Flow_add_text_block)}</span>
                   </button>
+                  <button
+                    onClick={() => {
+                      addNode("product");
+                      setShowMobileMenu(false);
+                    }}
+                    className={styles.mobilemenuitem}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      stroke="var(--text-h1)"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="1.5"
+                      width="20px"
+                      height="20px"
+                      fill="none"
+                      viewBox="0 0 24 25">
+                      <path d="M6 3.5 3 7.5v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-13l-3-4ZM3 7.5h18M16 11.5a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span>{t(LanguageKey.New_Flow_add_product_block)}</span>
+                  </button>
                   <label className={styles.mobilemenuitem}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -5392,6 +5477,13 @@ export default function Flow({
                   <div className={styles.nodeBody}>
                     {node.type === "onmessage" && <OnMessageNode node={node} updateNodeData={updateNodeData} />}
                     {node.type === "text" && <TextNode node={node} updateNodeData={updateNodeData} />}
+                    {node.type === "product" && (
+                      <ProductNode
+                        node={node}
+                        updateNodeData={updateNodeData}
+                        onOpenProductPicker={() => setProductPickerNodeId(node.id)}
+                      />
+                    )}
                     {node.type === "weblink" && <WeblinkNode node={node} updateNodeData={updateNodeData} />}
                     {node.type === "ai" && <AiNode node={node} updateNodeData={updateNodeData} />}
                     {node.type === "masterflow" && (
@@ -5763,6 +5855,32 @@ export default function Flow({
             </div>
           );
         })()}
+
+      {typeof document !== "undefined" &&
+        createPortal(
+          <Modal
+            closePopup={() => setProductPickerNodeId(null)}
+            classNamePopup="popup"
+            showContent={productPickerNodeId !== null}>
+            {productPickerNodeId !== null && (
+              <SelectProduct
+                removeMask={() => setProductPickerNodeId(null)}
+                backToAutoreply={() => setProductPickerNodeId(null)}
+                saveSelectProduct={(product) => {
+                  if (product?.productId) {
+                    updateNodeData(productPickerNodeId, {
+                      productId: product.productId,
+                      title: product.title || "",
+                      imageUrl: product.thumbnailMediaUrl || "",
+                    });
+                  }
+                  setProductPickerNodeId(null);
+                }}
+              />
+            )}
+          </Modal>,
+          document.body,
+        )}
     </div>
   );
 }

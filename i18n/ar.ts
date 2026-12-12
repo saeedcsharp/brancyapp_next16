@@ -2795,6 +2795,21 @@ export default {
     New_Flow_masterflow_block: "تدفق فرعي",
     New_Flow_masterflow_select: "اختر تدفقًا",
     New_Flow_masterflow_livetest: "يستمر التدفق الفرعي المحدد من هنا",
+    New_Flow_product_block: "كتلة المنتج",
+    New_Flow_add_product_block: "إضافة منتج",
+    New_Flow_product_select: "اختر منتجًا",
+    New_Flow_product_livetest: "يتم إرسال المنتج المحدد هنا",
+    New_Flow_Tutorials_product_title: "كتلة المنتج",
+    New_Flow_Tutorials_product_description:
+      "ترسل هذه الكتلة بطاقة المنتج المحدد من متجرك إلى المستخدم ثم تواصل التدفق عبر مخرجها.",
+    New_Flow_Tutorials_product_usageType:
+      "مناسبة لعرض منتج محدد وتوجيه العملاء للشراء ودمج عروض المنتجات مع الخطوات التالية.",
+    New_Flow_Tutorials_product_feature_1: "اختيار أي منتج نشط من كتالوج متجرك",
+    New_Flow_Tutorials_product_feature_2: "تدعم نفس اتصالات الإدخال والإخراج الخاصة بكتلة النص",
+    New_Flow_Tutorials_product_tip_1: "اختر المنتج الدقيق الذي تريد عرضه في هذه المرحلة من التدفق",
+    New_Flow_Tutorials_product_tip_2: "صل المخرج برسالة متابعة أو رد سريع أو الكتلة التالية",
+    New_Flow_Tutorials_product_limitation_1: "يجب اختيار منتج من المتجر لهذه الكتلة",
+    New_Flow_Tutorials_product_limitation_2: "تتبع نفس قواعد الاتصال الخاصة بكتلة النص",
     New_Flow_Tutorials_buttongroup_title: "كتلة مجموعة الأزرار",
     New_Flow_Tutorials_buttongroup_description:
       "ترسل هذه الكتلة رسالة مع ثلاثة أزرار كحد أقصى؛ لكل زر مخرج مستقل، وللكتلة أيضًا مخرج عادي يواصل التدفق.",
@@ -2929,8 +2944,8 @@ export default {
     New_Flow_Tutorials_text_connection_4: "✅ كتلة رسالة نصية",
     New_Flow_Tutorials_text_connection_5: "✅ كتلة الرد السريع",
     New_Flow_Tutorials_text_connection_6: "✅ كتلة صورة وفيديو",
-    New_Flow_Tutorials_text_connection_7: "❌ كتلة معرض",
-    New_Flow_Tutorials_text_connection_8: "✅ كتلة فرعية للمعرض",
+    New_Flow_Tutorials_text_connection_7: "✅ كتلة معرض",
+    New_Flow_Tutorials_text_connection_8: "❌ كتلة فرعية للمعرض",
 
     New_Flow_Tutorials_image_title: "كتلة الصورة والفيديو",
     New_Flow_Tutorials_image_description:

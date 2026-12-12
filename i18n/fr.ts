@@ -2981,6 +2981,23 @@ export default {
     New_Flow_masterflow_block: "Sous-flux",
     New_Flow_masterflow_select: "Sélectionner un flux",
     New_Flow_masterflow_livetest: "Le sous-flux sélectionné continue à partir d’ici",
+    New_Flow_product_block: "Bloc Produit",
+    New_Flow_add_product_block: "Ajouter un produit",
+    New_Flow_product_select: "Sélectionner un produit",
+    New_Flow_product_livetest: "Le produit sélectionné est envoyé ici",
+    New_Flow_Tutorials_product_title: "Bloc Produit",
+    New_Flow_Tutorials_product_description:
+      "Ce bloc envoie une fiche produit sélectionnée de votre boutique à l'utilisateur, puis poursuit le flux via sa sortie.",
+    New_Flow_Tutorials_product_usageType:
+      "Adapté pour présenter un produit précis, guider les acheteurs vers l'achat et combiner des offres produit avec les étapes suivantes.",
+    New_Flow_Tutorials_product_feature_1:
+      "Sélectionnez n'importe quel produit actif dans le catalogue de votre boutique",
+    New_Flow_Tutorials_product_feature_2:
+      "Prend en charge les mêmes connexions d'entrée et de sortie que le bloc Texte",
+    New_Flow_Tutorials_product_tip_1: "Choisissez le produit exact que vous souhaitez présenter à cette étape du flux",
+    New_Flow_Tutorials_product_tip_2: "Reliez la sortie à un message de suivi, une réponse rapide ou au bloc suivant",
+    New_Flow_Tutorials_product_limitation_1: "Un produit de la boutique doit être sélectionné pour ce bloc",
+    New_Flow_Tutorials_product_limitation_2: "Suit les mêmes règles de connexion que le bloc Texte",
     New_Flow_Tutorials_buttongroup_title: "Bloc Groupe de boutons",
     New_Flow_Tutorials_buttongroup_description:
       "Ce bloc envoie un message avec jusqu'à trois boutons ; chaque bouton a sa propre sortie, et le bloc possède aussi une sortie classique qui poursuit le flux.",
@@ -3123,8 +3140,8 @@ export default {
     New_Flow_Tutorials_text_connection_4: "✅ Bloc Message Texte",
     New_Flow_Tutorials_text_connection_5: "✅ Bloc Réponse Rapide",
     New_Flow_Tutorials_text_connection_6: "✅ Bloc Image & Vidéo",
-    New_Flow_Tutorials_text_connection_7: "❌ Bloc Galerie",
-    New_Flow_Tutorials_text_connection_8: "✅ Bloc Sous-branche Galerie",
+    New_Flow_Tutorials_text_connection_7: "✅ Bloc Galerie",
+    New_Flow_Tutorials_text_connection_8: "❌ Bloc Sous-branche Galerie",
 
     New_Flow_Tutorials_image_title: "Bloc Image & Vidéo",
     New_Flow_Tutorials_image_description:

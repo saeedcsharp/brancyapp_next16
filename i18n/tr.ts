@@ -2894,6 +2894,21 @@ export default {
     New_Flow_masterflow_block: "Alt Akış",
     New_Flow_masterflow_select: "Bir akış seçin",
     New_Flow_masterflow_livetest: "Seçilen alt akış buradan devam ediyor",
+    New_Flow_product_block: "Ürün Bloğu",
+    New_Flow_add_product_block: "Ürün Ekle",
+    New_Flow_product_select: "Bir ürün seçin",
+    New_Flow_product_livetest: "Seçilen ürün burada gönderilir",
+    New_Flow_Tutorials_product_title: "Ürün Bloğu",
+    New_Flow_Tutorials_product_description:
+      "Bu blok mağazanızdan seçilen bir ürünü kullanıcıya gönderir ve ardından çıkışı üzerinden akışı sürdürür.",
+    New_Flow_Tutorials_product_usageType:
+      "Belirli bir ürünü tanıtmak, müşterileri satın almaya yönlendirmek ve ürün tekliflerini sonraki adımlarla birleştirmek için uygundur.",
+    New_Flow_Tutorials_product_feature_1: "Mağaza kataloğunuzdan herhangi bir aktif ürünü seçin",
+    New_Flow_Tutorials_product_feature_2: "Metin bloğuyla aynı giriş ve çıkış bağlantılarını destekler",
+    New_Flow_Tutorials_product_tip_1: "Akışın bu adımında sunmak istediğiniz tam ürünü seçin",
+    New_Flow_Tutorials_product_tip_2: "Çıkışı bir takip mesajına, hızlı yanıta veya sonraki bloğa bağlayın",
+    New_Flow_Tutorials_product_limitation_1: "Bu blok için bir mağaza ürünü seçilmelidir",
+    New_Flow_Tutorials_product_limitation_2: "Metin bloğuyla aynı bağlantı kurallarına uyar",
     New_Flow_Tutorials_buttongroup_title: "Buton Grubu Bloğu",
     New_Flow_Tutorials_buttongroup_description:
       "Bu blok en fazla üç butonlu bir mesaj gönderir; her butonun kendi çıkışı vardır ve bloğun akışı sürdüren normal bir çıkışı da bulunur.",
@@ -3031,8 +3046,8 @@ export default {
     New_Flow_Tutorials_text_connection_4: "✅ Metin Mesaj Bloğu",
     New_Flow_Tutorials_text_connection_5: "✅ Hızlı Yanıt Bloğu",
     New_Flow_Tutorials_text_connection_6: "✅ Resim & Video Bloğu",
-    New_Flow_Tutorials_text_connection_7: "❌ Galeri Bloğu",
-    New_Flow_Tutorials_text_connection_8: "✅ Galeri Alt Dal Bloğu",
+    New_Flow_Tutorials_text_connection_7: "✅ Galeri Bloğu",
+    New_Flow_Tutorials_text_connection_8: "❌ Galeri Alt Dal Bloğu",
 
     New_Flow_Tutorials_image_title: "Görsel & Video Bloku",
     New_Flow_Tutorials_image_description:

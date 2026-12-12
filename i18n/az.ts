@@ -2855,6 +2855,21 @@ export default {
     New_Flow_masterflow_block: "Alt axın",
     New_Flow_masterflow_select: "Axın seçin",
     New_Flow_masterflow_livetest: "Seçilmiş alt axın buradan davam edir",
+    New_Flow_product_block: "Məhsul Bloku",
+    New_Flow_add_product_block: "Məhsul Əlavə Et",
+    New_Flow_product_select: "Bir məhsul seçin",
+    New_Flow_product_livetest: "Seçilmiş məhsul burada göndərilir",
+    New_Flow_Tutorials_product_title: "Məhsul Bloku",
+    New_Flow_Tutorials_product_description:
+      "Bu blok mağazanızdan seçilmiş məhsulu istifadəçiyə göndərir və çıxışı vasitəsilə axını davam etdirir.",
+    New_Flow_Tutorials_product_usageType:
+      "Konkret məhsulu təqdim etmək, alıcıları alışa yönləndirmək və məhsul təkliflərini növbəti addımlarla birləşdirmək üçün uyğundur.",
+    New_Flow_Tutorials_product_feature_1: "Mağaza kataloqunuzdan istənilən aktiv məhsulu seçin",
+    New_Flow_Tutorials_product_feature_2: "Mətn bloku ilə eyni giriş və çıxış əlaqələrini dəstəkləyir",
+    New_Flow_Tutorials_product_tip_1: "Axının bu mərhələsində təqdim etmək istədiyiniz dəqiq məhsulu seçin",
+    New_Flow_Tutorials_product_tip_2: "Çıxışı növbəti mesaja, sürətli cavaba və ya növbəti bloka qoşun",
+    New_Flow_Tutorials_product_limitation_1: "Bu blok üçün mağaza məhsulu seçilməlidir",
+    New_Flow_Tutorials_product_limitation_2: "Mətn bloku ilə eyni bağlantı qaydalarına tabedir",
     New_Flow_Tutorials_buttongroup_title: "Düymə Qrupu Bloku",
     New_Flow_Tutorials_buttongroup_description:
       "Bu blok maksimum üç düyməli mesaj göndərir; hər düymənin ayrı çıxışı var, blokun isə axını davam etdirən adi çıxışı da var.",
@@ -2994,8 +3009,8 @@ export default {
     New_Flow_Tutorials_text_connection_4: "✅ Mətn Mesajı Bloku",
     New_Flow_Tutorials_text_connection_5: "✅ Tez Cavab Bloku",
     New_Flow_Tutorials_text_connection_6: "✅ Şəkil & Video Bloku",
-    New_Flow_Tutorials_text_connection_7: "❌ Qalereya Bloku",
-    New_Flow_Tutorials_text_connection_8: "✅ Qalereya Alt-Bloqu",
+    New_Flow_Tutorials_text_connection_7: "✅ Qalereya Bloku",
+    New_Flow_Tutorials_text_connection_8: "❌ Qalereya Alt-Bloqu",
 
     New_Flow_Tutorials_image_title: "Şəkil & Video Bloku",
     New_Flow_Tutorials_image_description:
