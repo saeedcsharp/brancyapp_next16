@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useTranslation } from "react-i18next";
 import { LanguageKey } from "brancy/i18n/languageKeys";
@@ -50,29 +50,52 @@ export const AiNode: React.FC<BaseNodeProps> = ({ node, updateNodeData }) => {
     };
   }, [session]);
 
+  const savedPromptId = node.data?.promptId ? String(node.data.promptId) : "";
+  const savedPromptTitle: string = node.data?.promptTitle ?? "";
+
+  const options = useMemo<React.JSX.Element[]>(
+    () => [
+      <div key="" id="">
+        {t(LanguageKey.New_Flow_ai_select)}
+      </div>,
+      ...(savedPromptId && !prompts.some((p) => p.promptId === savedPromptId)
+        ? [
+            <div key={savedPromptId} id={savedPromptId}>
+              {savedPromptTitle || savedPromptId}
+            </div>,
+          ]
+        : []),
+      ...prompts.map((p) => (
+        <div key={p.promptId} id={p.promptId}>
+          {p.title}
+        </div>
+      )),
+    ],
+    [prompts, savedPromptId, savedPromptTitle, t],
+  );
+
+  const selectedIndex = useMemo(() => {
+    if (!savedPromptId) return 0;
+    const idx = options.findIndex((opt) => opt.props.id === savedPromptId);
+    return idx === -1 ? 0 : idx;
+  }, [options, savedPromptId]);
+
   return (
     <div className={styles.container}>
       <DragDrop
-        data={[
-          <div key="" id="">
-            {t(LanguageKey.New_Flow_ai_select)}
-          </div>,
-          ...(node.data?.promptId && !prompts.some((p) => p.promptId === node.data.promptId)
-            ? [
-                <div key={node.data.promptId} id={node.data.promptId}>
-                  {node.data.promptTitle || node.data.promptId}
-                </div>,
-              ]
-            : []),
-          ...prompts.map((p) => (
-            <div key={p.promptId} id={p.promptId}>
-              {p.title}
-            </div>
-          )),
-        ]}
+        data={options}
+        item={selectedIndex}
         handleOptionSelect={(id: string) => {
+          if (!id) {
+            updateNodeData(node.id, { promptId: "", promptTitle: "" });
+            return;
+          }
           const selected = prompts.find((p) => p.promptId === id);
-          updateNodeData(node.id, { promptId: selected?.promptId ?? "", promptTitle: selected?.title ?? "" });
+          if (selected) {
+            updateNodeData(node.id, { promptId: selected.promptId, promptTitle: selected.title });
+          } else if (id === savedPromptId) {
+            updateNodeData(node.id, { promptId: savedPromptId, promptTitle: savedPromptTitle });
+          }
         }}
       />
     </div>
