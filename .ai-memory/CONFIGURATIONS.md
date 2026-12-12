@@ -17,6 +17,8 @@
   - `IRAN_EXTRA_COUNTRY_CODES` (server-only, runtime): comma-separated country codes treated like `IR` by `app/redirectInterface/page.tsx` (e.g. `AZ`). Empty/unset means only `IR`.
   - `NEXT_PUBLIC_BASE_APP_URL` (client/build-time, optional fallback): build-time fallback for `APP_DOMAIN` in `helper/apiBaseUrl.ts` when `APP_DOMAIN` is not set at runtime.
 - `.vscode/mcp.json`: team-shared, documentation-only Patran Swagger MCP configuration.
+- `.github/agents/*.agent.md`: project-scoped custom Copilot agents (`brancy-ui.agent.md`, `brancy-api.agent.md`, `brancy-reviewer.agent.md`).
+- `.github/skills/*/SKILL.md`: project-scoped Copilot skills (`brancy-i18n-docs-sync`, `brancy-build-verify`).
 
 ## Modification Guidelines
 
