@@ -10,9 +10,6 @@ import { LiveTestModal } from "brancy/components/messages/aiflow/flowNode";
 import { TutorialModalContent } from "brancy/components/messages/aiflow/flowNode/NodeTutorials";
 import { SettingModal } from "brancy/components/messages/aiflow/flowNode/settingmodal";
 import AIToolsSettings from "brancy/components/messages/aiflow/popup/AIToolsSettings";
-import ConnectAutomationToPost, {
-  PostAutomation,
-} from "brancy/components/messages/aiflow/popup/connectAutomationToPost";
 import LiveChat from "brancy/components/messages/aiflow/popup/liveChat";
 import { NotifType, notify, ResponseType } from "brancy/components/notifications/notificationBox";
 import Loading from "brancy/components/notOk/loading";
@@ -34,7 +31,7 @@ import { useSession } from "next-auth/react";
 import router, { useRouter } from "next/router";
 import { ComponentProps, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import AutomationDashboard, { AutomationSort, automationIdentity } from "./automationDashboard";
+import AutomationDashboard, { AutomationSort, PostAutomation, automationIdentity } from "./automationDashboard";
 import { useAutomationPosts } from "./useAutomationPosts";
 import styles from "./flowAndAIIBox.module.css";
 
@@ -199,7 +196,6 @@ export default function FlowAndAIInbox() {
   const [showNewFlowModal, setShowNewFlowModal] = useState(false);
   const [newFlowSettings, setNewFlowSettings] = useState<NewFlowSettings | null>(null);
   const [newFlowDraft, setNewFlowDraft] = useState<ITotalMasterFlow | null>(null);
-  const [connectingAutomation, setConnectingAutomation] = useState<PostAutomation | null>(null);
   const [aiTools, setAITools] = useState<IAITools[]>([]);
   const [showAIToolsSettings, setShowAIToolsSettings] = useState(false);
   const [selectedAITool, setSelectedAITool] = useState<IAITools | null>(null);
@@ -553,7 +549,7 @@ export default function FlowAndAIInbox() {
                 if (automation.type === "ai") setAIPromptTools([]);
                 setUserSelectedId(automationIdentity(automation));
               }}
-              onConnect={setConnectingAutomation}
+              onConnect={() => void routerHook.push("/page/posts")}
               canConnect={(automation) =>
                 posts.allowed && (automation.type === "ai" || !!session?.user.messagePermission)
               }
@@ -642,14 +638,6 @@ export default function FlowAndAIInbox() {
           onAddTool={(tool) => addToolRef.current?.(tool)}
         />
       </Modal>
-      {connectingAutomation && (
-        <ConnectAutomationToPost
-          key={`${connectingAutomation.type}-${automationIdentity(connectingAutomation)}`}
-          automation={connectingAutomation}
-          onClose={() => setConnectingAutomation(null)}
-          onConnected={posts.onConnected}
-        />
-      )}
       <NewFlowModal
         open={showNewFlowModal && toggleOrder === ToggleOrder.FirstToggle && !loading}
         onClose={() => setShowNewFlowModal(false)}

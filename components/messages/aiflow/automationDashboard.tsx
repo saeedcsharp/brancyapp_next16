@@ -10,15 +10,16 @@ import { getThumbnailStyle } from "brancy/helper/getThumbnailColor";
 import initialzedTime, { convertToMilliseconds } from "brancy/helper/manageTimer";
 import { LanguageKey } from "brancy/i18n";
 import { MediaProductType } from "brancy/models/enums";
-import { IRelatedAutomationGeneral } from "brancy/models/interfaces";
+import { IRelatedAutomationGeneral, ITotalMasterFlow, ITotalPrompt } from "brancy/models/interfaces";
 import { useRouter } from "next/navigation";
 import { ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DateObject } from "react-multi-date-picker";
-import { PostAutomation } from "./popup/connectAutomationToPost";
 import { AutomationPost } from "./useAutomationPosts";
 import styles from "./flowAndAIIBox.module.css";
 import Soon from "brancy/components/notOk/soon";
+
+export type PostAutomation = { type: "flow"; flow: ITotalMasterFlow } | { type: "ai"; prompt: ITotalPrompt };
 
 export type AutomationSort = "newest" | "oldest" | "title";
 

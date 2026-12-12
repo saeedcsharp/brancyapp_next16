@@ -5,7 +5,7 @@ import { LoginStatus, RoleAccess } from "brancy/helper/loadingStatus";
 import { PartnerRole } from "brancy/models/enums";
 import { IRelatedAutomation, IRelatedAutomationGeneral, IShortPostInfo } from "brancy/models/interfaces";
 import { Session } from "next-auth";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type AutomationType = "flow" | "ai";
 
@@ -28,7 +28,6 @@ export function useAutomationPosts(session: Session | null, flowIds: string[], p
     RoleAccess(session, PartnerRole.Comment);
   const [related, setRelated] = useState<Record<string, AutomationPost[]>>({});
   const [generals, setGenerals] = useState<Record<string, IRelatedAutomationGeneral[]>>({});
-  const [saved, setSaved] = useState(() => new Map<number, AutomationPost>());
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [revision, setRevision] = useState(0);
   const loaded = useRef(new Set<string>());
@@ -43,7 +42,6 @@ export function useAutomationPosts(session: Session | null, flowIds: string[], p
       loaded.current.clear();
       setRelated({});
       setGenerals({});
-      setSaved(new Map());
     }
     if (!allowed) return;
     const groups = (
@@ -116,22 +114,7 @@ export function useAutomationPosts(session: Session | null, flowIds: string[], p
     return () => controller.abort();
   }, [session, accountId, allowed, flowKey, promptKey, revision]);
 
-  const connections = useMemo(
-    () =>
-      allowed
-        ? [
-            ...Object.values(related)
-              .flat()
-              .filter((connection) => !saved.has(connection.post.postId)),
-            ...saved.values(),
-          ]
-        : [],
-    [allowed, related, saved],
-  );
-
-  const onConnected = useCallback((connection: AutomationPost) => {
-    setSaved((previous) => new Map(previous).set(connection.post.postId, connection));
-  }, []);
+  const connections = useMemo(() => (allowed ? Object.values(related).flat() : []), [allowed, related]);
 
   return {
     connections,
@@ -139,6 +122,5 @@ export function useAutomationPosts(session: Session | null, flowIds: string[], p
     status,
     allowed,
     retry: () => setRevision((value) => value + 1),
-    onConnected,
   };
 }
