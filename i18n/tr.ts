@@ -2785,9 +2785,9 @@ export default {
     AIFlow_connect_post_incompatible:
       "Bu akış yorumlara özel yanıt vermeye uygun değil. Bağlamadan önce düzenleyip kaydedin.",
     AIFlow_retry: "Tekrar dene",
-    AIPrompt_connect_post_access: "Instagram yorum izni ile Otomasyon ve Yorum erişimi gereklidir.",
+    AIPrompt_connect_post_access: "Instagram yorum ve mesaj izinleri ile Otomasyon ve Yorum erişimi gereklidir.",
     AIPrompt_connect_post_confirm:
-      "Bu yapay zekâ gönderinin mevcut otomatik yanıtının yerini alır ve etkinleştirilir. Anahtar kelimeler ve eşleştirme ayarları korunur; anahtar kelime yoksa tüm yorumlar yanıtlanır. Özel gönderim yalnızca mesaj izni varsa korunur; aksi hâlde yanıtlar yorum olarak gönderilir.",
+      "Bu yapay zekâ gönderinin mevcut otomatik yanıtının yerini alır ve özel yanıtları etkinleştirir. Anahtar kelimeler ve eşleştirme ayarları korunur; anahtar kelime yoksa tüm yorumlara özel yanıt gönderilir.",
     AIPrompt_connect_post_resume:
       "Yapay zekâ bağlantısı kaydedildi ancak etkinleştirme başarısız oldu. Yeniden etkinleştirmeyi deneyin.",
     messagesetting_PhoneNumbers: "Telefon Numaraları",

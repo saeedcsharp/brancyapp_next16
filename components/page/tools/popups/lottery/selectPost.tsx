@@ -130,7 +130,9 @@ const SelectPost = (props: {
       {loading && <Loading />}
       {!loading && (
         <>
-          <div id="modal-title" className="title">{props.title ?? t(LanguageKey.pageLottery_SelectaPost)}</div>
+          <div id="modal-title" className="title">
+            {props.title ?? t(LanguageKey.pageLottery_SelectaPost)}
+          </div>
           <div ref={containerRef} className={styles.thumbnailsContainer}>
             {post.length === 0 && !failed && <div className="explain">{t(LanguageKey.noresult)}</div>}
             {post.map((v) => (

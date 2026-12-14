@@ -2793,9 +2793,9 @@ export default {
     AIFlow_connect_post_incompatible:
       "This flow is not compatible with private comment replies. Edit and save the flow before connecting it.",
     AIFlow_retry: "Try again",
-    AIPrompt_connect_post_access: "Instagram comment permission and Automation and Comment access are required.",
+    AIPrompt_connect_post_access: "Comment and message permissions, plus Automation and Comment access, are required.",
     AIPrompt_connect_post_confirm:
-      "This replaces the post's current automatic reply with this AI prompt and activates it. Existing keywords and matching settings are kept; without keywords, all comments receive a reply. Private delivery is kept only when message permission is available; otherwise replies are sent as comments.",
+      "This replaces the post's current automatic reply with this AI prompt and activates private replies. Existing keywords and matching settings are kept; without keywords, all comments receive a private reply.",
     AIPrompt_connect_post_resume: "The AI connection was saved, but activation failed. Try activating it again.",
     messagesetting_PhoneNumbers: "Phone Numbers",
     messagesetting_PhoneNumbersExplain: "Phone numbers collected from your customers through Flows",

@@ -2872,9 +2872,9 @@ export default {
       "Ce flux est incompatible avec les réponses privées aux commentaires. Modifiez-le et enregistrez-le avant de l'associer.",
     AIFlow_retry: "Réessayer",
     AIPrompt_connect_post_access:
-      "L'autorisation de commentaires Instagram et les accès Automatisation et Commentaires sont requis.",
+      "Les autorisations Instagram de commentaires et de messages et les accès Automatisation et Commentaires sont requis.",
     AIPrompt_connect_post_confirm:
-      "Cette IA remplace la réponse automatique actuelle de la publication et est activée. Les mots-clés et leur mode de correspondance sont conservés ; sans mots-clés, tous les commentaires reçoivent une réponse. L'envoi privé est conservé uniquement si l'autorisation de messages est disponible ; sinon, les réponses sont envoyées en commentaires.",
+      "Cette IA remplace la réponse automatique actuelle de la publication et active les réponses privées. Les mots-clés et leur mode de correspondance sont conservés ; sans mots-clés, tous les commentaires reçoivent une réponse privée.",
     AIPrompt_connect_post_resume:
       "L'association de l'IA est enregistrée, mais l'activation a échoué. Réessayez de l'activer.",
     messagesetting_PhoneNumbers: "Numéros de téléphone",

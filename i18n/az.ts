@@ -2746,9 +2746,10 @@ export default {
     AIFlow_connect_post_incompatible:
       "Bu axın şərhlərə şəxsi cavab verməklə uyğun deyil. Qoşmazdan əvvəl redaktə edib yadda saxlayın.",
     AIFlow_retry: "Yenidən cəhd et",
-    AIPrompt_connect_post_access: "Instagram şərh icazəsi, həmçinin Avtomatlaşdırma və Şərh girişləri tələb olunur.",
+    AIPrompt_connect_post_access:
+      "Instagram şərh və mesaj icazələri, həmçinin Avtomatlaşdırma və Şərh girişləri tələb olunur.",
     AIPrompt_connect_post_confirm:
-      "Bu süni intellekt paylaşımın cari avtomatik cavabını əvəz edir və aktivləşdirilir. Açar sözlər və uyğunlaşdırma ayarları saxlanılır; açar söz yoxdursa, bütün şərhlər cavablandırılır. Şəxsi göndəriş yalnız mesaj icazəsi olduqda saxlanılır; əks halda cavablar şərh kimi göndərilir.",
+      "Bu süni intellekt paylaşımın cari avtomatik cavabını əvəz edir və şəxsi cavabları aktivləşdirir. Açar sözlər və uyğunlaşdırma ayarları saxlanılır; açar söz yoxdursa, bütün şərhlərə şəxsi cavab göndərilir.",
     AIPrompt_connect_post_resume:
       "Süni intellekt bağlantısı yadda saxlanıldı, lakin aktivləşdirmə alınmadı. Yenidən aktivləşdirməyə cəhd edin.",
     messagesetting_PhoneNumbers: "Telefon nömrələri",

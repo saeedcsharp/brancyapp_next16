@@ -2854,9 +2854,9 @@ export default {
       "Dieser Flow ist nicht mit privaten Kommentarantworten kompatibel. Bearbeiten und speichern Sie ihn vor dem Verbinden.",
     AIFlow_retry: "Erneut versuchen",
     AIPrompt_connect_post_access:
-      "Die Instagram-Kommentarberechtigung sowie Zugriff auf Automatisierung und Kommentare sind erforderlich.",
+      "Instagram-Berechtigungen für Kommentare und Nachrichten sowie Zugriff auf Automatisierung und Kommentare sind erforderlich.",
     AIPrompt_connect_post_confirm:
-      "Diese KI ersetzt die aktuelle automatische Antwort des Beitrags und wird aktiviert. Schlüsselwörter und Abgleichseinstellungen bleiben erhalten; ohne Schlüsselwörter werden alle Kommentare beantwortet. Private Zustellung bleibt nur mit Nachrichtenberechtigung erhalten; andernfalls werden Antworten als Kommentare gesendet.",
+      "Diese KI ersetzt die aktuelle automatische Antwort des Beitrags und aktiviert private Antworten. Schlüsselwörter und Abgleichseinstellungen bleiben erhalten; ohne Schlüsselwörter erhalten alle Kommentare eine private Antwort.",
     AIPrompt_connect_post_resume:
       "Die KI-Verknüpfung wurde gespeichert, aber die Aktivierung ist fehlgeschlagen. Versuchen Sie die Aktivierung erneut.",
     messagesetting_PhoneNumbers: "Telefonnummern",
