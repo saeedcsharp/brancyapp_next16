@@ -217,6 +217,7 @@ export default function Media({
   const [productMediaInfo, setProductMediaInfo] = useState<IProduct_Media[]>(productMedia);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [selectedSuggestions, setSelectedSuggestions] = useState<string[]>([]);
+  const [popupImage, setPopupImage] = useState<string | null>(null);
 
   // Configure DnD sensors
   const sensors = useSensors(
@@ -255,7 +256,25 @@ export default function Media({
     setProductMediaInfo((prev) => prev.map((x) => ({ ...x, isCover: x.index === index ? !x.isCover : false })));
   }, []);
 
+  const handleSetPostCover = useCallback((): void => {
+    setProductMediaInfo((prev) => prev.map((x) => ({ ...x, isCover: false })));
+  }, []);
+
   const coverMedia = productMediaInfo.find((x) => x.isCover && canBeCover(x));
+  const usePostCover = !coverMedia;
+
+  function ImagePopup({ imageSrc, onClose }: { imageSrc: string; onClose: () => void }) {
+    return (
+      <div className="dialogBg" onClick={onClose}>
+        <div className={styles.popupContent}>
+          <div className={styles.closeButton} onClick={onClose}>
+            <img src="/close-box.svg" alt="close" title="close" />
+          </div>
+          <img src={imageSrc} alt="Popup Image" />
+        </div>
+      </div>
+    );
+  }
 
   const compressAndUpload = useCallback(
     async (file: File) => {
@@ -557,6 +576,7 @@ export default function Media({
   return (
     <>
       <div className={styles.Media} role="region" aria-label="Product Media Management">
+        {popupImage && <ImagePopup imageSrc={popupImage} onClose={() => setPopupImage(null)} />}
         <div className="headerandinput">
           <div className="title" role="heading" aria-level={2}>
             {t(LanguageKey.product_mediatitle)}
@@ -569,37 +589,48 @@ export default function Media({
             <div className={styles.medialist} role="list" aria-label="Product Images">
               <div className={styles.thumbnailmedia}>
                 <img
-                  className={styles.thumbnailmediapicture}
-                  title="Cover Image"
-                  alt="Product cover image"
-                  src={coverMedia ? coverMedia.base64Url : basePictureUrl + coverUrl}
+                  className={`${styles.thumbnailmediapicture} ${usePostCover ? styles.coverselected : ""}`}
+                  title="ℹ️ instagram post picture"
+                  alt="Instagram post cover image"
+                  src={basePictureUrl + coverUrl}
                   role="img"
                 />
                 <div className={styles.thumbnailmediasetting}>
-                  <img
-                    className={styles.thumbnailicon}
-                    title="Media Type Indicator"
-                    alt="Media type icon"
-                    src="/mediavideo.svg"
-                    role="img"
-                  />
+                  <div className={styles.thumbnailmediatop}>
+                    <img
+                      className={styles.thumbnailicon}
+                      title="ℹ️ photo type"
+                      alt="Media type icon"
+                      src="/mediapicture.svg"
+                      role="img"
+                    />
+                    <img
+                      className={`${styles.thumbnailiconstg} ${usePostCover ? styles.coverbtnactive : styles.coverbtn}`}
+                      onClick={handleSetPostCover}
+                      title={usePostCover ? "ℹ️ selected as cover" : "ℹ️ change cover"}
+                      src="/cover.svg"
+                    />
+                  </div>
+                  <div className={styles.thumbnailmediabtn}>
+                    <img
+                      className={styles.thumbnailiconstg}
+                      title="ℹ️ view large"
+                      src="/icon-view.svg"
+                      onClick={() => setPopupImage(basePictureUrl + coverUrl)}
+                    />
+                  </div>
                 </div>
                 <div className={styles.thumbnailmediainfo}>
-                  <div className={styles.pictureorderfalse} title="ℹ️ pictures cover photo">
-                    {t(LanguageKey.cover)}
-                  </div>
-                  <img
-                    style={{ width: "35px" }}
-                    title={coverMedia ? "ℹ️ changed cover" : "ℹ️ from instagram"}
-                    src={coverMedia ? "/new.svg" : "/instagram.svg"}
-                  />
+                  <img style={{ width: "35px" }} title="ℹ️ from instagram" src="/instagram.svg" />
+                  {usePostCover && <div className={styles.covertag}>{t(LanguageKey.cover)}</div>}
                 </div>
               </div>
+              <div className={styles.coverdivider} />
 
-              <SortableContext
-                items={productMediaInfo.map((item) => item.index.toString())}
-                strategy={horizontalListSortingStrategy}>
-                <div className={styles.test}>
+              <div className={styles.test}>
+                <SortableContext
+                  items={productMediaInfo.map((item) => item.index.toString())}
+                  strategy={horizontalListSortingStrategy}>
                   {productMediaInfo.map((media, index) => (
                     <SortableItem
                       key={index}
@@ -611,8 +642,8 @@ export default function Media({
                       onSetCover={handleSetCover}
                     />
                   ))}
-                </div>
-              </SortableContext>
+                </SortableContext>
+              </div>
             </div>
           </DndContext>
         </div>

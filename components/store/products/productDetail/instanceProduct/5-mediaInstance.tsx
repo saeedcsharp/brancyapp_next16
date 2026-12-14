@@ -43,13 +43,6 @@ function canBeCover(item: IMediaInstanceInfo): boolean {
   return !!item.customMedia && !item.customMedia.isSuggested && item.customMedia.id > 0;
 }
 
-function getMediaSrc(item: IMediaInstanceInfo): string {
-  if (item.uploadMedia) return item.uploadMedia.base64Url;
-  if (item.childMedia) return basePictureUrl + item.childMedia.thumbnailMediaUrl;
-  if (item.customMedia?.isSuggested) return basePictureUrl + item.customMedia.mediaUrl;
-  return basePictureUrl + (item.customMedia?.thumbnailMediaUrl ?? "");
-}
-
 // Sortable item component
 function SortableItem({
   item,
@@ -218,7 +211,6 @@ function SortableItem({
 }
 
 export default function MediaInstance({
-  coverUrl,
   postCoverUrl,
   initialUsePostCover,
   productMedia,
@@ -226,7 +218,7 @@ export default function MediaInstance({
   toggleNext,
   suggestedMedias,
 }: {
-  coverUrl: string;
+  coverUrl?: string;
   postCoverUrl: string;
   initialUsePostCover: boolean;
   productMedia: IMediaInstanceInfo[];
@@ -283,9 +275,6 @@ export default function MediaInstance({
     setUsePostCover(true);
     setProductMediaInfo((prev) => prev.map((x) => ({ ...x, isCover: false })));
   }
-
-  const coverMedia = productMediaInfo.find((x) => x.isCover && canBeCover(x));
-  const coverSrc = coverMedia ? getMediaSrc(coverMedia) : basePictureUrl + (usePostCover ? postCoverUrl : coverUrl);
 
   function ImagePopup({ imageSrc, onClose }: { imageSrc: string; onClose: () => void }) {
     return (
@@ -614,23 +603,6 @@ export default function MediaInstance({
             modifiers={[restrictToHorizontalAxis]}
             onDragEnd={handleDragEnd}>
             <div className={styles.medialist}>
-              <div className={styles.thumbnailmedia}>
-                <img className={styles.thumbnailmediapicture} title="ℹ️ media picture" src={coverSrc} />
-                <div className={styles.thumbnailmediasetting}>
-                  <img className={styles.thumbnailicon} title="ℹ️ photo type" src="/mediavideo.svg" />
-                </div>
-                <div className={styles.thumbnailmediainfo}>
-                  <div className={styles.pictureorderfalse} title="ℹ️ pictures cover photo">
-                    {t(LanguageKey.cover)}
-                  </div>
-                  <img
-                    style={{ width: "35px" }}
-                    title={coverMedia ? "ℹ️ changed cover" : "ℹ️ current cover"}
-                    src={coverMedia ? "/new.svg" : "/instagram.svg"}
-                  />
-                </div>
-              </div>
-
               <div className={styles.thumbnailmedia}>
                 <img
                   className={`${styles.thumbnailmediapicture} ${usePostCover ? styles.coverselected : ""}`}
