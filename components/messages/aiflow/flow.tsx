@@ -1406,13 +1406,45 @@ export default function Flow({
         };
       };
 
+      const getMobileViewportCenterPosition = (): Position | null => {
+        if (typeof window === "undefined" || window.innerWidth > 768) return null;
+        const rect = canvasRef.current?.getBoundingClientRect();
+        if (!rect || rect.width === 0 || rect.height === 0) return null;
+
+        const nodeWidth = 280;
+        const estimatedNodeHeight = 160;
+        let x = snapToGrid(
+          (rect.width / 2 - editorState.pan.x) / editorState.scale - nodeWidth / 2,
+          GRID_SIZE,
+          snapToGridEnabled,
+        );
+        let y = snapToGrid(
+          (rect.height / 2 - editorState.pan.y) / editorState.scale - estimatedNodeHeight / 2,
+          GRID_SIZE,
+          snapToGridEnabled,
+        );
+
+        const step = snapToGridEnabled ? GRID_SIZE : 24;
+        let attempts = 0;
+        while (
+          attempts < 10 &&
+          editorState.nodes.some((n) => Math.abs(n.position.x - x) < 16 && Math.abs(n.position.y - y) < 16)
+        ) {
+          x += step;
+          y += step;
+          attempts += 1;
+        }
+
+        return { x, y };
+      };
+
       const newNode: NodeData = {
         id: generateId(),
         type,
         label: `${type.charAt(0).toUpperCase() + type.slice(1)} ${
           editorState.nodes.filter((n) => n.type === type).length + 1
         }`,
-        position: position || findLastUnconnectedNode(),
+        position: position || getMobileViewportCenterPosition() || findLastUnconnectedNode(),
         inputs: [{ id: "input", type: "input", label: "Input" }],
         outputs: [{ id: "output", type: "output", label: "Output" }],
         data: data || {},
@@ -4198,6 +4230,38 @@ export default function Flow({
     }
   }, [onRegisterReload, reloadFlow]);
 
+  const centeredFlowIdRef = useRef<string | null>(null);
+
+  useLayoutEffect(() => {
+    if (loading || centeredFlowIdRef.current === flowPropsId) return;
+    if (typeof window === "undefined" || window.innerWidth > 768) {
+      centeredFlowIdRef.current = flowPropsId;
+      return;
+    }
+    const onMessageNode = editorState.nodes.find((node) => node.type === "onmessage");
+    const canvas = canvasRef.current;
+    if (!onMessageNode || !canvas) return;
+
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const nodeEl = canvas.querySelector<HTMLElement>(`[data-node-id="${onMessageNode.id}"]`);
+    const nodeWidth = nodeEl?.offsetWidth || 280;
+    const nodeHeight = nodeEl?.offsetHeight || getOnMessageNodeHeight(onMessageNode) + 80;
+    const scale = editorState.scale;
+    const targetPan: Position = {
+      x: rect.width / 2 - (onMessageNode.position.x + nodeWidth / 2) * scale,
+      y: rect.height / 2 - (onMessageNode.position.y + nodeHeight / 2) * scale,
+    };
+    const clamped = clampPan(targetPan, scale);
+
+    centeredFlowIdRef.current = flowPropsId;
+    setEditorState((prev) => ({
+      ...prev,
+      pan: clamped,
+    }));
+  }, [loading, flowPropsId, editorState.nodes, editorState.scale, clampPan]);
+
   useEffect(() => {
     setLoading(true);
     if (flowPropsId === "newFlow") {
@@ -5197,30 +5261,30 @@ export default function Flow({
                       viewBox="0 0 24 25">
                       <path d="M8.3 10.6V9.3h7.4v1.3M12 9.3v7.4m-1.7 0h3.4M7.7 4h8.5c3 0 4.8 2 4.8 5v8c0 3-1.8 5-4.8 5H7.8c-3 0-4.8-2-4.8-5V9c0-3 1.8-5 4.8-5" />
                     </svg>
-                    {isShopper && (
-                      <button
-                        onClick={() => {
-                          addNode("product");
-                          setShowMobileMenu(false);
-                        }}
-                        className={styles.mobilemenuitem}>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          stroke="var(--text-h1)"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="1.5"
-                          width="20px"
-                          height="20px"
-                          fill="none"
-                          viewBox="0 0 24 25">
-                          <path d="M6 3.5 3 7.5v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-13l-3-4ZM3 7.5h18M16 11.5a4 4 0 0 1-8 0" />
-                        </svg>
-                        <span>{t(LanguageKey.New_Flow_add_product_block)}</span>
-                      </button>
-                    )}
-                    <span>{t(LanguageKey.New_Flow_add_product_block)}</span>
+                    <span>{t(LanguageKey.New_Flow_add_text_block)}</span>
                   </button>
+                  {isShopper && (
+                    <button
+                      onClick={() => {
+                        addNode("product");
+                        setShowMobileMenu(false);
+                      }}
+                      className={styles.mobilemenuitem}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        stroke="var(--text-h1)"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="1.5"
+                        width="20px"
+                        height="20px"
+                        fill="none"
+                        viewBox="0 0 24 25">
+                        <path d="M6 3.5 3 7.5v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-13l-3-4ZM3 7.5h18M16 11.5a4 4 0 0 1-8 0" />
+                      </svg>
+                      <span>{t(LanguageKey.New_Flow_add_product_block)}</span>
+                    </button>
+                  )}
                   <label className={styles.mobilemenuitem}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

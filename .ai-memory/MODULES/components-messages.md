@@ -123,6 +123,8 @@ When `aiflow/aiPromptBox.tsx` loads an existing prompt through `GetPrompt`, it s
 
 `aiflow/flow.tsx` refreshes connection paths in `useLayoutEffect` after node transforms commit. Zoom no longer schedules a delayed connection refresh, preventing SVG paths from lagging behind scaled nodes. The DOM-measurement fallback uses the CSS node width of `280px`.
 
+`aiflow/flow.tsx` centers the `onmessage` (initial message) node in the canvas viewport once per opened flow on mobile (`window.innerWidth <= 768`) in `useLayoutEffect` after loading finishes, using the measured canvas and node dimensions and `clampPan`. On mobile, `addNode` (when no explicit `position` is passed) also spawns newly added blocks at the center of the current visible canvas viewport based on the active `pan` and `scale`, applying a small diagonal offset when another node already occupies that spot.
+
 History-backed operations calculate their next editor state outside React's functional state updater so updater replay cannot duplicate history writes. The next history index uses the same rendered index as the entry-list truncation, keeping replayed initialization aligned with the actual entries. Inline button edits/deletions therefore restore button data, socket labels and connections together.
 
 `aiflow/flowAndAIInBox.tsx` opens a localized new-flow settings modal before selecting `newFlow`. The modal requires a title, collects follower, snap-grid, and panning-boundary settings, accepts an imported JSON editor state, and mounts the editor only after Continue.
