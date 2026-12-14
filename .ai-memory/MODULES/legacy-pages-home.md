@@ -28,6 +28,8 @@ Execution starts from imports, route rendering, or helper calls depending on the
 
 Data enters through props, Next route params, session state, browser state, or backend API responses.
 
+When `session.user.isShopper && RoleAccess(session, PartnerRole.Orders)` is true, `legacy-pages/home/index.tsx` fetches recent store orders via `POST /api/order/GetOrdersByStatuses` (`Shopper/Order/GetOrdersByStatuses`) across all non-draft/non-expired `OrderStep` statuses and passes the `IOrderByStatus` result to `LastOrder`.
+
 ## Dependencies
 
 See imports in related files and dependency docs.

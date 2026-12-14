@@ -44,6 +44,8 @@ The home slideshows memoize derived content, ignore late AI-count responses afte
 
 `IngageInfo` derives its loading state from whether home tile data has arrived. It must not use `LoginStatus(session)` as a persistent loading flag, because an authenticated session returns `true` and would keep the full-page loader visible indefinitely.
 
+`LastOrder` accepts `IOrderByStatus | null`, derives its loading state from `data === null`, computes header counters (total loaded orders with `+` suffix when `nextMaxId` is present, pending `OrderStep.Paid`, and in-progress `InstagramerAccepted`/`ShippingRequest`/`InShipping`), sorts orders by `createdTime` descending, and displays order ID `<Link href="/store/orders">`, shared status badges (`IDblue`/`IDpurple`/`IDgreen`/`IDred`/`IDgray`), relative creation time, customer profile/fallback, item count, and `PriceFormater` total price.
+
 ## Dependencies
 
 See imports in related files and dependency docs.

@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ResponseType } from "brancy/components/notifications/notificationBox";
-import { LoginStatus, packageStatus } from "brancy/helper/loadingStatus";
+import { LoginStatus, packageStatus, RoleAccess } from "brancy/helper/loadingStatus";
 import AccountSummary from "brancy/components/homeIndex/accountSummary";
 import IngageInfo from "brancy/components/homeIndex/ingageInfo";
 import Modal from "brancy/components/design/modal";
@@ -15,6 +15,7 @@ import PageDetail from "brancy/components/homeIndex/pageDetail";
 import PostSummary from "brancy/components/homeIndex/postSummary";
 import styles from "./homeIndex.module.css";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
+import { OrderStep, PartnerRole } from "brancy/models/enums";
 import {
   IDemographicInsight,
   IError,
@@ -22,19 +23,21 @@ import {
   ILastFollower,
   ILastLike,
   ILastMessage,
-  ILastOrder,
   ILastTransaction,
+  IOrderByStatus,
   IPageSummary,
   IPostContent,
   IStoryContent,
 } from "brancy/models/interfaces";
 import { MethodType } from "brancy/helper/api";
 
+const HOME_ORDER_STATUSES: number[] = [OrderStep.Paid, OrderStep.InstagramerAccepted, OrderStep.ShippingRequest];
+
 const initialState = {
   error: { message: null } as IError,
   lastMessages: null as ILastMessage[] | null,
   lastReplies: null as ILastMessage[] | null,
-  lastOrder: null as ILastOrder[] | null,
+  lastOrder: null as IOrderByStatus | null,
   lastTransaction: null as ILastTransaction[] | null,
   lastLikes: null as ILastLike[] | null,
   lastFollowers: null as ILastFollower[] | null,
@@ -49,7 +52,7 @@ type State = typeof initialState;
 type Action =
   | { type: "SET_LAST_MESSAGES"; payload: ILastMessage[] | null }
   | { type: "SET_LAST_REPLIES"; payload: ILastMessage[] | null }
-  | { type: "SET_LAST_ORDER"; payload: ILastOrder[] | null }
+  | { type: "SET_LAST_ORDER"; payload: IOrderByStatus | null }
   | { type: "SET_LAST_TRANSACTION"; payload: ILastTransaction[] | null }
   | { type: "SET_LAST_LIKES"; payload: ILastLike[] | null }
   | { type: "SET_LAST_FOLLOWERS"; payload: ILastFollower[] | null }
@@ -115,6 +118,7 @@ const Home = () => {
 
     isFetchingRef.current = true;
     try {
+      const canViewOrders = Boolean(session.user.isShopper && RoleAccess(session, PartnerRole.Orders));
       const [
         lastMessages,
         // lastReplies,
@@ -123,6 +127,7 @@ const Home = () => {
         activeStories,
         posts,
         pageSummary,
+        lastOrders,
       ] = await Promise.all([
         session.user.messagePermission
           ? clientFetchApi<boolean, ILastMessage[]>("/api/home/GetLastMessages", {
@@ -205,6 +210,27 @@ const Home = () => {
           queries: undefined,
           onUploadProgress: undefined,
         }),
+        canViewOrders
+          ? clientFetchApi<number[], IOrderByStatus>("/api/order/GetOrdersByStatuses", {
+              methodType: MethodType.post,
+              session: session,
+              data: HOME_ORDER_STATUSES,
+              queries: undefined,
+              onUploadProgress: undefined,
+            })
+          : {
+              succeeded: false,
+              value: { items: [], nextMaxId: null },
+              info: {
+                exception: null,
+                message: "",
+                needsChallenge: false,
+                actionBlockEnd: null,
+                responseType: 0,
+              },
+              statusCode: 200,
+              errorMessage: "",
+            },
       ]);
       if (session.user.messagePermission)
         dispatch({ type: "SET_LAST_MESSAGES", payload: lastMessages.succeeded ? (lastMessages.value ?? []) : [] });
@@ -222,6 +248,18 @@ const Home = () => {
         });
       dispatch({ type: "SET_ACTIVE_STORIES", payload: activeStories.succeeded ? (activeStories.value ?? []) : [] });
       dispatch({ type: "SET_POSTS", payload: posts.succeeded ? (posts.value ?? []) : [] });
+      if (canViewOrders) {
+        dispatch({
+          type: "SET_LAST_ORDER",
+          payload:
+            lastOrders.succeeded && lastOrders.value
+              ? {
+                  items: lastOrders.value.items ?? [],
+                  nextMaxId: lastOrders.value.nextMaxId ?? null,
+                }
+              : { items: [], nextMaxId: null },
+        });
+      }
       if (!pageSummary.succeeded && pageSummary.info?.responseType === ResponseType.PageSummaryNotGenerated) {
         dispatch({
           type: "SET_PAGE_SUMMARY",
@@ -323,7 +361,7 @@ const Home = () => {
               <PostSummary data={state.hometiles} posts={state.posts} />
             )}
 
-            {session.user.isShopper && <LastOrder data={state.lastOrder} />}
+            {session.user.isShopper && RoleAccess(session, PartnerRole.Orders) && <LastOrder data={state.lastOrder} />}
             {/* {session.user.isShopper && (
               <LastTransaction data={state.lastTransaction} />
             )} */}

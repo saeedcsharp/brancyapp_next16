@@ -5,32 +5,29 @@
   height: 100%;
   align-content: space-between;
   flex-direction: column;
-  gap: var(--gap-30);
+  gap: var(--gap-20);
 }
+
 .tooBigCard {
   overflow: hidden;
   grid-row-end: span 75;
+  contain: layout style;
 }
 
 .toobigcardclose {
   grid-row-end: span 10;
   padding: 15px !important;
   transition: all 0.3s ease;
+  contain: layout style;
 }
-.frameContainer {
-  max-height: 0;
-  opacity: 0;
-  transition:
-    max-height 0.3s ease,
-    opacity 0.5s ease;
-}
+
 .frameContainer {
   overflow-y: auto;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  gap: var(--gap-20);
+  gap: var(--gap-15);
   position: relative;
-  justify-content: space-between;
   width: 100%;
   height: 100%;
   font-size: var(--font-14);
@@ -38,15 +35,14 @@
   max-height: 0;
   opacity: 0;
   transition:
-    max-height 0.3s ease,
+    max-height 0.5s ease,
     opacity 0.5s ease;
+  contain: layout style;
 }
-.show {
-  max-height: 500px;
+
+.frameContainer.show {
+  max-height: 100%;
   opacity: 1;
-  transition:
-    max-height 0.3s ease,
-    opacity 0.5s ease;
 }
 
 .headersection {
@@ -57,10 +53,11 @@
   justify-content: space-evenly;
   flex-direction: row;
   width: 100%;
-
   align-content: center;
   align-items: center;
+  contain: layout style;
 }
+
 .backdropfade {
   position: absolute;
   top: -70px;
@@ -71,9 +68,12 @@
   filter: blur(40px);
   background-color: var(--color-dark-blue60);
 }
+
 html[dir="rtl"] .backdropfade {
+  left: auto;
   right: -80px;
 }
+
 .headerandinput {
   width: 100%;
   position: relative;
@@ -86,37 +86,82 @@ html[dir="rtl"] .backdropfade {
   justify-content: center;
 }
 
-.contactBox {
-  position: relative;
-  display: flex;
-  width: 100%;
-  height: 100%;
-  align-content: space-between;
-  flex-direction: column;
-  gap: var(--gap-20);
+.emptyState {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-h2);
 }
-.frameContainer {
-  max-height: 0;
-  opacity: 0;
-  transition:
-    max-height 0.3s ease,
-    opacity 0.5s ease;
-}
-.frameContainer {
-  overflow-y: auto;
+
+.groupWrapper {
   display: flex;
-  flex-direction: column;
-  gap: var(--gap-30);
   position: relative;
   width: 100%;
-  height: 100%;
-  font-size: var(--font-14);
-  color: var(--text-h1);
-  max-height: 0;
-  opacity: 0;
-  transition:
-    max-height 0.3s ease,
-    opacity 0.5s ease;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--color-gray30);
+}
+
+.groupWrapper:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.orderinfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-10);
+  width: 100%;
+}
+
+.section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-10);
+  width: 100%;
+}
+
+.orderHeaderLeft {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--gap-8);
+  min-width: 0;
+}
+
+.orderid {
+  color: var(--color-dark-blue);
+  font-size: var(--font-12);
+  font-weight: var(--weight-600);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition2);
+}
+
+.orderid:hover {
+  text-decoration: underline;
+}
+
+.date {
+  color: var(--text-h2);
+  font-size: var(--font-10);
+  font-weight: var(--weight-400);
+  white-space: nowrap;
+}
+
+.orderMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--gap-5);
+  flex-shrink: 0;
+}
+
+.itemCount {
+  color: var(--text-h2);
+  font-size: var(--font-12);
+  font-weight: var(--weight-500);
+  white-space: nowrap;
 }
 .show {
   max-height: 500px;
