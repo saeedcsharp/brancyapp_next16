@@ -17,6 +17,7 @@ interface ProductListMobileProps {
   availableStatus: React.JSX.Element[];
   handleSelectProduct: (e: ChangeEvent<HTMLInputElement>, productId: string, productInId: number | null) => void;
   handleChangeActiveProduct: (productId: string, productInId: number | null, statusId: any) => Promise<void>;
+  handleOpenPostInfo: (e: MouseEvent, postId: number) => void;
   getStockClass: (stock: number, productInId: number | null) => string;
 }
 
@@ -27,6 +28,7 @@ const ProductListMobile: React.FC<ProductListMobileProps> = ({
   availableStatus,
   handleSelectProduct,
   handleChangeActiveProduct,
+  handleOpenPostInfo,
   getStockClass,
 }) => {
   const { t } = useTranslation();
@@ -56,7 +58,19 @@ const ProductListMobile: React.FC<ProductListMobileProps> = ({
               src={`${basePictureUrl}${v.thumbnailMediaUrl}`}
             />
             <div className={styles.namemobile}>
-              <div className={styles.productname}>{v.title || "--"}</div>
+              <div className={styles.productNameRow}>
+                <div className={styles.productname}>{v.title || "--"}</div>
+                {v.postId ? (
+                  <button
+                    type="button"
+                    className={styles.postLinkBtn}
+                    onClick={(e) => handleOpenPostInfo(e, v.postId)}
+                    title={t(LanguageKey.navbar_Post)}
+                    aria-label={t(LanguageKey.navbar_Post)}>
+                    <img className={styles.postShortcutIcon} src="/shortcut.svg" alt={t(LanguageKey.navbar_Post)} />
+                  </button>
+                ) : null}
+              </div>
               <div className={styles.productpidstock}>
                 <div className={styles.productidlitemobile} style={{ filter: v.productInId ? "none" : "grayscale(1)" }}>
                   <div className="explain">PID</div>#{v.tempId}

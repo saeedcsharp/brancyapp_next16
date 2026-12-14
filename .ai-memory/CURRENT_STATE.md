@@ -1,3 +1,5 @@
+The store product list (`components/store/products/productList/productList.tsx`, `ProductListDesktop.tsx`, `ProductListMobile.tsx`) now includes a Post shortcut button (`/shortcut.svg`) on both desktop (dedicated 7th column) and mobile (beside the product title) that navigates to `/page/posts/postinfo/${postId}` without triggering the row's product-detail link when `postId` is present.
+
 The AI Flow `ai` block (`components/messages/aiflow/flowNode/AiNode.tsx`) now passes the computed `item={selectedIndex}` to the shared `DragDrop` control and preserves fallback saved prompt entries on re-selection, so prompts received from `GetMasterFlow` are displayed both before and after `/api/ai/GetPrompts` finishes loading.
 
 Project-scoped GitHub Copilot custom agents (`.github/agents/brancy-ui.agent.md`, `brancy-api.agent.md`, `brancy-reviewer.agent.md`) and skills (`.github/skills/brancy-i18n-docs-sync/SKILL.md`, `brancy-build-verify/SKILL.md`) are configured for Brancy UI/design-system work, Swagger MCP API contract verification, read-only code review, 8-locale i18n/feature-catalog/docs synchronization, and safe build/lint verification.

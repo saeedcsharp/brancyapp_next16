@@ -1,10 +1,4 @@
 // #region function Section
-import { getClientMediaBaseUrl } from "brancy/helper/apiBaseUrl";
-import { useSession } from "next-auth/react";
-import Link from "next/link";
-import router from "next/router";
-import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { useTranslation } from "react-i18next";
 import CheckBoxButton from "brancy/components/design/checkBoxButton/checkBoxButton";
 import InputBox from "brancy/components/design/inputBox/inputBox";
 import DotLoaders from "brancy/components/design/loader/dotLoaders";
@@ -13,19 +7,24 @@ import Modal from "brancy/components/design/modal";
 import { NotifType, notify, ResponseType } from "brancy/components/notifications/notificationBox";
 import Loading from "brancy/components/notOk/loading";
 import NotShopper from "brancy/components/notOk/notShopper";
-import { LoginStatus, RoleAccess } from "brancy/helper/loadingStatus";
+import { getClientMediaBaseUrl } from "brancy/helper/apiBaseUrl";
+import { LoginStatus } from "brancy/helper/loadingStatus";
 import { useInfiniteScroll } from "brancy/helper/useInfiniteScroll";
 import { LanguageKey } from "brancy/i18n";
-
-import styles from "./productList.module.css";
+import { useSession } from "next-auth/react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import router from "next/router";
+import { ChangeEvent, MouseEvent, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useTranslation } from "react-i18next";
+import UpdateProduct from "brancy/components/store/products/productDetail/popups/updateProduct";
 import ProductListDesktop from "brancy/components/store/products/productList/productListComponents/ProductListDesktop";
 import ProductListMobile from "brancy/components/store/products/productList/productListComponents/ProductListMobile";
-import UpdateProduct from "brancy/components/store/products/productDetail/popups/updateProduct";
-import { clientFetchApi } from "brancy/helper/clientFetchApi";
-import NotAllowed from "brancy/components/notOk/notAllowed";
-import { AvailabilityStatus, PartnerRole } from "brancy/models/enums";
 import { MethodType } from "brancy/helper/api";
+import { clientFetchApi } from "brancy/helper/clientFetchApi";
+import { AvailabilityStatus } from "brancy/models/enums";
 import { IProduct_ShortProduct, ITempIdAndNonProductCount } from "brancy/models/interfaces";
+import styles from "./productList.module.css";
 function debounce(func: (...args: any[]) => void, delay: number) {
   let timer: NodeJS.Timeout;
   return function (...args: any[]) {
@@ -38,6 +37,7 @@ type SortField = "name" | "pid" | "stock" | "price" | "lastModified" | "status" 
 type SortDirection = "asc" | "desc";
 const ProductList = () => {
   const { t } = useTranslation();
+  const appRouter = useRouter();
   const [isPending, startTransition] = useTransition();
   const availableStatus = useMemo(
     () => [
@@ -329,6 +329,16 @@ const ProductList = () => {
     if (stock <= 10) return styles.mediumStock;
     return styles.highStock;
   }
+
+  const handleOpenPostInfo = useCallback(
+    (e: MouseEvent, postId: number) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!postId) return;
+      appRouter.push(`/page/posts/postinfo/${postId}`);
+    },
+    [appRouter],
+  );
 
   // استفاده از useInfiniteScroll hook
   const { containerRef: infiniteScrollRef, isLoadingMore } = useInfiniteScroll({
@@ -633,7 +643,7 @@ const ProductList = () => {
                     <div className={styles.productlist} ref={infiniteScrollRef}>
                       <div className={styles.tableheaderparent}>
                         <div className={styles.productbody}>
-                          <div style={{ width: "101px", display: "flex" }} onClick={(e) => e.stopPropagation()}>
+                          <div className={styles.headercheckbox} onClick={(e) => e.stopPropagation()}>
                             <CheckBoxButton
                               handleToggle={handleSelectAllProduct}
                               value={selectAllProduct}
@@ -666,6 +676,7 @@ const ProductList = () => {
                           {t(LanguageKey.Storeorder_STATUS)}
                           {sortField === "status" && <span>{sortDirection === "asc" ? "↑" : "↓"}</span>}
                         </div>
+                        <div className={styles.headerpost}>{t(LanguageKey.navbar_Post)}</div>
                       </div>
                       {isProductListLoading && (
                         <div className={styles.searchnotfound}>
@@ -680,6 +691,7 @@ const ProductList = () => {
                           availableStatus={availableStatus}
                           handleSelectProduct={handleSelectProduct}
                           handleChangeActiveProduct={handleChangeActiveProduct}
+                          handleOpenPostInfo={handleOpenPostInfo}
                           getStockClass={getStockClass}
                         />
                       )}
@@ -712,6 +724,7 @@ const ProductList = () => {
                               availableStatus={availableStatus}
                               handleSelectProduct={handleSelectProduct}
                               handleChangeActiveProduct={handleChangeActiveProduct}
+                              handleOpenPostInfo={handleOpenPostInfo}
                               getStockClass={getStockClass}
                             />
                           )}
@@ -741,6 +754,7 @@ const ProductList = () => {
                         availableStatus={availableStatus}
                         handleSelectProduct={handleSelectProduct}
                         handleChangeActiveProduct={handleChangeActiveProduct}
+                        handleOpenPostInfo={handleOpenPostInfo}
                         getStockClass={getStockClass}
                       />
                     )}
@@ -773,6 +787,7 @@ const ProductList = () => {
                             availableStatus={availableStatus}
                             handleSelectProduct={handleSelectProduct}
                             handleChangeActiveProduct={handleChangeActiveProduct}
+                            handleOpenPostInfo={handleOpenPostInfo}
                             getStockClass={getStockClass}
                           />
                         )}

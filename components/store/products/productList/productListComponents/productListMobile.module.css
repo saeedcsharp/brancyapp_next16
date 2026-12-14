@@ -169,6 +169,15 @@
   transition: var(--transition2);
 }
 
+.productNameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-8);
+  width: 100%;
+  min-width: 0;
+}
+
 .productname {
   padding-bottom: 5px;
   color: var(--text-h1);
@@ -176,12 +185,49 @@
   font-size: var(--font-14);
   font-weight: var(--weight-400);
   white-space: nowrap;
+  flex: 1;
+  min-width: 0;
   width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 html[dir="rtl"] .productname {
   text-align: right;
+}
+
+.postLinkBtn {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--br8);
+  background-color: var(--color-gray30);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: var(--transition2);
+}
+
+.postLinkBtn:hover {
+  border-color: var(--color-dark-blue);
+  background-color: var(--color-dark-blue30);
+}
+
+.postLinkBtn:focus-visible {
+  outline: 2px solid var(--color-dark-blue);
+  outline-offset: 2px;
+}
+
+.postShortcutIcon {
+  width: 16px;
+  height: 16px;
+  transition: var(--transition2);
+}
+
+html[dir="rtl"] .postShortcutIcon {
+  transform: rotateY(180deg);
 }
 
 /* Stock classes */

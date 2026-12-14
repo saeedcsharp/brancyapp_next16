@@ -1,76 +1,8 @@
 /* ___ desktop ___ */
 
-@media (min-width: 950px) {
+@media (min-width: 951px) {
   .productidlite {
     display: none !important;
-  }
-}
-@media (max-width: 950px) {
-  .customcheckbox {
-    width: 16px !important;
-  }
-  .productlist {
-    overflow-x: scroll !important;
-  }
-  .productid,
-  .headerproductid,
-  .name > div:nth-child(2) {
-    display: none !important;
-  }
-
-  .status_draft,
-  .status_available,
-  .status_restocking,
-  .status_outofstock,
-  .status_stopped,
-  .status_unavailable {
-    width: 120px !important;
-    max-width: 120px !important;
-  }
-  .status_draft,
-  .status_available,
-  .status_restocking,
-  .status_outofstock,
-  .status_stopped,
-  .status_unavailable,
-  .stock,
-  .price > div > div,
-  .price > div > div > div,
-  .day,
-  .productname {
-    font-size: var(--font-12) !important;
-  }
-  .productbody {
-    gap: var(--gap-10) !important;
-  }
-
-  .headeractive,
-  .name {
-    min-width: 125px !important;
-    max-width: 125px !important;
-  }
-  .Status {
-    min-width: 135px !important;
-    max-width: 150px !important;
-  }
-  .headername {
-    min-width: 195px !important;
-    max-width: 195px !important;
-  }
-  .price > div > div,
-  .price > div > div > div {
-    min-width: 80px !important;
-    max-width: 80px !important;
-  }
-  .lastmodified,
-  .headerlastmodified {
-    min-width: 70px !important;
-    max-width: 70px !important;
-  }
-  .headerstock,
-  .stock {
-    min-width: 40px !important;
-    max-width: 40px !important;
   }
 }
 
@@ -79,8 +11,8 @@
   position: relative;
   text-decoration: none;
   display: grid;
-  grid-template-columns: minmax(320px, 1fr) 45px 45px 95px 80px 145px;
-  min-width: 830px;
+  grid-template-columns: minmax(320px, 1fr) 45px 45px 95px 80px 145px 50px;
+  min-width: 895px;
   width: 100%;
   border-bottom: 1px solid var(--box-border);
 
@@ -397,4 +329,130 @@
 }
 .status_stopped:hover {
   border: 1px solid var(--color-gray);
+}
+
+/* ___post action___ */
+.postAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  max-width: 50px;
+  color: var(--text-h2);
+}
+
+.postLinkBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--br8);
+  background-color: var(--color-gray30);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: var(--transition2);
+}
+
+.postLinkBtn:hover {
+  border-color: var(--color-dark-blue);
+  background-color: var(--color-dark-blue30);
+}
+
+.postLinkBtn:focus-visible {
+  outline: 2px solid var(--color-dark-blue);
+  outline-offset: 2px;
+}
+
+.postShortcutIcon {
+  width: 18px;
+  height: 18px;
+  transition: var(--transition2);
+}
+
+html[dir="rtl"] .postShortcutIcon {
+  transform: rotateY(180deg);
+}
+
+@media (max-width: 950px) {
+  .customcheckbox {
+    width: 16px !important;
+  }
+  .product {
+    grid-template-columns: minmax(175px, 1fr) 38px 78px 68px 135px 38px;
+    min-width: 588px;
+    gap: var(--gap-8);
+  }
+  .productid,
+  .name > div:nth-child(2) {
+    display: none !important;
+  }
+  .productimage {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+  }
+  .status_draft,
+  .status_available,
+  .status_restocking,
+  .status_outofstock,
+  .status_stopped,
+  .status_unavailable {
+    width: 100% !important;
+    max-width: 108px !important;
+  }
+  .status_draft,
+  .status_available,
+  .status_restocking,
+  .status_outofstock,
+  .status_stopped,
+  .status_unavailable,
+  .stock,
+  .price > div > div,
+  .price > div > div > div,
+  .day,
+  .productname {
+    font-size: var(--font-12) !important;
+  }
+  .productbody {
+    gap: var(--gap-8) !important;
+    min-width: 0 !important;
+  }
+  .name {
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1;
+    gap: var(--gap-5);
+  }
+  .Status {
+    min-width: 135px !important;
+    max-width: 135px !important;
+  }
+  .price {
+    min-width: 78px !important;
+    max-width: 78px !important;
+  }
+  .price > div > div,
+  .price > div > div > div {
+    min-width: 0 !important;
+    max-width: 78px !important;
+  }
+  .lastmodified {
+    min-width: 68px !important;
+    max-width: 68px !important;
+  }
+  .stock {
+    min-width: 38px !important;
+    max-width: 38px !important;
+    text-align: center;
+  }
+  .postAction {
+    min-width: 38px;
+    max-width: 38px;
+  }
+  .postLinkBtn {
+    width: 32px;
+    height: 32px;
+  }
 }
