@@ -468,6 +468,11 @@ export interface IAnalysisPrompt {
   signature: string;
 }
 
+export interface IGetPromptAnalysis {
+  str: string;
+  tools: ITool[];
+}
+
 export interface IPromptImageGen {
   numberOfImage: number;
   numberOfGeneratePerThread: number;

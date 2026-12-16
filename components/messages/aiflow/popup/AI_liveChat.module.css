@@ -35,7 +35,7 @@ html[dir="rtl"] .flowTestHeader {
 .flowTestInput {
   display: flex;
   width: 100%;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--gap-10);
 }
 .userInput {
@@ -79,6 +79,17 @@ html[dir="rtl"] .flowTestHeader {
   align-self: flex-start;
   border-radius: 10px 10px 10px 4px;
   padding: var(--padding-5) var(--padding-8);
+}
+
+.messageContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-5);
+}
+
+.textMessage {
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .messageImage {

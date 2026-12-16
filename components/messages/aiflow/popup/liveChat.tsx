@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, type ChangeEvent, type KeyboardEvent } from "react";
 import { useSession } from "next-auth/react";
 import { t } from "i18next";
-import InputBox from "brancy/components/design/inputBox/inputBox";
+import TextArea from "brancy/components/design/textArea/textArea";
 import { NotifType, notify, ResponseType } from "brancy/components/notifications/notificationBox";
 import { LanguageKey } from "brancy/i18n";
 import { MethodType } from "brancy/helper/api";
@@ -57,7 +57,7 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
   const { data: session } = useSession();
   const [state, dispatch] = useReducer(chatReducer, initialState);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const shouldFocusInputRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
@@ -173,19 +173,19 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
     dispatch({ type: "RESET" });
   }, [cleanupAudio]);
 
-  const handleInputChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = useCallback((e: ChangeEvent<HTMLTextAreaElement>) => {
     dispatch({ type: "SET_USER_INPUT", payload: e.target.value });
   }, []);
 
   const handleKeyDown = useCallback(
-    (e: KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter" && !state.isLoading) {
+    (e: KeyboardEvent<HTMLTextAreaElement>) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && !state.isLoading) {
         e.preventDefault();
         handleUserInput();
       } else if (e.key === "Escape") {
         e.preventDefault();
         dispatch({ type: "SET_USER_INPUT", payload: "" });
-        (e.target as HTMLInputElement).blur();
+        e.currentTarget.blur();
       }
     },
     [state.isLoading, handleUserInput],
@@ -302,14 +302,18 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
 
       <footer className="headerandinput" style={{ paddingBlock: "var(--padding-10)" }}>
         <div className={`${styles.flowTestInput} ${state.isLoading ? "fadeDiv" : ""}`}>
-          <InputBox
+          <TextArea
             ref={inputRef}
             value={state.userInput}
-            handleInputChange={handleInputChange}
-            placeHolder={t(LanguageKey.pageToolspopup_typehere)}
-            className="textinputbox"
+            onChange={handleInputChange}
+            placeholder={t(LanguageKey.pageToolspopup_typehere)}
             onKeyDown={handleKeyDown}
             disabled={state.isLoading}
+            autoResize
+            initialHeight={42}
+            minRows={1}
+            maxRows={4}
+            rows={1}
             aria-label="ورودی پیام"
           />
           <button

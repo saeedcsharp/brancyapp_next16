@@ -20,7 +20,15 @@ import { fetchAndCheckFeature } from "brancy/helper/checkFeature";
 import { clientFetchApi } from "brancy/helper/clientFetchApi";
 import { LanguageKey } from "brancy/i18n/languageKeys";
 import { PromptType, PsgFeatureType, ToolType } from "brancy/models/enums";
-import { IAITools, IAnalysisPrompt, ICreatePrompt, IDetailPrompt, ITool, ITotalPrompt } from "brancy/models/interfaces";
+import {
+  IAITools,
+  IAnalysisPrompt,
+  ICreatePrompt,
+  IDetailPrompt,
+  IGetPromptAnalysis,
+  ITool,
+  ITotalPrompt,
+} from "brancy/models/interfaces";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
@@ -265,10 +273,10 @@ const AIPromptBox = ({
       setShowAnalysisContent(false);
       startTransition(async () => {
         try {
-          const res = await clientFetchApi<string, IAnalysisPrompt>("/api/ai/GetPromptAnalysis", {
+          const res = await clientFetchApi<IGetPromptAnalysis, IAnalysisPrompt>("/api/ai/GetPromptAnalysis", {
             methodType: MethodType.post,
             session: session,
-            data: { str: promptText },
+            data: { str: promptText, tools },
             queries: undefined,
             onUploadProgress: undefined,
           });
@@ -295,7 +303,7 @@ const AIPromptBox = ({
         }
       });
     },
-    [session, detailedPrompt.promptStr, startTransition],
+    [session, detailedPrompt.promptStr, tools, startTransition],
   );
 
   const acceptPromptAnalysis = useCallback(

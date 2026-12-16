@@ -3,6 +3,7 @@ import {
   ComponentPropsWithoutRef,
   CSSProperties,
   FocusEvent,
+  forwardRef,
   KeyboardEvent,
   memo,
   useCallback,
@@ -60,7 +61,7 @@ function getRowsHeight(element: HTMLTextAreaElement, rows: number): number {
     (Number.parseFloat(computedStyle.borderTopWidth) || 0) + (Number.parseFloat(computedStyle.borderBottomWidth) || 0);
   return Math.ceil(lineHeight * rows + verticalPadding + verticalBorder);
 }
-function TextArea(props: TextAreaProps) {
+const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(props, forwardedRef) {
   const {
     value,
     defaultValue,
@@ -93,6 +94,17 @@ function TextArea(props: TextAreaProps) {
     ...nativeProps
   } = props;
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const setRefs = useCallback(
+    (node: HTMLTextAreaElement | null) => {
+      textareaRef.current = node;
+      if (typeof forwardedRef === "function") {
+        forwardedRef(node);
+      } else if (forwardedRef) {
+        forwardedRef.current = node;
+      }
+    },
+    [forwardedRef],
+  );
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState(defaultValue ?? "");
   const currentValue = isControlled ? value : internalValue;
@@ -168,7 +180,7 @@ function TextArea(props: TextAreaProps) {
   return (
     <textarea
       {...nativeProps}
-      ref={textareaRef}
+      ref={setRefs}
       title={title}
       value={isControlled ? value : internalValue}
       placeholder={resolvedPlaceholder}
@@ -191,5 +203,5 @@ function TextArea(props: TextAreaProps) {
       style={combinedStyle}
     />
   );
-}
+});
 export default memo(TextArea);
