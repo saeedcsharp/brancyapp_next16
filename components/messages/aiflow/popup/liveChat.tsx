@@ -57,6 +57,8 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
   const { data: session } = useSession();
   const [state, dispatch] = useReducer(chatReducer, initialState);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const shouldFocusInputRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
 
@@ -155,6 +157,7 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
         if (state.isFirstMessage) {
           dispatch({ type: "SET_FIRST_MESSAGE", payload: false });
         }
+        shouldFocusInputRef.current = true;
       } else {
         notify(res.info.responseType, NotifType.Warning);
       }
@@ -232,6 +235,13 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
   }, [state.messages, scrollToBottom]);
 
   useEffect(() => {
+    if (!state.isLoading && shouldFocusInputRef.current) {
+      shouldFocusInputRef.current = false;
+      inputRef.current?.focus();
+    }
+  }, [state.isLoading]);
+
+  useEffect(() => {
     return () => {
       cleanupAudio();
     };
@@ -293,6 +303,7 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
       <footer className="headerandinput" style={{ paddingBlock: "var(--padding-10)" }}>
         <div className={`${styles.flowTestInput} ${state.isLoading ? "fadeDiv" : ""}`}>
           <InputBox
+            ref={inputRef}
             value={state.userInput}
             handleInputChange={handleInputChange}
             placeHolder={t(LanguageKey.pageToolspopup_typehere)}

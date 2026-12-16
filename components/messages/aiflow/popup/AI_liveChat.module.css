@@ -22,6 +22,7 @@
 }
 .flowTestMessages {
   flex: 1;
+  min-height: 240px;
   width: 100%;
   overflow-y: auto;
   display: flex;

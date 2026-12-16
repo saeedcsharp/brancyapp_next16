@@ -831,13 +831,13 @@ const AIPromptBox = ({
                 <LiveChat
                   promptInfo={{
                     prompt: detailedPrompt.promptStr,
-                    promptAnalysis: detailedPrompt.customPromptAnalysis,
+                    promptAnalysis: advancePrompt ? detailedPrompt.customPromptAnalysis : null,
                     reNewForThread: detailedPrompt.reNewForThread,
                     shouldFollower: detailedPrompt.shouldFollower,
                     title: detailedPrompt.title,
                     promptImageGen: null,
                     tools,
-                    promptType: PromptType.General,
+                    promptType: promptMode === "analysis" ? PromptType.Structured : PromptType.General,
                   }}
                 />
               ) : (
