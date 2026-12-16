@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, type ChangeEvent, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from "react";
 import { useSession } from "next-auth/react";
 import { t } from "i18next";
 import TextArea from "brancy/components/design/textArea/textArea";
@@ -53,9 +62,15 @@ const initialState: ChatState = {
   userInput: "",
 };
 
+const MOBILE_INPUT_MEDIA_QUERY = "(max-width: 768px), (pointer: coarse), (hover: none)";
+
+const isMobileInputMode = (): boolean =>
+  typeof window !== "undefined" && window.matchMedia(MOBILE_INPUT_MEDIA_QUERY).matches;
+
 export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) {
   const { data: session } = useSession();
   const [state, dispatch] = useReducer(chatReducer, initialState);
+  const [isMobileMode, setIsMobileMode] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const shouldFocusInputRef = useRef(false);
@@ -180,6 +195,7 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLTextAreaElement>) => {
       if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && !state.isLoading) {
+        if (isMobileInputMode()) return;
         e.preventDefault();
         handleUserInput();
       } else if (e.key === "Escape") {
@@ -240,6 +256,14 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
       inputRef.current?.focus();
     }
   }, [state.isLoading]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(MOBILE_INPUT_MEDIA_QUERY);
+    const updateMobileMode = () => setIsMobileMode(mediaQuery.matches);
+    updateMobileMode();
+    mediaQuery.addEventListener("change", updateMobileMode);
+    return () => mediaQuery.removeEventListener("change", updateMobileMode);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -308,6 +332,7 @@ export default function LiveChat({ promptInfo }: { promptInfo: ICreatePrompt }) 
             onChange={handleInputChange}
             placeholder={t(LanguageKey.pageToolspopup_typehere)}
             onKeyDown={handleKeyDown}
+            enterKeyHint={isMobileMode ? "enter" : "send"}
             disabled={state.isLoading}
             autoResize
             initialHeight={42}

@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 
+- 2026-12-16: Updated AI Test Lab (`components/messages/aiflow/popup/liveChat.tsx`) so pressing `Enter` in mobile mode (`(max-width: 768px), (pointer: coarse), (hover: none)`) inserts a newline instead of submitting the message and sets `enterKeyHint="enter"` (while desktop preserves `Enter` to send and `Shift + Enter` for a newline).
 - 2026-12-16: Updated `POST /api/ai/GetPromptAnalysis` (`POST /Instagramer/AI/GetPromptAnalysis`) in `components/messages/aiflow/aiPromptBox.tsx` (with `IGetPromptAnalysis` added to `models/interfaces.ts`) to include `tools` (`ITool[]`) alongside `str` in the request payload and in the `handleGetPromptAnalysis` callback dependencies.
 - 2026-12-16: Switched Test Lab composer (`components/messages/aiflow/popup/liveChat.tsx`, `AI_liveChat.module.css`) to the shared `TextArea` (with `forwardRef` added to `components/design/textArea/textArea.tsx`) so `Shift + Enter` inserts a new line, `Enter` sends the message, multi-line messages preserve line breaks (`white-space: pre-wrap`), and the textbox re-focuses after responses arrive.
 - 2026-12-16: Updated Test Lab (`components/messages/aiflow/popup/liveChat.tsx`) to automatically focus the message `InputBox` after a response arrives and the input re-enables.
