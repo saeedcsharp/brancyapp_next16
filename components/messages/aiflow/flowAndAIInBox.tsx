@@ -715,7 +715,7 @@ export default function FlowAndAIInbox() {
       )}
       {showLiveChatPopup && promptInfo && toggleOrder === ToggleOrder.SecondToggle && !loading && (
         <Modal closePopup={() => setShowLiveChatPopup(false)} classNamePopup="popup" showContent>
-          <LiveChat promptInfo={promptInfo} />
+          <LiveChat promptInfo={{ ...promptInfo, tools: aiPromptTools }} />
         </Modal>
       )}
       {liveTestVisible && liveTestState && (

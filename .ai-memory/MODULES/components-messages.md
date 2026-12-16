@@ -119,6 +119,8 @@ Before opening the Prompt Analysis modal, `aiflow/aiPromptBox.tsx` requests `/ap
 
 When `aiflow/aiPromptBox.tsx` loads an existing prompt through `GetPrompt`, it synchronizes the response `tools` into the parent tool state by `toolId`; nullable API parameters are normalized to empty arrays so the matching tool option is shown as selected.
 
+`aiflow/aiPromptBox.tsx` and `aiflow/flowAndAIInBox.tsx` pass the selected `tools` (`aiPromptTools`) in `promptInfo.tools` to `aiflow/popup/liveChat.tsx` (Test Lab), so `POST /api/ai/SendTestMessage` (`POST /Instagramer/AI/SendTestMessage`) includes the configured tools instead of an empty array.
+
 `aiflow/flow.tsx` reports successful toolbar saves to `FlowAndAIInbox` only for `newFlow`. The parent adopts the returned master-flow record and selects its ID, causing the editor to reload through `GetMasterFlow`; existing-flow toolbar saves do not request an additional reload.
 
 `aiflow/flow.tsx` refreshes connection paths in `useLayoutEffect` after node transforms commit. Zoom no longer schedules a delayed connection refresh, preventing SVG paths from lagging behind scaled nodes. The DOM-measurement fallback uses the CSS node width of `280px`.
