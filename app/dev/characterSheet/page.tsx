@@ -1,7 +1,6 @@
 "use client";
-
-import PageAI from "../../../legacy-pages/ai/index";
+import CharacterSheet from "./CharacterSheet";
 
 export default function CharacterSheetPage() {
-  return <PageAI initialType="1" characterSheet />;
+  return <CharacterSheet />;
 }

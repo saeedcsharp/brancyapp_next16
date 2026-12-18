@@ -2556,9 +2556,18 @@ export default {
     SettingGeneralSystemrial: "Riyal",
     SettingGeneralSystemtoman: "Tümen",
     SettingGeneralAiModelsTitle: "Yapay Zeka Modelleri",
+    SettingGeneralAiModelsName: "Ad",
     SettingGeneralAiModelsTextModels: "Metin Modelleri",
     SettingGeneralAiModelsVoiceModels: "Sesten Metne Modeller",
     SettingGeneralAiModelsDirectVoiceSupport: "Doğrudan Ses Desteği",
+    SettingGeneralAiModelsIntro:
+      "Brancy, seçtiğiniz modeli ve sizin üslubunuzu ve kişiliğinizi kullanarak kullanıcılarınızla etkileşim kurar. Modeller yanıt kalitesi, hız ve kredi tüketimi bakımından farklılık gösterir. Daha gelişmiş modeller genellikle daha doğru yanıtlar verir ve daha fazla kredi harcar.",
+    SettingGeneralAiModelsTextModelsDescription:
+      "Kullanıcılarınızla sohbet etmek, içerik üretmek ve akıllı yanıtlar vermek için bir model seçin.",
+    SettingGeneralAiModelsVoiceModelsDescription:
+      "Bir model seçtiğinizde, kullanıcılarınızdan gelen sesli mesajlar metne dönüştürülür; böylece Brancy içeriklerini anlayıp yanıt verebilir.",
+    SettingGeneralAiModelsDirectVoiceSupportDescription:
+      "Bu özellik etkinleştirildiğinde kullanıcılarınız doğrudan mesajlarınızda yapay zekâyla konuşabilir ve sesli yanıtlar alabilir.",
     // Setting -> General -> Profile
     SettingGeneralProfileTitle: "Profil",
     SettingGeneral_activedevice: "Aktif Cihazlar",

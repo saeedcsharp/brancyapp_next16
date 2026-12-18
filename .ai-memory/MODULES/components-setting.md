@@ -130,6 +130,12 @@ components/setting/.
 
 The sub-admin activity history and partner phone details render country flags from the existing `/public/Flag/{COUNTRY_CODE}.svg` assets, using normalized two-letter country codes and alternative text on the image.
 
+The General settings AI model selector keeps text and speech-to-text models in separate semantic tables, each with a model name and localized input/output columns. Every rate cell independently uses the shared `IDgreen`, `IDyellow`, and `IDred` badges relative to all input and output rates in that table, so one model can show different colors for its two rates; equal rates are shown as neutral yellow. Radio selection and save behavior are unchanged.
+
+Server-provided model names containing a provider prefix (`Provider/model-name`) are grouped under that provider's heading in both tables. The prefix is removed from each model label, the first model-name hyphen becomes a space, and an initial `gpt` is displayed as `GPT`; labels without a provider prefix remain unchanged and ungrouped. Grouping and formatting only affect display; the selected model ID and save payload are unchanged.
+
+The same selector explains how the selected model interacts with users, the text and voice-to-text model choices, and direct voice support. These descriptions use localized keys present in all eight locale dictionaries.
+
 ## Related Modules
 
 Parent module: `components`.

@@ -2557,9 +2557,18 @@ export default {
     SettingGeneralSystemtoman: "Toman",
     // Setting -> General -> AI Models
     SettingGeneralAiModelsTitle: "AI Models",
+    SettingGeneralAiModelsName: "Name",
     SettingGeneralAiModelsTextModels: "Text Models",
     SettingGeneralAiModelsVoiceModels: "Voice to Text Models",
     SettingGeneralAiModelsDirectVoiceSupport: "Direct Voice Support",
+    SettingGeneralAiModelsIntro:
+      "Brancy interacts with your users using your selected model, in your tone and personality. Models differ in response quality, speed, and credit usage. More advanced models usually provide more accurate answers and consume more credits.",
+    SettingGeneralAiModelsTextModelsDescription:
+      "Choose a model for conversations, content generation, and smart replies to your users.",
+    SettingGeneralAiModelsVoiceModelsDescription:
+      "When you select a model, incoming voice messages from your users are transcribed so Brancy can understand their content and respond.",
+    SettingGeneralAiModelsDirectVoiceSupportDescription:
+      "When enabled, your users can talk directly with AI in your DMs and receive voice responses.",
     // Setting -> General -> Profile
     SettingGeneralProfileTitle: "profile",
     SettingGeneral_activedevice: "Active Devices",

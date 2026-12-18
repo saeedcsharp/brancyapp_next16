@@ -9,33 +9,72 @@
   justify-content: flex-start;
 }
 
-.modelRow {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  transition: background 0.15s ease;
+.modelTableContainer {
   width: 100%;
 }
-.modelRow:hover {
-  background: var(--content-box);
+.modelTable {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: var(--text-h1);
 }
-.modelBadges {
-  display: flex;
-  gap: 6px;
-  margin-inline-start: auto;
-  flex-shrink: 0;
+
+.modelTable th {
+  padding: 6px;
 }
-.modelBadge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--primary-10, rgba(99, 102, 241, 0.12));
-  color: var(--primary, #6366f1);
+.modelTable td {
+  padding: 6px 3px;
+}
+.modelTable * {
+  font-weight: var(--weight-400) !important;
+  font-size: var(--font-12);
+}
+.modelTable th {
+  background: var(--color-gray10);
+  font-size: var(--font-12);
+  font-weight: var(--weight-400);
+  text-align: start;
+}
+.modelProviderHeader {
+  font-weight: var(--weight-600) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--color-gray30);
+}
+.modelTable th:first-child {
+  width: 60%;
+}
+.modelTable th:nth-child(2),
+.modelTable th:nth-child(3) {
+  width: 20%;
+  text-align: center;
+}
+
+.modelNameCell {
+  text-align: start;
+}
+.modelRadio {
+  width: 100%;
+  min-width: 0;
+}
+.modelRadio > span:last-child {
+  overflow-wrap: anywhere;
+}
+.modelRateCell {
+  text-align: center;
+}
+.modelRateValue {
+  display: inline-flex;
+  min-width: 52px;
+  margin-inline: auto;
+  justify-content: center;
+  padding: 3px 6px;
+  border-radius: var(--br8);
+  font-size: var(--font-12);
+  font-weight: var(--weight-600);
   white-space: nowrap;
+  direction: ltr;
 }
 .all {
   max-height: 0;
@@ -414,6 +453,7 @@ html[dir="rtl"] .subadmincard {
   gap: var(--gap-30);
   flex-direction: column;
   justify-content: space-between;
+  overflow-y: auto;
 }
 .section {
   position: relative;

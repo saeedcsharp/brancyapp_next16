@@ -20,7 +20,9 @@
 .frameContainer {
   max-height: 0;
   opacity: 0;
-  transition: max-height 0.3s ease, opacity 0.5s ease;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.5s ease;
 }
 .frameContainer {
   overflow-y: auto;
@@ -36,12 +38,16 @@
   color: var(--text-h1);
   max-height: 0;
   opacity: 0;
-  transition: max-height 0.3s ease, opacity 0.5s ease;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.5s ease;
 }
 .show {
   max-height: 580px;
   opacity: 1;
-  transition: max-height 0.3s ease, opacity 0.5s ease;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.5s ease;
 }
 
 .headersection {
@@ -251,7 +257,10 @@ html[dir="rtl"] .backdropfade {
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
   pointer-events: none;
   margin-bottom: 8px;
   box-shadow: var(--box-shadow);
@@ -297,19 +306,26 @@ html[dir="rtl"] .backdropfade {
   font-size: var(--font-12);
   color: var(--text-h2);
 }
-
+.locationDatawrap {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+}
 /* Location Statistics Styles */
 .locationData {
   display: flex;
-  flex-direction: row;
-  overflow-x: auto;
-  overflow-y: hidden;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-y: auto;
   gap: var(--gap-15);
+  max-height: 150px;
   width: 100%;
-
-  padding-bottom: 5px;
+  /* padding-bottom: 5px; */
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  align-items: flex-end;
+  justify-content: flex-start;
 }
 
 .locationData::-webkit-scrollbar {

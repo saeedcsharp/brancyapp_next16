@@ -2518,9 +2518,18 @@ export default {
     SettingGeneralSystemtoman: "تومان",
     // Setting -> General -> AI Models
     SettingGeneralAiModelsTitle: "مدل‌های هوش مصنوعی",
+    SettingGeneralAiModelsName: "نام",
     SettingGeneralAiModelsTextModels: "مدل‌های متنی",
     SettingGeneralAiModelsVoiceModels: "مدل‌های تبدیل صدا به متن",
     SettingGeneralAiModelsDirectVoiceSupport: "پشتیبانی مستقیم صوتی",
+    SettingGeneralAiModelsIntro:
+      "برنسی با استفاده از مدل انتخابی شما، با لحن و شخصیت خودتان با کاربران شما تعامل می‌کند. مدل‌ها از نظر کیفیت پاسخ‌گویی، سرعت و میزان مصرف اعتبار متفاوت هستند. مدل‌های پیشرفته‌تر معمولاً پاسخ‌های دقیق‌تری ارائه می‌دهند و اعتبار بیشتری مصرف می‌کنند.",
+    SettingGeneralAiModelsTextModelsDescription:
+      "مدلی را برای گفت‌وگو، تولید محتوا و پاسخ‌گویی هوشمند به کاربران خود انتخاب کنید.",
+    SettingGeneralAiModelsVoiceModelsDescription:
+      "با انتخاب یک مدل، پیام‌های صوتی دریافتی کاربران به متن تبدیل می‌شوند تا برنسی بتواند محتوای آن‌ها را درک کرده و پاسخ دهد.",
+    SettingGeneralAiModelsDirectVoiceSupportDescription:
+      "با فعال‌سازی این قابلیت، کاربران شما می‌توانند در دایرکت شما مستقیماً با هوش مصنوعی صحبت کنند و پاسخ‌های صوتی دریافت کنید.",
     // Setting -> General -> Profile
     SettingGeneralProfileTitle: "پروفایل",
     SettingGeneral_activedevice: "دستگاه‌های فعال",

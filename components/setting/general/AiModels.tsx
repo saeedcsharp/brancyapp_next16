@@ -20,6 +20,37 @@ import { useTranslation } from "react-i18next";
 import styles from "./general.module.css";
 import { PartnerRole } from "brancy/models/enums";
 import { IAiModels, IGetAiModel, IGeneralAiModels } from "brancy/models/interfaces";
+import Tooltip from "brancy/components/design/tooltip/tooltip";
+
+type AiModel = IAiModels["texModels"][number];
+
+function getModelDisplayParts(name: string): { provider: string | null; modelName: string } {
+  const separatorIndex = name.indexOf("/");
+  if (separatorIndex < 0) return { provider: null, modelName: name };
+
+  const provider = name.slice(0, separatorIndex).trim();
+  const modelName = name
+    .slice(separatorIndex + 1)
+    .trim()
+    .replace("-", " ")
+    .replace(/^gpt(?= )/i, "GPT");
+
+  return { provider: provider || null, modelName };
+}
+
+function getModelRateClass(value: number, rates: number[]): "IDred" | "IDgreen" | "IDyellow" {
+  const finiteRates = rates.filter(Number.isFinite);
+  if (!Number.isFinite(value) || finiteRates.length === 0) return "IDyellow";
+
+  const min = Math.min(...finiteRates);
+  const max = Math.max(...finiteRates);
+  if (max === min) return "IDyellow";
+
+  const ratio = Math.max(0, Math.min(1, (value - min) / (max - min)));
+  if (ratio >= 2 / 4) return "IDred";
+  if (ratio >= 1 / 5) return "IDyellow";
+  return "IDgreen";
+}
 
 function AiModels() {
   const { data: session } = useSession();
@@ -125,6 +156,78 @@ function AiModels() {
     fetchAiModels();
   }, [session]);
 
+  const renderModelTable = (
+    models: IAiModels["texModels"],
+    selectedModel: number,
+    modelType: "text" | "voice",
+    onSelect: (id: number) => void,
+    ariaLabel: string,
+  ) => {
+    const rates = models.flatMap((model) => [model.input, model.output]);
+    const modelGroups = new Map<
+      string,
+      { provider: string | null; models: Array<{ model: AiModel; modelName: string }> }
+    >();
+
+    models.forEach((model) => {
+      const { provider, modelName } = getModelDisplayParts(model.name);
+      const groupKey = provider ? `provider:${provider.toLowerCase()}` : `model:${model.id}`;
+      const group = modelGroups.get(groupKey) ?? { provider, models: [] };
+      group.models.push({ model, modelName });
+      modelGroups.set(groupKey, group);
+    });
+
+    return (
+      <div className={`translate ${styles.modelTableContainer}`} role="radiogroup" aria-label={ariaLabel}>
+        <table className={styles.modelTable}>
+          <thead>
+            <tr>
+              <th scope="col">{t(LanguageKey.SettingGeneralAiModelsName)}</th>
+              <th scope="col">{t(LanguageKey.AIFlow_input)}</th>
+              <th scope="col">{t(LanguageKey.AIFlow_output)}</th>
+            </tr>
+          </thead>
+          {Array.from(modelGroups.entries()).map(([groupKey, group]) => (
+            <tbody key={groupKey}>
+              {group.provider && (
+                <tr>
+                  <th className={styles.modelProviderHeader} scope="rowgroup" colSpan={3}>
+                    {group.provider}
+                  </th>
+                </tr>
+              )}
+              {group.models.map(({ model, modelName }) => (
+                <tr key={model.id}>
+                  <td className={styles.modelNameCell}>
+                    <RadioButton
+                      className={styles.modelRadio}
+                      name={`${modelType}Model_${model.id}`}
+                      id={`${modelType}Model_${model.id}`}
+                      checked={selectedModel === model.id}
+                      handleOptionChanged={() => onSelect(model.id)}
+                      textlabel={modelName}
+                      title={modelName}
+                    />
+                  </td>
+                  <td className={styles.modelRateCell}>
+                    <span className={`${getModelRateClass(model.input, rates)} ${styles.modelRateValue}`}>
+                      ×{model.input}
+                    </span>
+                  </td>
+                  <td className={styles.modelRateCell}>
+                    <span className={`${getModelRateClass(model.output, rates)} ${styles.modelRateValue}`}>
+                      ×{model.output}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    );
+  };
+
   return (
     <div
       className="tooBigCard"
@@ -151,70 +254,65 @@ function AiModels() {
       </div>
 
       <div className={`${styles.all} ${isHidden ? "" : styles.show}`} aria-hidden={isHidden}>
-        <div className={styles.content} role="group">
-          {isLoading && <Loading />}
-          {!isLoading && RoleAccess(session, PartnerRole.Automatics) && (
-            <>
+        {isLoading && <Loading />}
+        {!isLoading && RoleAccess(session, PartnerRole.Automatics) && (
+          <>
+            <div className={styles.content} role="group">
+              <div className="explain" role="description" aria-level={3}>
+                {t(LanguageKey.SettingGeneralAiModelsIntro)}
+              </div>
               {/* Text Models */}
               <div className="headerandinput">
-                <div className="title" role="heading" aria-level={3}>
-                  {t(LanguageKey.SettingGeneralAiModelsTextModels)}
+                <div className="headerandinput">
+                  <div className="title2" role="heading" aria-level={3}>
+                    {t(LanguageKey.SettingGeneralAiModelsTextModels)}
+                    <Tooltip
+                      tooltipValue={t(LanguageKey.SettingGeneralAiModelsTextModelsDescription)}
+                      position="bottom"
+                      triggerType="tooltip"
+                      onClick>
+                      {" "}
+                    </Tooltip>
+                  </div>
                 </div>
-                <div
-                  role="radiogroup"
-                  aria-label="Text Models"
-                  style={{ display: "flex", flexDirection: "column", width: "100%" }}>
-                  {aiModels.texModels.map((model) => (
-                    <div className={styles.modelRow} key={model.id}>
-                      <RadioButton
-                        name={`textModel_${model.id}`}
-                        id={`textModel_${model.id}`}
-                        checked={selectedTextModel === model.id}
-                        handleOptionChanged={() => setSelectedTextModel(model.id)}
-                        textlabel={model.name}
-                        title={model.name}
-                      />
-                      <div className={styles.modelBadges}>
-                        <span className={styles.modelBadge}>in ×{model.input}</span>
-                        <span className={styles.modelBadge}>out ×{model.output}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                {renderModelTable(
+                  aiModels.texModels,
+                  selectedTextModel,
+                  "text",
+                  setSelectedTextModel,
+                  t(LanguageKey.SettingGeneralAiModelsTextModels),
+                )}
               </div>
 
               {/* Voice Models */}
               <div className="headerandinput">
-                <div className="title" role="heading" aria-level={3}>
-                  {t(LanguageKey.SettingGeneralAiModelsVoiceModels)}
+                <div className="headerandinput">
+                  <div className="title2" role="heading" aria-level={3}>
+                    {t(LanguageKey.SettingGeneralAiModelsVoiceModels)}
+                    <Tooltip
+                      tooltipValue={t(LanguageKey.SettingGeneralAiModelsVoiceModelsDescription)}
+                      position="bottom"
+                      triggerType="tooltip"
+                      onClick>
+                      {" "}
+                    </Tooltip>
+                  </div>
                 </div>
-                <div
-                  role="radiogroup"
-                  aria-label="Voice Models"
-                  style={{ display: "flex", flexDirection: "column", width: "100%" }}>
-                  {aiModels.voiceModels.map((model) => (
-                    <div className={styles.modelRow} key={model.id}>
-                      <RadioButton
-                        name={`voiceModel_${model.id}`}
-                        id={`voiceModel_${model.id}`}
-                        checked={selectedVoiceModel === model.id}
-                        handleOptionChanged={() => setSelectedVoiceModel(model.id)}
-                        textlabel={model.name}
-                        title={model.name}
-                      />
-                      <div className={styles.modelBadges}>
-                        <span className={styles.modelBadge}>in ×{model.input}</span>
-                        <span className={styles.modelBadge}>out ×{model.output}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+
+                {renderModelTable(
+                  aiModels.voiceModels,
+                  selectedVoiceModel,
+                  "voice",
+                  setSelectedVoiceModel,
+                  t(LanguageKey.SettingGeneralAiModelsVoiceModels),
+                )}
               </div>
 
               {/* Direct Voice Support toggle */}
               <div className="headerandinput">
                 <div className="headerparent">
-                  <div className="title">{t(LanguageKey.SettingGeneralAiModelsDirectVoiceSupport)}</div>
+                  <div className="title2">{t(LanguageKey.SettingGeneralAiModelsDirectVoiceSupport)}</div>
+
                   <ToggleCheckBoxButton
                     handleToggle={(e: ChangeEvent<HTMLInputElement>) => setIsDirectVoiceSupport(e.target.checked)}
                     checked={isDirectVoiceSupport}
@@ -223,18 +321,18 @@ function AiModels() {
                     role="switch"
                   />
                 </div>
+                <div className="explain">{t(LanguageKey.SettingGeneralAiModelsDirectVoiceSupportDescription)}</div>
               </div>
-
-              {/* Save button */}
-              <div className="headerandinput">
-                <button className="saveButton" onClick={handleSave} disabled={isSaving} aria-busy={isSaving}>
-                  {isSaving ? <RingLoader /> : t(LanguageKey.update)}
-                </button>
-              </div>
-            </>
-          )}
-          {!isLoading && !RoleAccess(session, PartnerRole.Automatics) && <NotAllowedCard />}
-        </div>
+            </div>
+            {/* Save button */}
+            <div className="headerandinput">
+              <button className="saveButton" onClick={handleSave} disabled={isSaving} aria-busy={isSaving}>
+                {isSaving ? <RingLoader /> : t(LanguageKey.update)}
+              </button>
+            </div>
+          </>
+        )}
+        {!isLoading && !RoleAccess(session, PartnerRole.Automatics) && <NotAllowedCard />}
       </div>
     </div>
   );

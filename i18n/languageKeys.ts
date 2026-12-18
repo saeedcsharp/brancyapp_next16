@@ -1519,9 +1519,14 @@ export enum LanguageKey {
   SettingGeneralSystemtoman = "SettingGeneralSystemtoman",
   // Setting -> General -> AI Models
   SettingGeneralAiModelsTitle = "SettingGeneralAiModelsTitle",
+  SettingGeneralAiModelsName = "SettingGeneralAiModelsName",
   SettingGeneralAiModelsTextModels = "SettingGeneralAiModelsTextModels",
   SettingGeneralAiModelsVoiceModels = "SettingGeneralAiModelsVoiceModels",
   SettingGeneralAiModelsDirectVoiceSupport = "SettingGeneralAiModelsDirectVoiceSupport",
+  SettingGeneralAiModelsIntro = "SettingGeneralAiModelsIntro",
+  SettingGeneralAiModelsTextModelsDescription = "SettingGeneralAiModelsTextModelsDescription",
+  SettingGeneralAiModelsVoiceModelsDescription = "SettingGeneralAiModelsVoiceModelsDescription",
+  SettingGeneralAiModelsDirectVoiceSupportDescription = "SettingGeneralAiModelsDirectVoiceSupportDescription",
   // Setting -> General -> Profile
   SettingGeneralProfileTitle = "SettingGeneralProfileTitle",
   SettingGeneral_activedevice = "SettingGeneral_activedevice",

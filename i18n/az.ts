@@ -2510,9 +2510,18 @@ export default {
     SettingGeneralSystemrial: "Rial",
     SettingGeneralSystemtoman: "Toman",
     SettingGeneralAiModelsTitle: "AI Modelləri",
+    SettingGeneralAiModelsName: "Ad",
     SettingGeneralAiModelsTextModels: "Mətn Modelləri",
     SettingGeneralAiModelsVoiceModels: "Səsdən Mətnə Modellər",
     SettingGeneralAiModelsDirectVoiceSupport: "Birbaşa Səs Dəstəyi",
+    SettingGeneralAiModelsIntro:
+      "Brancy seçdiyiniz modeldən və sizin üslubunuzdan istifadə edərək istifadəçilərinizlə ünsiyyət qurur. Modellər cavab keyfiyyəti, sürət və kredit sərfiyyatına görə fərqlənir. Daha inkişaf etmiş modellər adətən daha dəqiq cavab verir və daha çox kredit istifadə edir.",
+    SettingGeneralAiModelsTextModelsDescription:
+      "İstifadəçilərinizlə söhbət, məzmun yaratmaq və ağıllı cavablar üçün model seçin.",
+    SettingGeneralAiModelsVoiceModelsDescription:
+      "Model seçdikdə, daxil olan səsli mesajlar mətnə çevrilir ki, Brancy onların məzmununu anlayıb cavab verə bilsin.",
+    SettingGeneralAiModelsDirectVoiceSupportDescription:
+      "Bu funksiyanı aktivləşdirdikdə, istifadəçiləriniz birbaşa direktinizdə süni intellektlə danışa və səsli cavab ala bilərlər.",
 
     SettingGeneralProfileTitle: "Profil",
     SettingGeneral_activedevice: "Aktiv cihazlar",

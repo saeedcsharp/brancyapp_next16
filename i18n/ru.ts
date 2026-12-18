@@ -2585,9 +2585,18 @@ export default {
     SettingGeneralSystemrial: "Риал",
     SettingGeneralSystemtoman: "Томан",
     SettingGeneralAiModelsTitle: "Модели ИИ",
+    SettingGeneralAiModelsName: "Название",
     SettingGeneralAiModelsTextModels: "Текстовые модели",
     SettingGeneralAiModelsVoiceModels: "Модели голос в текст",
     SettingGeneralAiModelsDirectVoiceSupport: "Прямая голосовая поддержка",
+    SettingGeneralAiModelsIntro:
+      "Brancy общается с вашими пользователями с помощью выбранной вами модели, сохраняя ваш тон и характер. Модели различаются качеством ответов, скоростью и расходом кредитов. Более продвинутые модели обычно отвечают точнее, но расходуют больше кредитов.",
+    SettingGeneralAiModelsTextModelsDescription:
+      "Выберите модель для общения, создания контента и умных ответов вашим пользователям.",
+    SettingGeneralAiModelsVoiceModelsDescription:
+      "При выборе модели входящие голосовые сообщения пользователей преобразуются в текст, чтобы Brancy могла понять их содержание и ответить.",
+    SettingGeneralAiModelsDirectVoiceSupportDescription:
+      "После включения этой функции ваши пользователи смогут напрямую общаться с ИИ в личных сообщениях и получать голосовые ответы.",
     // Setting -> General -> Profile
     SettingGeneralProfileTitle: "Профиль",
     SettingGeneral_activedevice: "Активные устройства",

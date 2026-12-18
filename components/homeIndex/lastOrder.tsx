@@ -175,7 +175,7 @@ const LastOrder = memo((props: { data: IOrderByStatus | null }) => {
                     <div className={styles.orderinfo}>
                       <div className={styles.section}>
                         <div className={styles.orderHeaderLeft}>
-                          <Link href="/store/orders" className={styles.orderid}>
+                          <Link href="/store/orders" className="IDblue">
                             #{item.order.id}
                           </Link>
                           <span className={statusMeta.className}>{statusMeta.label}</span>

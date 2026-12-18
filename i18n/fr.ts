@@ -2633,9 +2633,18 @@ export default {
     SettingGeneralSystemrial: "Rial",
     SettingGeneralSystemtoman: "Toman",
     SettingGeneralAiModelsTitle: "Modèles IA",
+    SettingGeneralAiModelsName: "Nom",
     SettingGeneralAiModelsTextModels: "Modèles de texte",
     SettingGeneralAiModelsVoiceModels: "Modèles voix-vers-texte",
     SettingGeneralAiModelsDirectVoiceSupport: "Support vocal direct",
+    SettingGeneralAiModelsIntro:
+      "Brancy échange avec vos utilisateurs en utilisant le modèle que vous avez choisi, avec votre ton et votre personnalité. Les modèles diffèrent par la qualité des réponses, la rapidité et la consommation de crédits. Les modèles avancés donnent généralement des réponses plus précises et consomment davantage de crédits.",
+    SettingGeneralAiModelsTextModelsDescription:
+      "Choisissez un modèle pour discuter, créer du contenu et répondre intelligemment à vos utilisateurs.",
+    SettingGeneralAiModelsVoiceModelsDescription:
+      "Lorsque vous choisissez un modèle, les messages vocaux reçus de vos utilisateurs sont transcrits afin que Brancy puisse en comprendre le contenu et répondre.",
+    SettingGeneralAiModelsDirectVoiceSupportDescription:
+      "Une fois cette option activée, vos utilisateurs peuvent parler directement avec l’IA dans vos messages privés et recevoir des réponses vocales.",
     SettingGeneral_activedevice: "Appareils actifs",
     SettingGeneral_leatestentery: "Historique d'activité de l'utilisateur",
     SettingGeneral_cantdeletesession: "Les sessions créées il y a moins de 24 heures ne peuvent pas être supprimées.",

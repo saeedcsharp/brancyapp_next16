@@ -1,0 +1,868 @@
+.right {
+  display: flex;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--gap-10);
+  padding: var(--paddingbox);
+  border-radius: var(--br25);
+  color: var(--text-h1);
+  background-color: var(--color-white);
+  font-size: var(--font-12);
+}
+
+.characterSheet {
+  overflow: hidden;
+}
+
+.mediaCreatorContainer {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  gap: var(--gap-20);
+  padding: 10px 5px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  animation: var(--top04);
+}
+
+.identityContainer {
+  padding-inline: 4px;
+}
+
+.identityHeader,
+.referenceToolbar,
+.jsonPromptHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-10);
+}
+
+.identityHeader {
+  padding: 8px 4px 14px;
+  border-bottom: 1px solid var(--color-gray30);
+}
+
+.identityTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--gap-10);
+}
+
+.identityTitle > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.identityTitle h1,
+.identityTitle p,
+.labeledControl span,
+.settingBlock > strong,
+.compactSettings span {
+  margin: 0;
+}
+
+.identityTitle h1 {
+  color: var(--text-h1);
+  font-size: var(--font-18);
+  font-weight: var(--weight-800);
+}
+
+.identityTitle p {
+  color: var(--text-h2);
+  font-size: var(--font-10);
+  line-height: 1.6;
+}
+
+.identityMark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid var(--color-dark-blue30);
+  border-radius: var(--br8);
+  color: var(--color-dark-blue);
+  background: var(--color-dark-blue10);
+}
+
+.statusBadge,
+.selectionHint {
+  color: var(--text-h2);
+  font-size: var(--font-10);
+}
+
+.topActions,
+.expandCollapseActions,
+.previewControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-10);
+}
+
+.topActions {
+  flex-wrap: wrap;
+}
+
+.secondaryButton,
+.dangerButton {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid var(--color-gray60);
+  border-radius: var(--br8);
+  color: var(--text-h1);
+  background: var(--color-white);
+  cursor: pointer;
+  font-size: var(--font-10);
+  font-weight: var(--weight-600);
+  transition: var(--transition2);
+}
+
+.secondaryButton:hover,
+.secondaryButton:focus-visible {
+  border-color: var(--color-dark-blue);
+  color: var(--color-dark-blue);
+  background: var(--color-dark-blue10);
+}
+
+.secondaryButton:disabled {
+  border-color: var(--color-gray30);
+  color: var(--color-gray);
+  background: var(--color-gray10);
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.dangerButton {
+  border-color: var(--color-light-red30);
+  color: var(--color-light-red);
+  background: var(--color-light-red10);
+}
+
+.dangerButton:hover,
+.dangerButton:focus-visible {
+  border-color: var(--color-light-red);
+  background: var(--color-light-red10);
+}
+
+.statusBadge {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid var(--color-light-green30);
+  border-radius: var(--br8);
+  color: var(--color-light-green);
+  background: var(--color-light-green10);
+  white-space: nowrap;
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-10);
+  padding-block-end: 18px;
+}
+
+.accordionSection {
+  overflow: hidden;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  background: var(--color-white);
+}
+
+.accordionSectionOpen {
+  border-color: var(--color-dark-blue30);
+}
+
+.accordionHeader {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 42px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: var(--gap-10);
+  padding: 12px;
+  border: 0;
+  color: var(--text-h1);
+  background: var(--color-gray10);
+  cursor: pointer;
+  text-align: start;
+}
+
+.accordionHeader:hover,
+.accordionHeader:focus-visible {
+  background: var(--color-dark-blue10);
+}
+
+.accordionIndex {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-dark-blue);
+  background: var(--color-dark-blue10);
+  font-size: var(--font-10);
+  font-weight: var(--weight-700);
+}
+
+.accordionCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.accordionCopy strong {
+  font-size: var(--font-14);
+}
+
+.accordionCopy small {
+  overflow: hidden;
+  color: var(--text-h2);
+  font-size: var(--font-10);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accordionChevron {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--color-gray60);
+  border-radius: 50%;
+  color: var(--color-dark-blue);
+  font-size: var(--font-18);
+}
+
+.accordionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-20);
+  padding: 14px;
+  border-top: 1px solid var(--color-gray30);
+  animation: var(--top04);
+}
+
+.typeGrid,
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: var(--gap-10);
+}
+
+.attributeSections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-20);
+}
+
+.attributeSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-10);
+}
+
+.attributeSection h3 {
+  margin: 0;
+  color: var(--text-h1);
+  font-size: var(--font-14);
+  font-weight: var(--weight-700);
+}
+
+.attributeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: var(--gap-10);
+}
+
+.attributeField {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-h2);
+  font-size: var(--font-10);
+}
+
+.attributeFieldHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-8);
+}
+
+.attributeLockButton {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  color: var(--text-h2);
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.attributeLockButton:hover,
+.attributeLockButton:focus-visible,
+.attributeField.fadeDiv .attributeLockButton {
+  border-color: var(--color-dark-blue);
+  color: var(--color-dark-blue);
+}
+
+.attributeLockButton:focus-visible {
+  outline: 2px solid var(--color-dark-blue30);
+  outline-offset: 1px;
+}
+
+.attributeField > select,
+.attributeField > input:not([type="color"]) {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  color: var(--text-h1);
+  background: var(--color-white);
+  font: inherit;
+}
+
+.attributeField > select:focus,
+.attributeField > input:focus {
+  border-color: var(--color-dark-blue);
+  outline: 0;
+}
+
+.colorInputWrap {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: var(--gap-10);
+  padding: 4px 8px 4px 4px;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+}
+
+.colorInputWrap input {
+  width: 30px;
+  height: 27px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.colorInputWrap code {
+  color: var(--text-h1);
+  font-size: var(--font-10);
+}
+
+.typeButton {
+  position: relative;
+  display: flex;
+  min-height: 96px;
+  align-items: center;
+  gap: var(--gap-10);
+  padding: 12px;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  color: var(--text-h1);
+  background: var(--color-white);
+  cursor: pointer;
+  text-align: start;
+  transition: var(--transition2);
+}
+
+.typeButton:hover,
+.typeButton:focus-visible,
+.typeButtonActive {
+  border-color: var(--color-dark-blue);
+  color: var(--color-dark-blue);
+  background: var(--color-dark-blue10);
+}
+
+.typeIcon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: var(--br8);
+  background: var(--color-gray10);
+}
+
+.typeText,
+.labeledControl,
+.settingBlock,
+.rangeControl,
+.compactSettings label {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeText {
+  min-width: 0;
+  gap: 4px;
+}
+
+.typeText strong {
+  font-size: var(--font-14);
+}
+
+.typeText small {
+  color: var(--text-h2);
+  font-size: var(--font-10);
+  line-height: 1.5;
+}
+
+.selectionMark {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--color-gray60);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.typeButtonActive .selectionMark {
+  border: 2px solid var(--color-white);
+  background: var(--color-dark-blue);
+  box-shadow: 0 0 0 1px var(--color-dark-blue);
+}
+
+.selectionHint {
+  margin: 0;
+}
+
+.modeControl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-10);
+  padding: 10px;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  background: var(--color-gray10);
+}
+
+.modeCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modeCopy strong {
+  color: var(--text-h1);
+  font-size: var(--font-12);
+}
+
+.modeCopy small {
+  color: var(--text-h2);
+  font-size: var(--font-10);
+}
+
+.modeSwitch {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-8);
+  color: var(--text-h2);
+  font-size: var(--font-10);
+  white-space: nowrap;
+}
+
+.modeSwitch span:last-child {
+  color: var(--color-dark-blue);
+  font-weight: var(--weight-700);
+}
+
+.referenceToolbar {
+  color: var(--text-h2);
+  font-size: var(--font-10);
+}
+
+.fileButton,
+.fileButtonDisabled {
+  position: relative;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid var(--color-dark-blue);
+  border-radius: var(--br8);
+  color: var(--color-dark-blue);
+  background: var(--color-white);
+  cursor: pointer;
+  font-size: var(--font-12);
+}
+
+.fileButtonDisabled {
+  border-color: var(--color-gray30);
+  color: var(--color-gray);
+  background: var(--color-gray10);
+  cursor: no-drop;
+}
+
+.fileButton input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.referenceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: var(--gap-10);
+}
+
+.referenceSlotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--gap-10);
+}
+
+.referenceSlot {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap-10);
+  padding: 10px;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  background: var(--color-gray10);
+}
+
+.referenceSlotHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap-10);
+}
+
+.referenceSlotHeader > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.referenceSlotHeader strong {
+  color: var(--text-h1);
+  font-size: var(--font-12);
+}
+
+.referenceSlotHeader small {
+  color: var(--text-h2);
+  font-size: var(--font-10);
+  line-height: 1.5;
+}
+
+.referenceSlotHeader > span {
+  display: grid;
+  min-width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-dark-blue);
+  background: var(--color-dark-blue10);
+  font-size: var(--font-10);
+  font-weight: var(--weight-700);
+}
+
+.referenceCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  background: var(--color-white);
+}
+
+.referencePreview {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-gray10);
+}
+
+.referencePreview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.referenceCard > span {
+  display: block;
+  overflow: hidden;
+  padding: 7px 8px;
+  color: var(--text-h2);
+  font-size: var(--font-10);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.referenceCard > span strong {
+  display: block;
+  overflow: hidden;
+  margin-block-end: 2px;
+  color: var(--text-h1);
+  font-size: var(--font-10);
+  text-overflow: ellipsis;
+}
+
+.removeReference {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-white);
+  background: var(--color-black60);
+  cursor: pointer;
+}
+
+.emptyReferences {
+  padding: 18px;
+  border: 1px dashed var(--color-gray60);
+  border-radius: var(--br8);
+  color: var(--text-h2);
+  text-align: center;
+}
+
+.labeledControl {
+  gap: var(--gap-5);
+  color: var(--text-h1);
+  font-size: var(--font-12);
+  font-weight: var(--weight-600);
+}
+
+.settingsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.settingBlock,
+.rangeControl {
+  gap: var(--gap-8);
+  padding: 10px;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  background: var(--color-gray10);
+}
+
+.settingBlockWide,
+.compactSettings,
+.jsonPrompt {
+  grid-column: 1 / -1;
+}
+
+.previewControls {
+  flex-wrap: wrap;
+}
+
+.copyStatus {
+  min-height: 14px;
+  color: var(--text-h2);
+  font-size: var(--font-10);
+}
+
+.settingBlock > strong {
+  color: var(--text-h1);
+  font-size: var(--font-12);
+}
+
+.choiceGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-5);
+}
+
+.choiceButton {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-gray60);
+  border-radius: var(--br8);
+  color: var(--text-h1);
+  background: var(--color-white);
+  cursor: pointer;
+  font-size: var(--font-10);
+}
+
+.choiceButton:hover,
+.choiceButton:focus-visible,
+.choiceButtonActive {
+  border-color: var(--color-dark-blue);
+  color: var(--color-dark-blue);
+  background: var(--color-dark-blue10);
+}
+
+.rangeControl > span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap-8);
+}
+
+.rangeControl output {
+  color: var(--color-dark-blue);
+  font-weight: var(--weight-700);
+}
+
+.rangeControl input {
+  width: 100%;
+  accent-color: var(--color-dark-blue);
+}
+
+.compactSettings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-10);
+}
+
+.compactSettings label {
+  gap: var(--gap-5);
+  color: var(--text-h2);
+  font-size: var(--font-10);
+}
+
+.compactSettings input,
+.compactSettings select,
+.jsonTextarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 8px;
+  border: 1px solid var(--color-gray30);
+  border-radius: var(--br8);
+  color: var(--text-h1);
+  background: var(--color-white);
+  font: inherit;
+}
+
+.jsonPrompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-8);
+  padding: 12px;
+  border: 1px solid var(--color-light-blue30);
+  border-radius: var(--br8);
+  background: var(--color-light-blue10);
+}
+
+.jsonPromptHeader {
+  align-items: flex-start;
+}
+
+.jsonPromptHeader strong {
+  color: var(--text-h1);
+  font-size: var(--font-14);
+}
+
+.jsonPromptHeader small {
+  color: var(--text-h2);
+  font-size: var(--font-10);
+  text-align: end;
+}
+
+.jsonTextarea {
+  min-height: 260px;
+  resize: vertical;
+  color: var(--text-h1);
+  background: var(--color-white);
+  direction: ltr;
+  font-family: monospace;
+  font-size: var(--font-10);
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .identityHeader,
+  .referenceToolbar,
+  .jsonPromptHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .statusBadge {
+    align-self: flex-start;
+  }
+
+  .settingsGrid,
+  .compactSettings {
+    grid-template-columns: 1fr;
+  }
+
+  .settingBlockWide,
+  .compactSettings,
+  .jsonPrompt {
+    grid-column: auto;
+  }
+
+  .jsonPromptHeader small {
+    text-align: start;
+  }
+
+  .modeControl {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .modeSwitch {
+    justify-content: space-between;
+  }
+
+  .topActions,
+  .expandCollapseActions,
+  .previewControls {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .secondaryButton,
+  .dangerButton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordionBody,
+  .typeButton,
+  .secondaryButton,
+  .dangerButton,
+  .choiceButton {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .typeButtonActive,
+  .choiceButtonActive,
+  .accordionSectionOpen {
+    outline: 2px solid Highlight;
+  }
+}

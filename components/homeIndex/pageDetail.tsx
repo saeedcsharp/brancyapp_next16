@@ -172,10 +172,8 @@ const PageDetail = (props: { data: IDemographicInsight; items: IInstagramerHomeT
             <span className="title">{newFollowers === "0" ? "0" : newFollowers + "+"}</span>
 
             <span className="explain" style={{ textAlign: "center" }}>
-              <Tooltip tooltipValue={t(LanguageKey.home_Last24H)} onClick={true} position="top">
-                {t(LanguageKey.pageStatistics_NewFollowers)}
-                <br />({t(t(LanguageKey.home_Last24H))})
-              </Tooltip>
+              {t(LanguageKey.pageStatistics_NewFollowers)}
+              <br />({t(t(LanguageKey.home_Last24H))})
             </span>
           </div>
           <div className={styles.headerandinput}>
@@ -192,23 +190,26 @@ const PageDetail = (props: { data: IDemographicInsight; items: IInstagramerHomeT
           </div> */}
         </div>
         <div className={`${styles.frameContainer} ${isHidden ? "" : styles.show}`}>
+          <span className="explain">{t(LanguageKey.AudienceTooltip)}</span>
           <section className={styles.pageDetailSection}>
             <div className="title2">
               {t(LanguageKey.AudienceGender)}{" "}
               <Tooltip
-                tooltipValue={t(LanguageKey.AudienceTooltip)}
+                tooltipValue={
+                  <span className="explain">
+                    {t(LanguageKey.AudienceGenderStats, {
+                      female: genderData.female.toLocaleString(),
+                      male: genderData.male.toLocaleString(),
+                      unknown: genderData.unknown.toLocaleString(),
+                    })}
+                  </span>
+                }
                 triggerType="tooltip"
                 onClick={true}
                 position="bottom"
               />
             </div>
-            <div className="explain">
-              {t(LanguageKey.AudienceGenderStats, {
-                female: genderData.female.toLocaleString(),
-                male: genderData.male.toLocaleString(),
-                unknown: genderData.unknown.toLocaleString(),
-              })}
-            </div>
+
             <div className={total === 0 ? styles.GenderDataEmpty : styles.GenderData}>
               <div className={`${styles.genderBar} ${styles.barMale}`} style={{ width: `${malePercentage}%` }}>
                 <div className={styles.genderLabelMale}>
@@ -252,43 +253,44 @@ const PageDetail = (props: { data: IDemographicInsight; items: IInstagramerHomeT
             <div className="title2">
               {t(LanguageKey.AudienceAge)}{" "}
               <Tooltip
-                tooltipValue={t(LanguageKey.AudienceTooltip)}
+                tooltipValue={
+                  <div className="explain">
+                    {(() => {
+                      // Find the age range with highest percentage
+                      const maxAgeGroup = agePercentages.reduce((max, current) =>
+                        current.percentage > max.percentage ? current : max,
+                      );
+
+                      // Determine age category
+                      const getAgeCategory = (range: string) => {
+                        const startAge = parseInt(range.split("-")[0]);
+                        if (startAge < 25) return "young";
+                        if (startAge < 45) return "middle-aged";
+                        return "older";
+                      };
+
+                      const category = getAgeCategory(maxAgeGroup.range);
+                      const categoryText =
+                        category === "young"
+                          ? t(LanguageKey.AgeCategoryYoung)
+                          : category === "middle-aged"
+                            ? t(LanguageKey.AgeCategoryMiddleAged)
+                            : t(LanguageKey.AgeCategoryOlder);
+
+                      return t(LanguageKey.AudienceAgeStats, {
+                        ageRange: maxAgeGroup.range,
+                        percentage: Math.round(maxAgeGroup.percentage),
+                        ageCategory: categoryText,
+                      });
+                    })()}
+                  </div>
+                }
                 triggerType="tooltip"
                 onClick={true}
                 position="bottom"
               />
             </div>
 
-            <div className="explain">
-              {(() => {
-                // Find the age range with highest percentage
-                const maxAgeGroup = agePercentages.reduce((max, current) =>
-                  current.percentage > max.percentage ? current : max,
-                );
-
-                // Determine age category
-                const getAgeCategory = (range: string) => {
-                  const startAge = parseInt(range.split("-")[0]);
-                  if (startAge < 25) return "young";
-                  if (startAge < 45) return "middle-aged";
-                  return "older";
-                };
-
-                const category = getAgeCategory(maxAgeGroup.range);
-                const categoryText =
-                  category === "young"
-                    ? t(LanguageKey.AgeCategoryYoung)
-                    : category === "middle-aged"
-                      ? t(LanguageKey.AgeCategoryMiddleAged)
-                      : t(LanguageKey.AgeCategoryOlder);
-
-                return t(LanguageKey.AudienceAgeStats, {
-                  ageRange: maxAgeGroup.range,
-                  percentage: Math.round(maxAgeGroup.percentage),
-                  ageCategory: categoryText,
-                });
-              })()}
-            </div>
             <div className="headerandinput">
               <div className={styles.AgeData}>
                 {agePercentages.map(({ range, count, percentage }) => (
@@ -369,73 +371,75 @@ const PageDetail = (props: { data: IDemographicInsight; items: IInstagramerHomeT
               <div className="title2">
                 {t(LanguageKey.AudienceLocation)}{" "}
                 <Tooltip
-                  tooltipValue={t(LanguageKey.AudienceTooltip)}
+                  tooltipValue={
+                    <div className="explain">
+                      {(() => {
+                        if (
+                          !locationPercentages ||
+                          locationPercentages.length === 0 ||
+                          !locationCityPercentages ||
+                          locationCityPercentages.length === 0
+                        ) {
+                          return 0;
+                        }
+
+                        const maxCountry = locationPercentages.reduce((max, current) =>
+                          current.count > max.count ? current : max,
+                        );
+                        const maxCity = locationCityPercentages.reduce((max, current) =>
+                          current.count > max.count ? current : max,
+                        );
+
+                        return t(LanguageKey.AudienceLocationStats, {
+                          country: maxCountry?.name,
+                          countryCount: maxCountry?.count,
+                          city: maxCity?.name,
+                          cityCount: maxCity?.count,
+                        });
+                      })()}
+                    </div>
+                  }
                   triggerType="tooltip"
                   onClick={true}
                   position="bottom"
                 />
               </div>
-
-              <div className="explain">
-                {(() => {
-                  if (
-                    !locationPercentages ||
-                    locationPercentages.length === 0 ||
-                    !locationCityPercentages ||
-                    locationCityPercentages.length === 0
-                  ) {
-                    return 0;
-                  }
-
-                  const maxCountry = locationPercentages.reduce((max, current) =>
-                    current.count > max.count ? current : max,
-                  );
-                  const maxCity = locationCityPercentages.reduce((max, current) =>
-                    current.count > max.count ? current : max,
-                  );
-
-                  return t(LanguageKey.AudienceLocationStats, {
-                    country: maxCountry?.name,
-                    countryCount: maxCountry?.count,
-                    city: maxCity?.name,
-                    cityCount: maxCity?.count,
-                  });
-                })()}
+            </div>
+            <div className={styles.locationDatawrap}>
+              <div className={styles.locationData}>
+                {locationCityPercentages
+                  ?.sort((a, b) => b.percentage - a.percentage)
+                  .map((location, index) => (
+                    <div key={index} className={`${styles.locationInfo} translate`}>
+                      <div className={styles.locationDetails}>
+                        <span className={styles.percentage}>{location.percentage.toFixed(2)}%</span>
+                        <span className={styles.city}>{location.name}</span>
+                      </div>
+                    </div>
+                  ))}
               </div>
-            </div>
-            <div className={styles.locationData}>
-              {locationPercentages
-                ?.sort((a, b) => b.percentage - a.percentage)
-                .map((location, index) => (
-                  <div key={index} className={`${styles.locationInfo} translate`}>
-                    <img
-                      className={styles.locationflag}
-                      style={{ width: "30px", height: "30px" }}
-                      title={location.name}
-                      src={`https://flagcdn.com/${location.code.toLowerCase()}.svg`}
-                      onError={(e) => {
-                        e.currentTarget.src = "/min-circle.svg";
-                      }}
-                    />
+              <div className={styles.locationData}>
+                {locationPercentages
+                  ?.sort((a, b) => b.percentage - a.percentage)
+                  .map((location, index) => (
+                    <div key={index} className={`${styles.locationInfo} translate`}>
+                      <img
+                        className={styles.locationflag}
+                        style={{ width: "30px", height: "30px" }}
+                        title={location.name}
+                        src={`https://flagcdn.com/${location.code.toLowerCase()}.svg`}
+                        onError={(e) => {
+                          e.currentTarget.src = "/min-circle.svg";
+                        }}
+                      />
 
-                    <div className={styles.locationDetails}>
-                      <span className={styles.percentage}>{location.percentage.toFixed(2)}%</span>
-                      <span className={styles.city}>{location.name}</span>
+                      <div className={styles.locationDetails}>
+                        <span className={styles.percentage}>{location.percentage.toFixed(2)}%</span>
+                        <span className={styles.city}>{location.name}</span>
+                      </div>
                     </div>
-                  </div>
-                ))}
-            </div>
-            <div className={styles.locationData}>
-              {locationCityPercentages
-                ?.sort((a, b) => b.percentage - a.percentage)
-                .map((location, index) => (
-                  <div key={index} className={`${styles.locationInfo} translate`}>
-                    <div className={styles.locationDetails}>
-                      <span className={styles.percentage}>{location.percentage.toFixed(2)}%</span>
-                      <span className={styles.city}>{location.name}</span>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+              </div>
             </div>
           </section>
         </div>

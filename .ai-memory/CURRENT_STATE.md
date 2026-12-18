@@ -297,6 +297,9 @@ Selected AI tools are highlighted directly in the existing clickable tool-option
 
 - Restructured the AI workspace so Image/Video tabs remain visible while the matching media creator is rendered above the corresponding generated-media library. Creator requests now load for the selected media type without using the removed header Create button.
 - AI creator provider and model selection now share one tree-like panel: each provider branch expands to show its models underneath, replacing the separate provider panel.
+- General settings text and speech-to-text model options now display in separate Name/Input/Output tables. Each input/output cell is categorized independently with the shared green/yellow/red badges against all rates in its table, allowing the same model to have differently colored input and output values; model selection and saving remain unchanged.
+- General settings AI model names are grouped under their server-provided provider heading, with the provider prefix removed from each model label and the initial `gpt-` rendered as `GPT `; models without a provider prefix retain their original label and remain ungrouped.
+- General settings AI model selection now explains the selected model's interaction style, text and speech-to-text use, and direct voice support with localized descriptions across all eight locales.
 - Removed unused legacy AI creator styles for the old standalone header, back link, section heading, and provider-panel layout while preserving selectors shared by generated-media modals.
 - AI provider branches now use the public down-arrow asset with a 180-degree open-state rotation, and nested model lists animate open/closed with reduced-motion support.
 - AI media tabs now render inside the creator model panel. If the selected media type has no creator/model, the model panel retains only the tabs and the localized empty/error state is rendered in the settings panel.

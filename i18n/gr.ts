@@ -2616,9 +2616,18 @@ export default {
     SettingGeneralSystemrial: "Rial",
     SettingGeneralSystemtoman: "Toman",
     SettingGeneralAiModelsTitle: "AI-Modelle",
+    SettingGeneralAiModelsName: "Name",
     SettingGeneralAiModelsTextModels: "Textmodelle",
     SettingGeneralAiModelsVoiceModels: "Sprache-zu-Text-Modelle",
     SettingGeneralAiModelsDirectVoiceSupport: "Direkte Sprachunterstützung",
+    SettingGeneralAiModelsIntro:
+      "Brancy kommuniziert mit Ihren Nutzern mithilfe des ausgewählten Modells und in Ihrem Ton und Ihrer Persönlichkeit. Die Modelle unterscheiden sich in Antwortqualität, Geschwindigkeit und Credit-Verbrauch. Fortschrittlichere Modelle liefern in der Regel genauere Antworten und verbrauchen mehr Credits.",
+    SettingGeneralAiModelsTextModelsDescription:
+      "Wählen Sie ein Modell für Gespräche, die Erstellung von Inhalten und intelligente Antworten an Ihre Nutzer.",
+    SettingGeneralAiModelsVoiceModelsDescription:
+      "Wenn Sie ein Modell auswählen, werden eingehende Sprachnachrichten Ihrer Nutzer in Text umgewandelt, damit Brancy den Inhalt verstehen und darauf antworten kann.",
+    SettingGeneralAiModelsDirectVoiceSupportDescription:
+      "Wenn diese Funktion aktiviert ist, können Ihre Nutzer direkt in Ihren Direktnachrichten mit der KI sprechen und Sprachantworten erhalten.",
     SettingGeneral_activedevice: "Aktive Geräte",
     SettingGeneral_leatestentery: "Benutzeraktivitätsverlauf",
     SettingGeneral_cantdeletesession:

@@ -105,13 +105,6 @@ html[dir="rtl"] .backdropfade {
   padding-bottom: 0;
 }
 
-.orderinfo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-10);
-  width: 100%;
-}
-
 .section {
   display: flex;
   flex-direction: row;
@@ -181,14 +174,12 @@ html[dir="rtl"] .backdropfade {
 }
 .orderinfo {
   cursor: pointer;
-  padding-bottom: 30px;
-  border-bottom: 1px solid var(--color-gray30);
-  width: 100%;
   display: flex;
   gap: var(--gap-10);
   justify-content: space-between;
   align-items: center;
   flex-direction: column;
+  width: 100%;
 }
 .section {
   display: flex;

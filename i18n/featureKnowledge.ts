@@ -112,7 +112,7 @@ const recordsEn = {
   aiModelSettings: {
     title: "AI model preferences",
     description:
-      "Load available text and voice models, select model preferences, and save direct-voice support preferences when the role is permitted.",
+      "Choose the AI model Brancy uses to interact with your users in your tone and personality. Models differ in response quality, speed, and credit usage. Select text and speech-to-text models for conversations, content generation, smart replies, and understanding incoming voice messages; optionally enable direct voice conversations. Save your preferences when the role is permitted. Model names are grouped under their service-provider headings, with input/output usage rates shown in a table.",
   },
   partnerManagement: {
     title: "Partner and sub-admin management",
@@ -700,9 +700,10 @@ export const featureKnowledgeFa = {
     },
     aiModelSettings: {
       title: "تنظیمات هوش مصنوعی",
-      description: "مدل متن یا صدا را انتخاب کنید و تنظیمات دلخواهتان را ذخیره کنید.",
+      description:
+        "مدلی را انتخاب کنید تا برنسی با لحن و شخصیت خودتان با کاربران شما تعامل کند. مدل‌ها از نظر کیفیت پاسخ‌گویی، سرعت و میزان مصرف اعتبار متفاوت‌اند.",
       descriptionDetail:
-        "مدل‌های متنی و صوتی در دسترس را ببینید و گزینه مناسب نقش و نیازتان را انتخاب کنید. تنظیمات انتخاب‌شده را ذخیره کنید تا ابزارهای هوش مصنوعی در استفاده‌های بعدی با همان ترجیح‌ها آماده شوند.",
+        "مدلی را برای گفت‌وگو، تولید محتوا و پاسخ‌گویی هوشمند به کاربران خود انتخاب کنید. با انتخاب مدل تبدیل صدا به متن، پیام‌های صوتی دریافتی کاربران به متن تبدیل می‌شوند تا برنسی بتواند آن‌ها را درک کند و پاسخ دهد. همچنین می‌توانید گفت‌وگوی صوتی مستقیم را روشن کنید تا کاربران در دایرکت با هوش مصنوعی صحبت کنند و پاسخ صوتی بگیرند. نام مدل‌ها زیر عنوان ارائه‌دهندهٔ مربوط به خودشان گروه‌بندی می‌شوند و نرخ‌های ورودی و خروجیِ دریافت‌شده از سرویس در جدول نمایش داده می‌شوند.",
     },
     partnerManagement: {
       title: "مدیریت همکاران",
