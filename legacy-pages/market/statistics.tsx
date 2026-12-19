@@ -1,7 +1,7 @@
 import { useSession } from "next-auth/react";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { useEffect, useMemo, useState } from "react";
+import { Dispatch, KeyboardEvent, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import MultiChart from "brancy/components/design/chart/Chart_month";
 import RadarChart, { IPlatformData } from "brancy/components/design/chart/radarChart";
@@ -26,6 +26,8 @@ const Statistics = () => {
     },
   });
   const [loadingStatus, setLoadingStatus] = useState(true);
+  const [activeVisitSlide, setActiveVisitSlide] = useState(0);
+  const [activeInteractionSlide, setActiveInteractionSlide] = useState(0);
   const [totalInsight, setTotalInsight] = useState<ITotalInsight>({
     avgTimeOnSite: 0,
     bounceCount: 0,
@@ -104,6 +106,55 @@ const Statistics = () => {
     const secs = s % 60;
     const pad = (n: number) => n.toString().padStart(2, "0");
     return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+  };
+
+  const visitSlides = [
+    {
+      title: t(LanguageKey.biolinkStatisticsVisitsConverted),
+      value: totalInsight.nbVisitsConverted,
+      style: styles.newlikes,
+    },
+    {
+      title: t(LanguageKey.biolinkStatisticsQuickUserExitAfterEntry),
+      value: totalInsight.bounceCount,
+      style: styles.newCommnet,
+    },
+    {
+      title: t(LanguageKey.biolinkStatisticsNoInteractionExit),
+      value: totalInsight.bounceRate,
+      style: styles.postrequest,
+    },
+  ];
+  const interactionSlides = [
+    { title: t(LanguageKey.biolinkStatisticsMaxClicksPerVisit), value: totalInsight.maxActions },
+    { title: t(LanguageKey.biolinkStatisticsAvgClicksAndInteractionsPerVisitor), value: totalInsight.nbActionsPerVisit },
+    { title: t(LanguageKey.biolinkStatisticsTotalVisitTime), value: formatSeconds(totalInsight.sumVisitLength) },
+    { title: t(LanguageKey.biolinkStatisticsAvgVisitTime), value: formatSeconds(totalInsight.avgTimeOnSite) },
+  ];
+  useEffect(() => {
+    if (loadingStatus) return;
+    const timer = window.setInterval(() => {
+      setActiveVisitSlide((index) => (index + 1) % visitSlides.length);
+      setActiveInteractionSlide((index) => (index + 1) % interactionSlides.length);
+    }, 10000);
+    return () => window.clearInterval(timer);
+  }, [loadingStatus, visitSlides.length, interactionSlides.length]);
+
+  const handleSlideKeyDown = (
+    event: KeyboardEvent<HTMLDivElement>,
+    count: number,
+    setSlide: Dispatch<SetStateAction<number>>,
+  ) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      setSlide((index) => (index + 1) % count);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      setSlide((index) => (index - 1 + count) % count);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      setSlide(event.key === "Home" ? 0 : count - 1);
+    }
   };
 
   async function fetchData() {
@@ -208,57 +259,43 @@ const Statistics = () => {
                   <div className={styles.div}>{totalInsight!.nbActions}</div>
                 </div>
 
-                <div className={styles.newlikes}>
-                  <div className="title" style={{ textAlign: "center" }}>
-                    {t(LanguageKey.biolinkStatisticsVisitsConverted)}
-                  </div>
-                  <div className={styles.div}>{totalInsight!.nbVisitsConverted}</div>
-                </div>
-
-                <div className={styles.newCommnet}>
-                  <div className="title" style={{ textAlign: "center" }}>
-                    {t(LanguageKey.biolinkStatisticsQuickUserExitAfterEntry)}
-                  </div>
-                  <div className={styles.div}>{totalInsight!.bounceCount}</div>
-                </div>
-                <div className={styles.postrequest}>
-                  <div className="title" style={{ textAlign: "center" }}>
-                    {t(LanguageKey.biolinkStatisticsNoInteractionExit)}
-                  </div>
-                  <div className={styles.div}>{totalInsight!.bounceRate}</div>
-                </div>
-
-                <div className={styles.postrequest}>
-                  <div className="title" style={{ textAlign: "center" }}>
-                    {t(LanguageKey.biolinkStatisticsMaxClicksPerVisit)}
-                  </div>
-                  <div className="title2" style={{ textAlign: "center" }}></div>
-
-                  <div className={styles.div}>{totalInsight!.maxActions}</div>
-                </div>
-
-                <div className={styles.postrequest}>
-                  <div className="title" style={{ textAlign: "center" }}>
-                    {t(LanguageKey.biolinkStatisticsAvgClicksAndInteractionsPerVisitor)}
-                  </div>
-
-                  <div className={styles.div}>{totalInsight!.nbActionsPerVisit}</div>
-                </div>
-                <div className={styles.postrequest}>
-                  <div className="title" style={{ textAlign: "center" }}>
-                    {t(LanguageKey.biolinkStatisticsTotalVisitTime)}
-                  </div>
-
-                  <div className={styles.div}>{formatSeconds(totalInsight!.sumVisitLength)}</div>
-                </div>
-
-                <div className={styles.postrequest}>
-                  <div className="title" style={{ textAlign: "center" }}>
-                    {t(LanguageKey.biolinkStatisticsAvgVisitTime)}
-                  </div>
-
-                  <div className={styles.div}>{formatSeconds(totalInsight!.avgTimeOnSite)}</div>
-                </div>
+                {[
+                  {
+                    slides: visitSlides,
+                    active: activeVisitSlide,
+                    setActive: setActiveVisitSlide,
+                    label: t(LanguageKey.biolinkStatisticsVisits),
+                  },
+                  {
+                    slides: interactionSlides.map((slide) => ({ ...slide, style: styles.postrequest })),
+                    active: activeInteractionSlide,
+                    setActive: setActiveInteractionSlide,
+                    label: t(LanguageKey.biolinkStatisticsClicksAndInteractions),
+                  },
+                ].map(({ slides, active, setActive, label }) => (
+                  <section key={label} className={`${slides[active].style} ${styles.statisticsStack}`} aria-label={label}>
+                    <div key={active} className={styles.stackContent}>
+                      <div className="title" style={{ textAlign: "center" }}>
+                        {slides[active].title}
+                      </div>
+                      <div className={styles.div}>{slides[active].value}</div>
+                    </div>
+                    <div
+                      className={styles.pagination}
+                      onKeyDown={(event) => handleSlideKeyDown(event, slides.length, setActive)}>
+                      {slides.map((slide, index) => (
+                        <button
+                          key={slide.title}
+                          type="button"
+                          className={`${styles.paginationDot} ${index === active ? styles.paginationDotActive : ""}`}
+                          aria-label={slide.title}
+                          aria-current={index === active ? "true" : undefined}
+                          onClick={() => setActive(index)}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                ))}
               </div>
               <div className="pinContainer">
                 {/* نمودار Radar برای مقایسه پلتفرم‌های ویدیویی */}

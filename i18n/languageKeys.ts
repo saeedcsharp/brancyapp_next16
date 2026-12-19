@@ -1524,6 +1524,7 @@ export enum LanguageKey {
   SettingGeneralAiModelsVoiceModels = "SettingGeneralAiModelsVoiceModels",
   SettingGeneralAiModelsDirectVoiceSupport = "SettingGeneralAiModelsDirectVoiceSupport",
   SettingGeneralAiModelsIntro = "SettingGeneralAiModelsIntro",
+  SettingGeneralAiModelsIntroExplain = "SettingGeneralAiModelsIntroExplain",
   SettingGeneralAiModelsTextModelsDescription = "SettingGeneralAiModelsTextModelsDescription",
   SettingGeneralAiModelsVoiceModelsDescription = "SettingGeneralAiModelsVoiceModelsDescription",
   SettingGeneralAiModelsDirectVoiceSupportDescription = "SettingGeneralAiModelsDirectVoiceSupportDescription",

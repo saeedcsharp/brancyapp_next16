@@ -42,9 +42,7 @@
   background: transparent !important;
   border-bottom: 1px solid var(--color-gray30);
 }
-.modelTable th:first-child {
-  width: 60%;
-}
+
 .modelTable th:nth-child(2),
 .modelTable th:nth-child(3) {
   width: 20%;

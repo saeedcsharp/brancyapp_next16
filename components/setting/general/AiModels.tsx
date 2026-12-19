@@ -182,7 +182,16 @@ function AiModels() {
         <table className={styles.modelTable}>
           <thead>
             <tr>
-              <th scope="col">{t(LanguageKey.SettingGeneralAiModelsName)}</th>
+              <th scope="col" className="headerparent">
+                {t(LanguageKey.SettingGeneralAiModelsName)}{" "}
+                <Tooltip
+                  tooltipValue={t(LanguageKey.SettingGeneralAiModelsIntroExplain)}
+                  position="bottom"
+                  triggerType="attention"
+                  onClick>
+                  {" "}
+                </Tooltip>
+              </th>
               <th scope="col">{t(LanguageKey.AIFlow_input)}</th>
               <th scope="col">{t(LanguageKey.AIFlow_output)}</th>
             </tr>

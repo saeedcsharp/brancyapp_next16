@@ -140,6 +140,10 @@ No confirmed module-specific issue recorded at initialization.
 
 Needs deeper per-feature enrichment during future work.
 
+## Market Statistics
+
+Market Statistics retains its first two total cards and groups the remaining metrics into visit/exit and interaction/time slideshows. Both advance every 10 seconds and provide localized metric buttons with keyboard navigation.
+
 ## Market Properties Dot Menu
 
 The market properties shortcut menu sends the selected shortcut ID directly with each action. Link-card clicks do not bubble to the surrounding `pinContainer` outside-click handler, preventing that handler from immediately replacing the selected ID with the `1000` sentinel.

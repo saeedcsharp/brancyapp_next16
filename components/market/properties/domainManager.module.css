@@ -30,7 +30,7 @@
   transition: var(--transition3);
 }
 .section1 {
-  background-color: var(--color-gray30);
+  background-color: var(--color-gray10);
   padding: var(--padding-10);
   border-radius: var(--br15);
   position: relative;

@@ -2561,7 +2561,9 @@ export default {
     SettingGeneralAiModelsVoiceModels: "Sesten Metne Modeller",
     SettingGeneralAiModelsDirectVoiceSupport: "Doğrudan Ses Desteği",
     SettingGeneralAiModelsIntro:
-      "Brancy, seçtiğiniz modeli ve sizin üslubunuzu ve kişiliğinizi kullanarak kullanıcılarınızla etkileşim kurar. Modeller yanıt kalitesi, hız ve kredi tüketimi bakımından farklılık gösterir. Daha gelişmiş modeller genellikle daha doğru yanıtlar verir ve daha fazla kredi harcar.",
+      "Brancy, seçtiğiniz modeli ve sizin üslubunuzu ve kişiliğinizi kullanarak kullanıcılarınızla etkileşim kurar. ",
+    SettingGeneralAiModelsIntroExplain:
+      "Modeller yanıt kalitesi, hız ve kredi tüketimi bakımından farklılık gösterir. Daha gelişmiş modeller genellikle daha doğru yanıtlar verir ve daha fazla kredi harcar.",
     SettingGeneralAiModelsTextModelsDescription:
       "Kullanıcılarınızla sohbet etmek, içerik üretmek ve akıllı yanıtlar vermek için bir model seçin.",
     SettingGeneralAiModelsVoiceModelsDescription:

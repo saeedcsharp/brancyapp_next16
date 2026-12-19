@@ -2469,10 +2469,10 @@ export default {
     SettingGeneralAiModelsTextModels: "نماذج النص",
     SettingGeneralAiModelsVoiceModels: "نماذج تحويل الصوت إلى نص",
     SettingGeneralAiModelsDirectVoiceSupport: "دعم الصوت المباشر",
-    SettingGeneralAiModelsIntro:
-      "يتفاعل برانسي مع مستخدميك باستخدام النموذج الذي تختاره وبأسلوبك وشخصيتك. تختلف النماذج في جودة الإجابات والسرعة واستهلاك الرصيد. وتقدم النماذج الأكثر تطورًا إجابات أدق عادةً، لكنها تستهلك رصيدًا أكبر.",
-    SettingGeneralAiModelsTextModelsDescription:
-      "اختر نموذجًا للمحادثة وإنشاء المحتوى والرد بذكاء على مستخدميك.",
+    SettingGeneralAiModelsIntro: "يتفاعل برانسي مع مستخدميك باستخدام النموذج الذي تختاره وبأسلوبك وشخصيتك.",
+    SettingGeneralAiModelsIntroExplain:
+      " تختلف النماذج في جودة الإجابات والسرعة واستهلاك الرصيد. وتقدم النماذج الأكثر تطورًا إجابات أدق عادةً، لكنها تستهلك رصيدًا أكبر.",
+    SettingGeneralAiModelsTextModelsDescription: "اختر نموذجًا للمحادثة وإنشاء المحتوى والرد بذكاء على مستخدميك.",
     SettingGeneralAiModelsVoiceModelsDescription:
       "عند اختيار نموذج، تتحول الرسائل الصوتية الواردة من المستخدمين إلى نص ليتمكن برانسي من فهم محتواها والرد عليها.",
     SettingGeneralAiModelsDirectVoiceSupportDescription:
@@ -2489,8 +2489,10 @@ export default {
     SettingGeneralAiModelsAstraDescription: "خيار آخر لمعالجة النصوص وتنفيذ مهام الذكاء الاصطناعي.",
     SettingGeneralAiModelsFerraDescription: "نموذج بديل لمعالجة النصوص.",
     SettingGeneralAiModelsGeminiDescription: "اختر نموذجاً من عائلة Google Gemini.",
-    SettingGeneralAiModelsVoiceIndependence: "يغيّر هذا الإعداد تحويل الصوت إلى نص فقط، ولا يغيّر نموذج المحادثة الأساسي.",
-    SettingGeneralAiModelsDirectVoiceDescription: "فعّل هذا الخيار للتحدث مباشرةً مع الذكاء الاصطناعي وتلقي إجابة صوتية.",
+    SettingGeneralAiModelsVoiceIndependence:
+      "يغيّر هذا الإعداد تحويل الصوت إلى نص فقط، ولا يغيّر نموذج المحادثة الأساسي.",
+    SettingGeneralAiModelsDirectVoiceDescription:
+      "فعّل هذا الخيار للتحدث مباشرةً مع الذكاء الاصطناعي وتلقي إجابة صوتية.",
     SettingGeneralAiModelsTechnicalDetails: "التفاصيل التقنية",
     SettingGeneralAiModelsInputRate: "معدل استخدام الإدخال",
     SettingGeneralAiModelsOutputRate: "معدل استخدام الإخراج",

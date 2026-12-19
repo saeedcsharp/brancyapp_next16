@@ -202,6 +202,7 @@ The global App Router error boundary displays the received error message. Direct
 - Persian `/feature` copy uses plain Persian equivalents or Persian transliteration for unavoidable brand names; technical route and identifier values remain unchanged.
 - Persian `/feature` copy is also intentionally conversational and non-technical, with short explanations suitable for general and younger audiences.
 - The feature catalog is a mandatory synchronization point: every added, changed, completed, renamed, or removed user-facing option or capability must update the active or audit-only list before the task is considered complete.
+- Market statistics keeps its visits and interactions totals as standalone cards and groups the seven remaining metrics into two independently selectable slideshows, advancing every 10 seconds.
 - Market Properties Terms editors use stable row keys, preventing controlled textareas from remounting and losing focus while users type.
 - MyLink products and coupons come from the required backend `shopperInfo` object; every item in its display-ready `productCoupons` list renders beside products with code, discount, usage, expiry, and copy details.
 - The MyLink coupon list now uses the shared DragDrop selector, with a separate copy action for the selected coupon.

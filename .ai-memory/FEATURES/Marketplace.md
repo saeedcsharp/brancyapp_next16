@@ -39,6 +39,10 @@ Changing this feature may affect market listing behavior, marketplace navigation
 
 Use this doc when the requested change is described as marketplace behavior rather than a specific route tree.
 
+## Market Statistics
+
+The visits and interactions totals remain separate cards. The other seven metrics are grouped into two slideshows for visits/exits and interactions/time, with automatic 10-second rotation and manual selection.
+
 ## Custom Domain Validation
 
 The market domain manager normalizes entered domains to lowercase, removes an optional `http://`/`https://` prefix, `www.`, and trailing slashes, then validates a single registrable domain. Domains are limited to 253 characters, labels to 63 characters, and a two-character-or-longer alphabetic TLD; underscores, hyphens, subdomains, and Brancy-owned domains are rejected. An invalid request attempt triggers the shared input shake animation once. After a request is registered, the form is removed and a three-step progress indicator shows request, DNS verification, and connection status. During DNS verification cooldown, the verification button is disabled and contains the countdown; after expiry it becomes an enabled Connect button.

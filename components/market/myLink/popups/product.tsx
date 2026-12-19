@@ -119,18 +119,17 @@ export default function ProductPopup({ removeMask }: { removeMask: () => void })
   }, [session]);
 
   return (
-    <div className={styles.container}>
+    <>
       {loading && <Loading />}
       {!loading && (
         <>
-          <div className="headerandinput">
+          <div className="headerparent">
             <div className="title">{t(LanguageKey.biolinkPropertiesProducts)}</div>
-            <div className="explain">{t(LanguageKey.biolinkPropertiesProduct)}</div>
+            <div className={styles.selectionSummary} aria-live="polite">
+              {selectedProductIds.length}/10
+            </div>
           </div>
 
-          <div className={styles.selectionSummary} aria-live="polite">
-            {selectedProductIds.length}/10
-          </div>
           <div className={styles.thumbnailsContainer}>
             <div ref={containerRef} className={styles.productsScroll}>
               {products.map((product) => {
@@ -172,6 +171,6 @@ export default function ProductPopup({ removeMask }: { removeMask: () => void })
           </div>
         </>
       )}
-    </div>
+    </>
   );
 }

@@ -2621,7 +2621,9 @@ export default {
     SettingGeneralAiModelsVoiceModels: "Sprache-zu-Text-Modelle",
     SettingGeneralAiModelsDirectVoiceSupport: "Direkte Sprachunterstützung",
     SettingGeneralAiModelsIntro:
-      "Brancy kommuniziert mit Ihren Nutzern mithilfe des ausgewählten Modells und in Ihrem Ton und Ihrer Persönlichkeit. Die Modelle unterscheiden sich in Antwortqualität, Geschwindigkeit und Credit-Verbrauch. Fortschrittlichere Modelle liefern in der Regel genauere Antworten und verbrauchen mehr Credits.",
+      "Brancy kommuniziert mit Ihren Nutzern mithilfe des ausgewählten Modells und in Ihrem Ton und Ihrer Persönlichkeit. ",
+    SettingGeneralAiModelsIntroExplain:
+      "Die Modelle unterscheiden sich in Antwortqualität, Geschwindigkeit und Credit-Verbrauch. Fortschrittlichere Modelle liefern in der Regel genauere Antworten und verbrauchen mehr Credits.",
     SettingGeneralAiModelsTextModelsDescription:
       "Wählen Sie ein Modell für Gespräche, die Erstellung von Inhalten und intelligente Antworten an Ihre Nutzer.",
     SettingGeneralAiModelsVoiceModelsDescription:

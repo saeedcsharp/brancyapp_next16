@@ -2562,7 +2562,9 @@ export default {
     SettingGeneralAiModelsVoiceModels: "Voice to Text Models",
     SettingGeneralAiModelsDirectVoiceSupport: "Direct Voice Support",
     SettingGeneralAiModelsIntro:
-      "Brancy interacts with your users using your selected model, in your tone and personality. Models differ in response quality, speed, and credit usage. More advanced models usually provide more accurate answers and consume more credits.",
+      "Brancy interacts with your users using your selected model, in your tone and personality.",
+    SettingGeneralAiModelsIntroExplain:
+      " Models differ in response quality, speed, and credit usage. More advanced models usually provide more accurate answers and consume more credits.",
     SettingGeneralAiModelsTextModelsDescription:
       "Choose a model for conversations, content generation, and smart replies to your users.",
     SettingGeneralAiModelsVoiceModelsDescription:

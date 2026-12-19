@@ -386,7 +386,7 @@
   flex-direction: column;
   justify-content: center;
   border-radius: var(--br25);
-  background: linear-gradient(130deg, var(--color-light-red) 0%, var(--color-dark-red) 100%);
+  background: linear-gradient(130deg, var(--color-light-red) 0%, var(--color-dark-red10) 100%);
   width: 185px;
   height: 185px;
   flex-shrink: 0;
@@ -411,23 +411,6 @@
   overflow: hidden;
 }
 
-.maskimage {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-}
-.rectangleImage {
-  background: linear-gradient(180deg, var(--color-light-blue) 0%, var(--color-dark-blue) 100%);
-
-  background-color: transparent;
-  border-radius: var(--br15);
-  height: 185px;
-  left: 0px;
-  opacity: 0.8;
-  position: absolute;
-  width: 185px;
-}
-
 .newlikes {
   padding: var(--padding-10) !important;
   position: relative;
@@ -440,7 +423,7 @@
   flex-direction: column;
   justify-content: center;
   border-radius: var(--br25);
-  background: linear-gradient(230deg, var(--color-light-yellow) 0%, var(--color-dark-yellow) 100%);
+  background: linear-gradient(130deg, var(--color-light-red) 0%, var(--color-dark-red10) 100%);
   width: 185px;
   height: 185px;
   flex-shrink: 0;
@@ -459,11 +442,70 @@
   flex-direction: column;
   justify-content: center;
   border-radius: var(--br25);
-  background: linear-gradient(220deg, var(--color-light-blue) 0%, var(--color-dark-blue) 100%);
+  background: linear-gradient(220deg, var(--color-light-blue) 0%, var(--color-dark-blue10) 100%);
   width: 185px;
   height: 185px;
   flex-shrink: 0;
   overflow: hidden;
+}
+
+.statisticsStack {
+  transition: background 0.3s ease;
+}
+
+.stackContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-15);
+
+  animation: fadeIn 0.3s ease both;
+}
+
+.pagination {
+  position: absolute;
+  bottom: 5px;
+  display: flex;
+  justify-content: center;
+}
+
+.paginationDot {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.paginationDot::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: var(--br100);
+  background: var(--color-gray);
+}
+
+.paginationDotActive::after {
+  width: 18px;
+  background: var(--text-h1);
+}
+
+.paginationDot:focus-visible {
+  outline: 2px solid var(--text-h1);
+  outline-offset: -2px;
+  border-radius: var(--br100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statisticsStack,
+  .stackContent {
+    transition: none;
+    animation: none;
+  }
 }
 
 .overview {
