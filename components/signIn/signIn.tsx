@@ -158,13 +158,6 @@ export default function SignIn(props: {
             ) : (
               <>
                 <GoogleLoginButton
-                  googleAuthUrl={`https://accounts.google.com/o/oauth2/v2/auth?client_id=${
-                    process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
-                  }&redirect_uri=${encodeURIComponent(
-                    `${process.env.NEXT_PUBLIC_NEXTAUTH_URL}googleoauth`,
-                  )}&response_type=code&scope=${encodeURIComponent(
-                    "openid email profile",
-                  )}&access_type=offline&prompt=consent`}
                   onSuccess={() => {
                     props.removeMaskWithNotif();
                   }}

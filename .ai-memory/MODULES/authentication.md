@@ -34,7 +34,9 @@ Follows existing Next/React/TypeScript project conventions.
 
 ## Folder Structure
 
-`app/api/auth/[...nextauth]/route.ts`, `types/next-auth.d.ts`, `components/signIn/`, `components/signout/`, `app/directlogin/page.tsx`, `legacy-pages/googleoauth.tsx`.
+`app/api/auth/[...nextauth]/route.ts`, `types/next-auth.d.ts`, `components/signIn/`, `components/signout/`, `app/directlogin/page.tsx`, `app/googleoauth/page.tsx`, `legacy-pages/googleoauth.tsx`.
+
+The `/googleoauth` callback must stay outside session-protected route groups: it runs before a session exists.
 
 ## Execution Flow
 

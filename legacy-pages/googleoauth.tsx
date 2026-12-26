@@ -1,6 +1,7 @@
+import { clearClientAuthState } from "brancy/helper/clientSignOut";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function GoogleOAuthCallback() {
   const router = useRouter();
@@ -8,6 +9,7 @@ export default function GoogleOAuthCallback() {
     "loading"
   );
   const [errorMessage, setErrorMessage] = useState("");
+  const exchangedRef = useRef(false);
 
   useEffect(() => {
     const handleGoogleCallback = async () => {
@@ -21,7 +23,12 @@ export default function GoogleOAuthCallback() {
         return;
       }
 
+      // Google authorization codes are single-use.
+      if (exchangedRef.current) return;
+      exchangedRef.current = true;
+
       try {
+        await clearClientAuthState();
         const result = await signIn("google-oauth", {
           code: code as string,
           redirect: false,
@@ -48,7 +55,7 @@ export default function GoogleOAuthCallback() {
             return;
           }
 
-          window.location.href = "/home";
+          window.location.replace("/home");
           return;
         }
 

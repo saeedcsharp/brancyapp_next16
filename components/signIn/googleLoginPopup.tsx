@@ -1,19 +1,26 @@
+import { clearClientAuthState } from "brancy/helper/clientSignOut";
 import { useSession } from "next-auth/react";
 import { useEffect, useRef } from "react";
 
+function buildGoogleAuthUrl() {
+  const params = new URLSearchParams({
+    client_id: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "",
+    redirect_uri: `${window.location.origin}/googleoauth`,
+    response_type: "code",
+    scope: "openid email profile",
+    access_type: "offline",
+    prompt: "consent",
+  });
+  return `https://accounts.google.com/o/oauth2/v2/auth?${params}`;
+}
+
 interface GoogleLoginPopupProps {
-  googleAuthUrl: string; // آدرس سرور API که کاربر رو به Google OAuth هدایت میکنه
   onSuccess?: () => void;
   onError?: (error: string) => void;
   onClose?: () => void;
 }
 
-export function useGoogleLoginPopup({
-  googleAuthUrl,
-  onSuccess,
-  onError,
-  onClose,
-}: GoogleLoginPopupProps) {
+export function useGoogleLoginPopup({ onSuccess, onError, onClose }: GoogleLoginPopupProps) {
   const popupRef = useRef<Window | null>(null);
   const { update } = useSession();
 
@@ -55,7 +62,8 @@ export function useGoogleLoginPopup({
         onSuccessRef.current?.();
 
         // ریدایرکت در پنجره اصلی (نه داخل پاپ‌آپ)
-        window.location.assign("/home");
+        await clearClientAuthState();
+        window.location.replace("/home");
       }
     };
 
@@ -79,7 +87,7 @@ export function useGoogleLoginPopup({
 
     // باز کردن popup
     const popup = window.open(
-      googleAuthUrl,
+      buildGoogleAuthUrl(),
       "Google Login",
       `width=${width},height=${height},left=${left},top=${top},toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes`
     );
@@ -114,7 +122,6 @@ interface GoogleLoginButtonProps extends GoogleLoginPopupProps {
 }
 
 export default function GoogleLoginButton({
-  googleAuthUrl,
   onSuccess,
   onError,
   onClose,
@@ -123,7 +130,6 @@ export default function GoogleLoginButton({
   disabled,
 }: GoogleLoginButtonProps) {
   const { openGooglePopup } = useGoogleLoginPopup({
-    googleAuthUrl,
     onSuccess,
     onError,
     onClose,

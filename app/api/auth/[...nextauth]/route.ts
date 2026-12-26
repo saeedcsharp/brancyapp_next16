@@ -62,23 +62,31 @@ const handler = NextAuth({
       async authorize(credentials) {
         const googleCode = credentials?.code;
         if (!googleCode) throw new Error("Google authorization code is required");
+        // Temporary debugging only: remove once Google login works.
+        if (process.env.NODE_ENV === "development") console.log("[AUTH] Google code:", googleCode);
 
         try {
           const reqHeaders = await headers();
           const apiBase = getInternalApiBaseUrl(reqHeaders.get("host"));
           const clientIp = reqHeaders.get("cf-connecting-ip") || reqHeaders.get("x-real-ip") || "";
           const ipQuery = clientIp ? `?ip=${encodeURIComponent(clientIp)}` : "";
+          console.log(`[AUTH] GoogleLogin: sending request to ${apiBase}sso/GoogleLogin, ipQuery: "${ipQuery}"`);
           const res = await fetch(`${apiBase}sso/GoogleLogin${ipQuery}`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({ code: googleCode }),
+          }).catch((e) => {
+            console.error("[AUTH] GoogleLogin: request NOT completed:", e.cause?.code ?? e.message);
+            throw e;
           });
+          console.log(`[AUTH] GoogleLogin: request completed with HTTP ${res.status}`);
 
           if (res.status !== 200) {
             const errorMessage = await res.json();
             const err = errorMessage["info"];
+            console.error("[AUTH] GoogleLogin: rejected by backend:", err?.responseType, err?.message);
             throw new Error(err.responseType || "Google authentication failed");
           }
 
@@ -92,7 +100,7 @@ const handler = NextAuth({
           let instagramerData: any = {};
           if (currntIndex >= 0) {
             try {
-              const acctRes = await fetch(`${apiBase}user/GetMyInstagramers`, {
+              const acctRes = await fetch(`${apiBase}sso/GetMyInstagramers`, {
                 headers: {
                   Authorization: loginResultInfo.token,
                   instagramerId: String(instagramerIds[currntIndex]),

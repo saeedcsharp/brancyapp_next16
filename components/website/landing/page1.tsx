@@ -280,13 +280,6 @@ const Page1 = ({ handleShowVerification }: Page1Props) => {
                 ) : (
                   <div className={styles.twowaysignin} aria-label="Sign in options">
                     <GoogleLoginButton
-                      googleAuthUrl={`https://accounts.google.com/o/oauth2/v2/auth?client_id=${
-                        process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
-                      }&redirect_uri=${encodeURIComponent(
-                        `${process.env.NEXT_PUBLIC_NEXTAUTH_URL}googleoauth`,
-                      )}&response_type=code&scope=${encodeURIComponent(
-                        "openid email profile",
-                      )}&access_type=offline&prompt=consent`}
                       onSuccess={() => {}}
                       onError={(error) => {
                         console.error("Google login error:", error);

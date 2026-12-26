@@ -2,6 +2,10 @@
 
 ## Known Bugs
 
+Google login returned to the landing page because `/googleoauth` sat inside the `(instagramer)` route group, whose layout requires a session, so the code was never exchanged. Fixed on 2026-12-25 by moving the route to `app/googleoauth`. Live Google sign-in verification pending.
+
+Google login redirect now follows the current origin (2026-12-26). Each origin still needs its `/googleoauth` URI registered in Google Cloud Console, and its backend must exchange the code with the same URI. `POST /SSO/GoogleLogin` accepts only `code`, so localhost and patran.ir, which share `api.patran.ir` from a local server, need backend support.
+
 AI Flow history could advance its index beyond the stored entries when initialization or state updaters were replayed, causing Undo to throw while testing inline button editing. Fixed on 2026-10-29 by computing history-backed updates outside React's functional state updater and deriving the next history index from the same rendered index used to truncate entries. Source-backed tests cover replayed initialization/updaters, atomic button edits/deletions, Undo/Redo, the 50-entry bound and redo branching.
 
 Quick Reply and gallery-item additions previously reused an existing socket ID after deleting a non-final button. Fixed on 2026-10-29 by checking retained IDs before assigning the next output ID; connections to surviving buttons retain their identities.
