@@ -1508,6 +1508,10 @@ export default {
     AdvanceSettings: "Ətraflı parametrlər",
     messagesetting_Customization: "Fərdiləşdirmə",
     sharepreviewtofeed: "Preview-i feed-də paylaş",
+    trialReel: "Sınaq Reels",
+    trialReelexplain:
+      "Reels-i əvvəlcə izləyici olmayanlarla sınayın. Adi paylaşım üçün Heç biri, izləyicilərlə özünüz paylaşmaq üçün Əl ilə, performansa görə paylaşmaq üçün Avtomatik seçin.",
+    trialNone: "Heç biri",
     Videocopyrightbypass: "Videonun müəllif hüquqlarını keç",
     SetScheduledPost: "Postu planla",
     SetScheduledPostexplain: "Bu post seçilmiş vaxtda yayımlanacaq",

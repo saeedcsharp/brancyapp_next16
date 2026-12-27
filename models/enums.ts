@@ -590,6 +590,12 @@ export enum PostType {
   Album,
 }
 
+export enum GraduationStrategy {
+  None = 0,
+  Manual = 1,
+  SSPerformance = 2,
+}
+
 export enum ErrorPrePostType {
   UploadError,
   Unknown,

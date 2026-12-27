@@ -12,7 +12,7 @@ const recordsEn = {
   postPublishing: {
     title: "Posts, carousels, and Reels publishing",
     description:
-      "Create feed images, carousels, or Reels with media, captions, locations, tags, collaborators, hashtags, drafts, and publishing feedback.",
+      "Create feed images, carousels, or Reels (including Trial Reels graduation strategy) with media, captions, locations, tags, collaborators, hashtags, drafts, and publishing feedback.",
   },
   postScheduling: {
     title: "Scheduled post publishing",
@@ -578,9 +578,9 @@ export const featureKnowledgeFa = {
     },
     postPublishing: {
       title: "ساخت و انتشار پست",
-      description: "پست عکس، چندعکسی یا ویدیوی کوتاه بسازید و برایش متن، مکان، برچسب و همکار اضافه کنید.",
+      description: "پست عکس، چندعکسی یا ویدیوی کوتاه (از جمله ریلز آزمایشی) بسازید و برایش متن، مکان، برچسب و همکار اضافه کنید.",
       descriptionDetail:
-        "پست عکس، چندعکسی یا ویدیوی کوتاه بسازید، رسانه‌ها را مرتب کنید و پیش از انتشار نتیجه را بررسی کنید. می‌توانید متن، مکان، برچسب، هشتگ و همکار را اضافه کنید و در صورت آماده نبودن، محتوا را به‌عنوان پیش‌نویس نگه دارید.",
+        "پست عکس، چندعکسی یا ویدیوی کوتاه بسازید، برای ریلزهای تکی حالت انتشار آزمایشی (عادی، دستی یا خودکار) را انتخاب کنید، رسانه‌ها را مرتب کنید و پیش از انتشار نتیجه را بررسی کنید. می‌توانید متن، مکان، برچسب، هشتگ و همکار را اضافه کنید و در صورت آماده نبودن، محتوا را به‌عنوان پیش‌نویس نگه دارید.",
     },
     postScheduling: {
       title: "انتشار زمان‌بندی‌شده پست",

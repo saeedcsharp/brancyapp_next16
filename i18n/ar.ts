@@ -1491,6 +1491,10 @@ export default {
     AdvanceSettings: "إعدادات متقدمة",
     messagesetting_Customization: "التخصيص",
     sharepreviewtofeed: "مشاركة المعاينة إلى الخلاصة",
+    trialReel: "ريلز تجريبي",
+    trialReelexplain:
+      "اختبر الريلز مع غير المتابعين أولاً. اختر بدون للنشر العادي، أو يدوي للمشاركة مع المتابعين بنفسك، أو تلقائي للمشاركة حسب الأداء.",
+    trialNone: "بدون",
     Videocopyrightbypass: "تجاوز حقوق الطبع والنشر للفيديو",
     SetScheduledPost: "جدولة المنشور",
     SetScheduledPostexplain: "سيتم نشر هذا المنشور في الوقت المحدد",

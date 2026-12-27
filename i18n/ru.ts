@@ -1565,6 +1565,10 @@ export default {
     AdvanceSettings: "Дополнительные настройки",
     messagesetting_Customization: "Персонализация",
     sharepreviewtofeed: "Поделиться предпросмотром в ленте",
+    trialReel: "Пробный Reels",
+    trialReelexplain:
+      "Сначала протестируйте Reels на не-подписчиках. Выберите «Нет» для обычной публикации, «Вручную» для ручной публикации или «Автоматически» по результатам эффективности.",
+    trialNone: "Нет",
     Videocopyrightbypass: "Обход авторских прав на видео",
     SetScheduledPost: "Запланировать Пост",
     SetScheduledPostexplain: "Этот пост будет опубликован в указанное время",

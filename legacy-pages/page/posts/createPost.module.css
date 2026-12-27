@@ -142,6 +142,45 @@
 .type:hover {
   border: 1px solid var(--color-dark-blue);
 }
+.trialTypeParent {
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: var(--gap-10);
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  transition: var(--transition3);
+}
+.trialType,
+.selectedTrialType {
+  flex: 1 1 0;
+  min-width: 78px;
+  min-height: 30px;
+  padding: 4px var(--padding-10);
+  border-radius: var(--br10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-12);
+  font-weight: var(--weight-400);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition3);
+}
+.trialType {
+  border: 1px solid var(--content-box);
+  background-color: transparent;
+  color: var(--color-dark-blue);
+}
+.trialType:hover {
+  border-color: var(--color-dark-blue);
+}
+.selectedTrialType {
+  border: 1px solid transparent;
+  background-color: var(--color-dark-blue);
+  color: var(--color-ffffff);
+}
 .type:active {
   width: 70px;
   height: 25px;

@@ -1542,6 +1542,10 @@ export default {
     AdvanceSettings: "Advance Settings",
     messagesetting_Customization: "Customization",
     sharepreviewtofeed: "Share Preview to Feed",
+    trialReel: "Trial Reel",
+    trialReelexplain:
+      "Test your Reel with non-followers first. Choose None for a normal Reel, Manual to share to followers yourself, or Automatic to share based on performance.",
+    trialNone: "None",
     Videocopyrightbypass: "Video copyright bypass",
     SetScheduledPost: "Schedule Post",
     SetScheduledPostexplain: "This post will be published at the specified time",

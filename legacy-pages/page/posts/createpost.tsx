@@ -68,7 +68,7 @@ import {
   IShowMedia,
   IUiParameter,
 } from "brancy/models/interfaces";
-import { AutoReplyPayLoadType, MediaProductType, MediaType, PostType } from "brancy/models/enums";
+import { AutoReplyPayLoadType, GraduationStrategy, MediaProductType, MediaType, PostType } from "brancy/models/enums";
 import Tooltip from "brancy/components/design/tooltip/tooltip";
 
 enum SearchType {
@@ -268,6 +268,7 @@ type FormState = {
   hashtagsWord: string[];
   addToProduct: boolean;
   sharePreviewToFeed: boolean;
+  graduationStrategy: GraduationStrategy;
   turnOffComment: boolean;
   automaticPost: boolean;
   dateAndTime: number;
@@ -284,6 +285,7 @@ type FormAction =
   | { type: "SET_HASHTAGS_WORD"; payload: string[] }
   | { type: "TOGGLE_ADD_TO_PRODUCT"; payload?: boolean }
   | { type: "TOGGLE_SHARE_PREVIEW"; payload?: boolean }
+  | { type: "SET_GRADUATION_STRATEGY"; payload: GraduationStrategy }
   | { type: "TOGGLE_TURN_OFF_COMMENT"; payload?: boolean }
   | { type: "SET_TURN_OFF_COMMENT"; payload: boolean }
   | { type: "TOGGLE_AUTOMATIC_POST"; payload?: boolean }
@@ -308,6 +310,11 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
       return {
         ...state,
         sharePreviewToFeed: action.payload ?? !state.sharePreviewToFeed,
+      };
+    case "SET_GRADUATION_STRATEGY":
+      return {
+        ...state,
+        graduationStrategy: action.payload,
       };
     case "TOGGLE_TURN_OFF_COMMENT":
       return {
@@ -346,6 +353,7 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
         hashtagsWord: [],
         addToProduct: false,
         sharePreviewToFeed: true,
+        graduationStrategy: GraduationStrategy.None,
         turnOffComment: false,
         automaticPost: false,
         dateAndTime: Date.now() + 86400000,
@@ -407,6 +415,7 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
     hashtagsWord: [],
     addToProduct: false,
     sharePreviewToFeed: true,
+    graduationStrategy: GraduationStrategy.None,
     turnOffComment: false,
     automaticPost: query.newschedulepost === "true",
     dateAndTime: Date.now() + 86400000,
@@ -440,6 +449,7 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
     hashtagsWord,
     addToProduct,
     sharePreviewToFeed,
+    graduationStrategy,
     turnOffComment,
     automaticPost,
     dateAndTime,
@@ -545,6 +555,11 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
   }, [showMedias]);
 
   // Memoized current media constraints check
+  const isSingleReel = useMemo(
+    () => postType === PostType.Single && showMedias.length === 1 && showMedias[0].mediaType === MediaType.Video,
+    [postType, showMedias],
+  );
+
   const currentMediaConstraints = useMemo(() => {
     if (showMedias.length === 0 || showMediaIndex >= showMedias.length) return null;
 
@@ -930,6 +945,7 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
             isProduct: addToProduct,
             locationId: "",
             shareToFeed: sharePreviewToFeed,
+            trialParams: postType === PostType.Single ? { graduationStrategy } : null,
             uiParameters: JSON.stringify(params),
           };
 
@@ -1043,6 +1059,8 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
       turnOffComment,
       automaticPost,
       sharePreviewToFeed,
+      postType,
+      graduationStrategy,
       session,
       closeCreatePost,
     ],
@@ -1357,13 +1375,170 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
       }
     }
   }, [showMedias, checkSpecVideo]);
+  const isPermittedVideoFile = useCallback((file: File) => {
+    const extension = file.name.split(".").pop()?.toLowerCase();
+    return (
+      file.type === "video/mp4" ||
+      file.type === "video/quicktime" ||
+      extension === "mp4" ||
+      extension === "mov"
+    );
+  }, []);
+
+  const createVideoPreviewUrl = useCallback((file: File) => {
+    const extension = file.name.split(".").pop()?.toLowerCase();
+    if (file.type === "video/quicktime" || file.type === "" || extension === "mov") {
+      return URL.createObjectURL(new Blob([file], { type: "video/mp4" }));
+    }
+    return URL.createObjectURL(file);
+  }, []);
+
+  const withVideoPreviewFragment = useCallback((src?: string) => {
+    if (!src) return undefined;
+    return src.includes("#") ? src : `${src}#t=0.001`;
+  }, []);
+
+  const captureVideoPoster = useCallback((videoUrl: string, duration: number): Promise<string> => {
+    return new Promise((resolve) => {
+      const video = document.createElement("video");
+      video.preload = "auto";
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+
+      let settled = false;
+      const finish = (poster: string) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeoutId);
+        video.onloadeddata = null;
+        video.onseeked = null;
+        video.onerror = null;
+        video.removeAttribute("src");
+        video.load();
+        resolve(poster);
+      };
+
+      const drawFrame = () => {
+        try {
+          const vw = video.videoWidth;
+          const vh = video.videoHeight;
+          if (!vw || !vh) {
+            finish("");
+            return;
+          }
+          const maxDim = 720;
+          const scale = Math.min(1, maxDim / Math.max(vw, vh));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(vw * scale));
+          canvas.height = Math.max(1, Math.round(vh * scale));
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            finish("");
+            return;
+          }
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          finish(canvas.toDataURL("image/jpeg", 0.8));
+        } catch {
+          finish("");
+        }
+      };
+
+      const timeoutId = window.setTimeout(() => finish(""), 3000);
+
+      video.onloadeddata = () => {
+        if (duration > 0.1 && video.currentTime === 0) {
+          video.onseeked = drawFrame;
+          try {
+            video.currentTime = Math.min(0.1, duration / 2);
+          } catch {
+            drawFrame();
+          }
+        } else {
+          drawFrame();
+        }
+      };
+      video.onerror = () => finish("");
+      video.src = videoUrl;
+      video.load();
+    });
+  }, []);
+
   const handleSelectAlbumMedia = (e: ChangeEvent<HTMLInputElement>) => {
     let file = e.target.files?.[0];
     if (file == undefined) return;
     console.log("fileeeeeeeeeeeeeeeeeeee", file);
     if (file) {
+      if (isPermittedVideoFile(file)) {
+        const videoPreviewUrl = createVideoPreviewUrl(file);
+        const video = document.createElement("video");
+        video.preload = "metadata";
+        video.muted = true;
+        video.playsInline = true;
+        video.onloadedmetadata = async () => {
+          const width = video.videoWidth;
+          const height = video.videoHeight;
+          const duration = video.duration;
+          if (!checkSpecVideo(width, height, duration, file.size)) {
+            URL.revokeObjectURL(videoPreviewUrl);
+            return;
+          }
+          mediaDispatch({ type: "SET_LOADING_UPLOAD", payload: true });
+          mediaDispatch({
+            type: "SET_PROGRESS",
+            payload: 0,
+          });
+          const [res, videoPoster] = await Promise.all([
+            UploadFile(session, file, (progress) =>
+              mediaDispatch({
+                type: "SET_PROGRESS",
+                payload: progress,
+              }),
+            ),
+            captureVideoPoster(videoPreviewUrl, duration),
+          ]);
+          mediaDispatch({ type: "SET_LOADING_UPLOAD", payload: false });
+          if (res.fileName === "") {
+            URL.revokeObjectURL(videoPreviewUrl);
+            return;
+          }
+          mediaDispatch({
+            type: "ADD_MEDIA",
+            payload: {
+              mediaUri: null,
+              error: "",
+              mediaType: MediaType.Video,
+              media: videoPreviewUrl,
+              videoPoster: videoPoster || undefined,
+              tagPeaple: [],
+              cover: "",
+              height: width,
+              width: height,
+              mediaUploadId: res ? res.fileName : "",
+              coverId: "",
+              duration: duration,
+              size: file.size,
+              coverUri: null,
+            },
+          });
+          mediaDispatch({
+            type: "SET_MEDIA_INDEX",
+            payload: showMedias.length,
+          });
+        };
+        video.onerror = () => {
+          URL.revokeObjectURL(videoPreviewUrl);
+          internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+        };
+        video.src = videoPreviewUrl;
+        if (inputRef.current) {
+          inputRef.current.value = "";
+        }
+        return;
+      }
+
       const reader = new FileReader();
-      const extension = file.name.split(".").pop()?.toLowerCase();
       reader.onload = () => {
         var selectedMedia1 = reader.result as string;
         let mediaType: MediaType;
@@ -1510,58 +1685,6 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
               internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
             },
           });
-        } else if (
-          file.type === "video/mp4" ||
-          file.type === "video/quicktime" ||
-          extension === "mp4" ||
-          extension === "mov"
-        ) {
-          mediaType = MediaType.Video;
-          const video = document.createElement("video");
-          video.onloadedmetadata = async () => {
-            const width = video.videoWidth;
-            const height = video.videoHeight;
-            if (file === undefined) return;
-            if (!checkSpecVideo(width, height, video.duration, file.size)) return;
-            mediaDispatch({ type: "SET_LOADING_UPLOAD", payload: true });
-            mediaDispatch({
-              type: "SET_PROGRESS",
-              payload: 0,
-            });
-            // console.log("video file", file);
-            const res = await UploadFile(session, file!, (progress) =>
-              mediaDispatch({
-                type: "SET_PROGRESS",
-                payload: progress,
-              }),
-            );
-            mediaDispatch({ type: "SET_LOADING_UPLOAD", payload: false });
-            if (res.fileName === "") return;
-            mediaDispatch({
-              type: "ADD_MEDIA",
-              payload: {
-                mediaUri: null,
-                error: "",
-                mediaType: mediaType,
-                media: selectedMedia1,
-                tagPeaple: [],
-                cover: "",
-                height: width,
-                width: height,
-                mediaUploadId: res ? res.fileName : "",
-                coverId: "",
-                duration: video.duration,
-                size: file !== undefined ? file.size : 0,
-                coverUri: null,
-              },
-            });
-            mediaDispatch({
-              type: "SET_MEDIA_INDEX",
-              payload: showMedias.length,
-            });
-            // setRefresh(!refresh);
-          };
-          video.src = selectedMedia1;
         } else {
           internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
           return;
@@ -1646,6 +1769,73 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
   const handleReplaceMedia = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (isPermittedVideoFile(file)) {
+        const videoPreviewUrl = createVideoPreviewUrl(file);
+        const video = document.createElement("video");
+        video.preload = "metadata";
+        video.muted = true;
+        video.playsInline = true;
+        video.onloadedmetadata = async () => {
+          const width = video.videoWidth;
+          const height = video.videoHeight;
+          const duration = video.duration;
+          if (!checkSpecVideo(width, height, duration, file.size)) {
+            URL.revokeObjectURL(videoPreviewUrl);
+            return;
+          }
+          mediaDispatch({ type: "SET_LOADING_UPLOAD", payload: true });
+          mediaDispatch({
+            type: "SET_PROGRESS",
+            payload: 0,
+          });
+          const [res, videoPoster] = await Promise.all([
+            UploadFile(session, file, (progress) =>
+              mediaDispatch({
+                type: "SET_PROGRESS",
+                payload: progress,
+              }),
+            ),
+            captureVideoPoster(videoPreviewUrl, duration),
+          ]);
+          mediaDispatch({ type: "SET_LOADING_UPLOAD", payload: false });
+          if (res.fileName === "") {
+            URL.revokeObjectURL(videoPreviewUrl);
+            return;
+          }
+          mediaDispatch({
+            type: "UPDATE_MEDIA",
+            payload: {
+              index: showMediaIndex,
+              media: {
+                error: "",
+                mediaType: MediaType.Video,
+                media: videoPreviewUrl,
+                videoPoster: videoPoster || undefined,
+                tagPeaple: [],
+                cover: "",
+                width: width,
+                height: height,
+                mediaUploadId: res ? res.fileName : "",
+                coverId: "",
+                duration: duration,
+                size: file.size,
+                mediaUri: null,
+                coverUri: null,
+              },
+            },
+          });
+        };
+        video.onerror = () => {
+          URL.revokeObjectURL(videoPreviewUrl);
+          internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+        };
+        video.src = videoPreviewUrl;
+        if (inputReplaceRef.current) {
+          inputReplaceRef.current.value = "";
+        }
+        return;
+      }
+
       const reader = new FileReader();
       reader.onload = () => {
         var selectedMedia1 = reader.result as string;
@@ -1787,49 +1977,6 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
               internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
             },
           });
-        } else if (file.type == "video/mp4") {
-          mediaType = MediaType.Video;
-          const video = document.createElement("video");
-          video.onloadedmetadata = async () => {
-            const width = video.videoWidth;
-            const height = video.videoHeight;
-            if (!checkSpecVideo(width, height, video.duration, file.size)) return;
-            mediaDispatch({ type: "SET_LOADING_UPLOAD", payload: true });
-            mediaDispatch({
-              type: "SET_PROGRESS",
-              payload: 0,
-            });
-            const res = await UploadFile(session, file!, (progress) =>
-              mediaDispatch({
-                type: "SET_PROGRESS",
-                payload: progress,
-              }),
-            );
-            mediaDispatch({ type: "SET_LOADING_UPLOAD", payload: false });
-            if (res.fileName === "") return;
-            mediaDispatch({
-              type: "UPDATE_MEDIA",
-              payload: {
-                index: showMediaIndex,
-                media: {
-                  error: "",
-                  mediaType: mediaType,
-                  media: selectedMedia1,
-                  tagPeaple: [],
-                  cover: "",
-                  width: width,
-                  height: height,
-                  mediaUploadId: res ? res.fileName : "",
-                  coverId: "",
-                  duration: video.duration,
-                  size: file.size,
-                  mediaUri: null,
-                  coverUri: null,
-                },
-              },
-            });
-          };
-          video.src = selectedMedia1;
         } else {
           internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
         }
@@ -2101,6 +2248,10 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
           type: "SET_POST_TYPE",
           payload: draft.draftChildren.length > 0 ? PostType.Album : PostType.Single,
         });
+        formDispatch({
+          type: "SET_GRADUATION_STRATEGY",
+          payload: draft.trialParams?.graduationStrategy ?? GraduationStrategy.None,
+        });
         console.log("mediaType", draft.mediaType);
         const params: IUiParameter[] = JSON.parse(draft.uiParameters);
         if (draft.mediaType == MediaType.Image) {
@@ -2225,6 +2376,10 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
         mediaDispatch({
           type: "SET_POST_TYPE",
           payload: prePost.prePostChildren.length > 0 ? PostType.Album : PostType.Single,
+        });
+        formDispatch({
+          type: "SET_GRADUATION_STRATEGY",
+          payload: prePost.trialParams?.graduationStrategy ?? GraduationStrategy.None,
         });
         formDispatch({
           type: "SET_DATE_TIME",
@@ -2573,7 +2728,11 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                             if (files && files.length > 0) {
                               const file = files[0];
                               // Check if file is image or video
-                              if (file.type.startsWith("image/") || file.type.startsWith("video/")) {
+                              if (
+                                file.type.startsWith("image/") ||
+                                file.type.startsWith("video/") ||
+                                isPermittedVideoFile(file)
+                              ) {
                                 // Create a synthetic event to pass to handleSelectAlbumMedia
                                 const syntheticEvent = {
                                   target: { files: [file] },
@@ -2693,7 +2852,14 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                                 }
                               />
                             ) : (
-                              <video className={styles.pictureMaskIcon} src={currentMedia?.media} />
+                              <video
+                                className={styles.pictureMaskIcon}
+                                src={withVideoPreviewFragment(currentMedia?.media)}
+                                poster={currentMedia?.videoPoster || undefined}
+                                muted
+                                playsInline
+                                preload="metadata"
+                              />
                             )}
 
                             <div className={styles.filter} />
@@ -2960,6 +3126,10 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                               type: "SET_POST_TYPE",
                               payload: PostType.Album,
                             });
+                            formDispatch({
+                              type: "SET_GRADUATION_STRATEGY",
+                              payload: GraduationStrategy.None,
+                            });
                             mediaDispatch({
                               type: "SET_SHOW_MEDIAS",
                               payload: showMedias.length > 0 ? [showMedias[0]] : [],
@@ -3013,7 +3183,11 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                               }}
                               key={i}
                               className={styles.postpicture}
-                              src={v.mediaUri ?? v.media}
+                              src={withVideoPreviewFragment(v.mediaUri ?? v.media)}
+                              poster={v.videoPoster || undefined}
+                              muted
+                              playsInline
+                              preload="metadata"
                             />
                           ),
                         )}
@@ -3076,7 +3250,11 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                                 }}
                                 key={i}
                                 className={styles.postpicture}
-                                src={v.mediaUri ?? v.media}
+                                src={withVideoPreviewFragment(v.mediaUri ?? v.media)}
+                                poster={v.videoPoster || undefined}
+                                muted
+                                playsInline
+                                preload="metadata"
                               />
                             ),
                           )}
@@ -3418,7 +3596,7 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                     </button>
                   </div>
 
-                  {showMedias.length == 1 && showMedias[0].mediaType == MediaType.Video && (
+                  {isSingleReel && (
                     <>
                       <div className="headerandinput" style={{ paddingBottom: "12px" }}>
                         <div className="headerparent" role="group" aria-label="Share preview settings">
@@ -3441,30 +3619,76 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                             aria-label="Share preview to feed toggle"
                           />
                         </div>
-                        <div className={styles.typeparent}>
-                          <div
-                            title="ℹ️ change to automatic"
-                            onClick={() => {
-                              formDispatch({
-                                type: "TOGGLE_AUTOMATIC_POST",
-                                payload: true,
-                              });
-                            }}
-                            className={automaticPost ? styles.selectedType : styles.type}>
-                            {t(LanguageKey.automatic)}
-                          </div>
-                          <div
-                            title="ℹ️ change to manual"
-                            onClick={() => {
-                              formDispatch({
-                                type: "TOGGLE_AUTOMATIC_POST",
-                                payload: false,
-                              });
-                            }}
-                            className={!automaticPost ? styles.selectedType : styles.type}>
-                            {t(LanguageKey.manual)}
+                      </div>
+                      <div className="headerandinput" style={{ paddingBottom: "12px" }}>
+                        <div className="headerparent">
+                          <div className="title2" role="heading" aria-level={3}>
+                            {t(LanguageKey.trialReel)}
                           </div>
                         </div>
+                        <div
+                          className={`${styles.trialTypeParent} ${prePostId > 0 ? "fadeDiv" : ""}`}
+                          role="radiogroup"
+                          aria-label={t(LanguageKey.trialReel)}>
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={graduationStrategy === GraduationStrategy.None}
+                            disabled={prePostId > 0}
+                            onClick={() => {
+                              if (prePostId > 0) return;
+                              formDispatch({
+                                type: "SET_GRADUATION_STRATEGY",
+                                payload: GraduationStrategy.None,
+                              });
+                            }}
+                            className={
+                              graduationStrategy === GraduationStrategy.None
+                                ? styles.selectedTrialType
+                                : styles.trialType
+                            }>
+                            {t(LanguageKey.trialNone)}
+                          </button>
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={graduationStrategy === GraduationStrategy.Manual}
+                            disabled={prePostId > 0}
+                            onClick={() => {
+                              if (prePostId > 0) return;
+                              formDispatch({
+                                type: "SET_GRADUATION_STRATEGY",
+                                payload: GraduationStrategy.Manual,
+                              });
+                            }}
+                            className={
+                              graduationStrategy === GraduationStrategy.Manual
+                                ? styles.selectedTrialType
+                                : styles.trialType
+                            }>
+                            {t(LanguageKey.manual)}
+                          </button>
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={graduationStrategy === GraduationStrategy.SSPerformance}
+                            disabled={prePostId > 0}
+                            onClick={() => {
+                              if (prePostId > 0) return;
+                              formDispatch({
+                                type: "SET_GRADUATION_STRATEGY",
+                                payload: GraduationStrategy.SSPerformance,
+                              });
+                            }}
+                            className={
+                              graduationStrategy === GraduationStrategy.SSPerformance
+                                ? styles.selectedTrialType
+                                : styles.trialType
+                            }>
+                            {t(LanguageKey.automatic)}
+                          </button>
+                        </div>
+                        <div className="explain">{t(LanguageKey.trialReelexplain)}</div>
                       </div>
                     </>
                   )}

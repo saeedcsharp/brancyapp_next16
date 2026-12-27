@@ -1508,6 +1508,10 @@ export default {
     AdvanceSettings: "تنظیمات پیشرفته",
     messagesetting_Customization: "شخصی‌سازی",
     sharepreviewtofeed: "پیش‌نمایش را به فید به اشتراک بگذارید",
+    trialReel: "ریلز آزمایشی (Trial)",
+    trialReelexplain:
+      "ابتدا ریلز خود را برای غیرفالوئرها نمایش دهید. «هیچ‌کدام» برای انتشار عادی، «دستی» برای انتشار دستی به فالوئرها و «خودکار» برای انتشار خودکار بر اساس عملکرد است.",
+    trialNone: "هیچ‌کدام",
     Videocopyrightbypass: "دور زدن حق کپی‌رایت ویدیو",
     SetScheduledPost: "زمان‌بندی پست",
     SetScheduledPostexplain: "این پست در زمان تعیین‌شده منتشر خواهد شد",

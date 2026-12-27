@@ -1544,6 +1544,10 @@ export default {
     AdvanceSettings: "Gelişmiş Ayarlar",
     messagesetting_Customization: "Özelleştirme",
     sharepreviewtofeed: "Önizlemeyi Akışa Paylaş",
+    trialReel: "Deneme Reels",
+    trialReelexplain:
+      "Reels videonuzu önce takipçi olmayanlarla test edin. Normal paylaşım için Yok, takipçilerle kendiniz paylaşmak için Manuel, performansa göre paylaşmak için Otomatik seçin.",
+    trialNone: "Yok",
     Videocopyrightbypass: "Video telif hakkı baypas",
     SetScheduledPost: "Gönderiyi Zamanla",
     SetScheduledPostexplain: "Bu gönderi belirtilen zamanda yayınlanacaktır",

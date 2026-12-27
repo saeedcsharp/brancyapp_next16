@@ -1588,6 +1588,10 @@ export default {
     AdvanceSettings: "Erweiterte Einstellungen",
     messagesetting_Customization: "Anpassung",
     sharepreviewtofeed: "Vorschau im Feed teilen",
+    trialReel: "Test-Reel",
+    trialReelexplain:
+      "Teste dein Reel zuerst bei Nicht-Followern. Wähle Keine für ein normales Reel, Manuell zum selbst Teilen oder Automatisch je nach Leistung.",
+    trialNone: "Keine",
     Videocopyrightbypass: "Video-Copyright-Umgehung",
     SetScheduledPost: "Beitrag Planen",
     SetScheduledPostexplain: "Dieser Beitrag wird zur angegebenen Zeit veröffentlicht",

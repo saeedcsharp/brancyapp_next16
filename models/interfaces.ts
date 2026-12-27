@@ -27,6 +27,7 @@ import {
   FollowerLotteryType,
   GauranteeLength,
   GauranteeStatus,
+  GraduationStrategy,
   ITicketMediaType,
   InputType,
   CharacterType,
@@ -2354,6 +2355,7 @@ export interface IShowMedia {
   mediaUri: string | null;
   cover: string;
   coverUri: string | null;
+  videoPoster?: string;
   mediaType: MediaType;
   error: string;
   tagPeaple: IMediaTag[];
@@ -2475,6 +2477,7 @@ export interface IDraftInfo {
   mediaType: MediaType;
   mediaUrl: string | null;
   shareToFeed: boolean;
+  trialParams?: ITrialParams | null;
   statusCreatedTime: number;
   thumbnailMediaUrl: string;
   userTags: IMediaTag[];
@@ -2491,6 +2494,7 @@ export interface IPrePostInfo {
   automaticMediaReply: IAutomaticReply | null;
   commentEnabled: boolean;
   shareToFeed: boolean;
+  trialParams?: ITrialParams | null;
   uiParameters: string;
   statusMessage: string | null;
   statusCreatedTime: number;
@@ -2566,6 +2570,10 @@ export interface IUiParameter {
   duration: number;
 }
 
+export interface ITrialParams {
+  graduationStrategy: GraduationStrategy | null;
+}
+
 export interface IPostVideoInfo {
   draftId: number;
   prePostId: number;
@@ -2585,6 +2593,7 @@ export interface IPostVideoInfo {
   isProduct: boolean;
   commentEnabled: boolean;
   shareToFeed: boolean;
+  trialParams: ITrialParams | null;
   uiParameters: string;
 }
 
