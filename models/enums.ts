@@ -590,7 +590,7 @@ export enum PostType {
   Album,
 }
 
-export enum GraduationStrategy {
+export enum TrialGraduationStrategy {
   None = 0,
   Manual = 1,
   SSPerformance = 2,

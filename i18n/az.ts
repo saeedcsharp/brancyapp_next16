@@ -1512,6 +1512,8 @@ export default {
     trialReelexplain:
       "Reels-i əvvəlcə izləyici olmayanlarla sınayın. Adi paylaşım üçün Heç biri, izləyicilərlə özünüz paylaşmaq üçün Əl ilə, performansa görə paylaşmaq üçün Avtomatik seçin.",
     trialNone: "Heç biri",
+    aiGeneratedLabel: "Süni intellektlə yaradılıb",
+    aiGeneratedLabelexplain: "Bu medianı süni intellektlə yaradılmış və ya redaktə edilmiş kimi işarələyin",
     Videocopyrightbypass: "Videonun müəllif hüquqlarını keç",
     SetScheduledPost: "Postu planla",
     SetScheduledPostexplain: "Bu post seçilmiş vaxtda yayımlanacaq",

@@ -1546,6 +1546,8 @@ export default {
     trialReelexplain:
       "Test your Reel with non-followers first. Choose None for a normal Reel, Manual to share to followers yourself, or Automatic to share based on performance.",
     trialNone: "None",
+    aiGeneratedLabel: "AI-Generated Media",
+    aiGeneratedLabelexplain: "Mark this media as created or significantly edited with AI",
     Videocopyrightbypass: "Video copyright bypass",
     SetScheduledPost: "Schedule Post",
     SetScheduledPostexplain: "This post will be published at the specified time",

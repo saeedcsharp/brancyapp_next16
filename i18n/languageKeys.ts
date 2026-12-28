@@ -1100,6 +1100,8 @@ export enum LanguageKey {
   trialReel = "trialReel",
   trialReelexplain = "trialReelexplain",
   trialNone = "trialNone",
+  aiGeneratedLabel = "aiGeneratedLabel",
+  aiGeneratedLabelexplain = "aiGeneratedLabelexplain",
   Videocopyrightbypass = "Videocopyrightbypass",
   SetScheduledPost = "SetScheduledPost",
   RecommendedDateTime = "RecommendedDateTime",

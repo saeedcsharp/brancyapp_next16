@@ -1548,6 +1548,8 @@ export default {
     trialReelexplain:
       "Reels videonuzu önce takipçi olmayanlarla test edin. Normal paylaşım için Yok, takipçilerle kendiniz paylaşmak için Manuel, performansa göre paylaşmak için Otomatik seçin.",
     trialNone: "Yok",
+    aiGeneratedLabel: "Yapay Zeka ile Oluşturuldu",
+    aiGeneratedLabelexplain: "Bu medyayı yapay zeka ile oluşturulmuş veya düzenlenmiş olarak işaretleyin",
     Videocopyrightbypass: "Video telif hakkı baypas",
     SetScheduledPost: "Gönderiyi Zamanla",
     SetScheduledPostexplain: "Bu gönderi belirtilen zamanda yayınlanacaktır",

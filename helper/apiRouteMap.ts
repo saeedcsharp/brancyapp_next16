@@ -275,6 +275,7 @@ export const API_ROUTE_MAP: Record<string, string> = {
   "/api/post/publishReels": "Instagramer/Post/PublishReels",
   "/api/post/resumeAutoReply": "Instagramer/Post/ResumeAutoReply",
   "/api/post/updateAutoReply": "Instagramer/Post/UpdateAutoReply",
+  "/api/post/updatePrePostPublishTime": "Instagramer/Post/UpdatePrePostPublishTime",
 
   // ── preinstagramer ────────────────────────────────────
   "/api/preinstagramer/getFacebookRedirect": "PreInstagramer/GetFacebookRedirect",
@@ -385,6 +386,7 @@ export const API_ROUTE_MAP: Record<string, string> = {
   "/api/story/resumeAutoReply": "Instagramer/Story/ResumeAutoReply",
   "/api/story/searchViewers": "Instagramer/Story/SearchViewers",
   "/api/story/updateAutoReply": "Instagramer/Story/UpdateAutoReply",
+  "/api/story/updatePreStoryPublishTime": "Instagramer/Story/UpdatePreStoryPublishTime",
 
   // ── systemticket ──────────────────────────────────────
   "/api/systemticket/addSystemTicketItem": "User/SystemTicket/AddSystemTicketItem",

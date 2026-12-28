@@ -1,8 +1,13 @@
 import SetTimeAndDate from "brancy/components/dateAndTime/setTimeAndDate";
+import AIWithPrompt from "brancy/components/design/ai/AIWithPrompt";
 import ConstantCounterDown from "brancy/components/design/counterDown/constantCounterDown";
+import DragComponent from "brancy/components/design/dragComponent/dragComponent";
+import InputBox from "brancy/components/design/inputBox/inputBox";
+import RingLoader from "brancy/components/design/loader/ringLoder";
 import Modal from "brancy/components/design/modal";
 import ProgressBar from "brancy/components/design/progressBar/progressBar";
 import ToggleCheckBoxButton from "brancy/components/design/switchButton/switchButton";
+import TextArea from "brancy/components/design/textArea/textArea";
 import SelectProduct from "brancy/components/messages/popups/selectProduct";
 import {
   internalNotify,
@@ -29,7 +34,7 @@ import {
   IAutomaticReply,
   IErrorPrePostInfo,
   IMediaUpdateAutoReply,
-  IPostImageInfo,
+  IPageInfo,
   IPreStory,
   IPreStoryInfo,
   IProduct_ShortProduct,
@@ -41,7 +46,7 @@ import {
 import { useSession } from "next-auth/react";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ChangeEvent, KeyboardEvent, MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DateObject } from "react-multi-date-picker";
 import styles from "./createStory.module.css";
@@ -58,6 +63,18 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
   const inputRef = useRef<HTMLInputElement | null>(null);
   const inputCoverRef = useRef<HTMLInputElement | null>(null);
   const inputReplaceRef = useRef<HTMLInputElement | null>(null);
+  const mediaPreviewRef = useRef<HTMLDivElement | null>(null);
+  const [renderSize, setRenderSize] = useState<{ width: number; height: number }>({ width: 390, height: 693 });
+  const [searchTagPeaple, setSearchTagPeaple] = useState("");
+  const [tagPeaple, setTagPeaple] = useState<IPageInfo[]>([]);
+  const [selectedTagPeaple, setSelectedTagPeaple] = useState<IPageInfo | null>(null);
+  const [showAddTagPeapleBox, setShowAddTagPeapleBox] = useState({
+    active: false,
+    loading: false,
+    noresult: false,
+  });
+  const [peopleTimeOutId, setPeopleTimeOutId] = useState<NodeJS.Timeout | undefined>(undefined);
+  const [peopleLocked, setPeopleLocked] = useState(false);
   const [recommendedTime, setRecommendedTime] = useState<number[]>([
     Date.now() / 1000 + 172800,
     Date.now() / 1000 + 172800,
@@ -87,6 +104,8 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
   const [tempId, setTempId] = useState(0);
   const [draftId, setDraftId] = useState(0);
   const [preStoryId, setpreStoryId] = useState(0);
+  const [initialPublishTime, setInitialPublishTime] = useState<number | null>(null);
+  const [updatingPublishTime, setUpdatingPublishTime] = useState(false);
   const [automaticPost, setAutomaticPost] = useState(query.newschedulestory === "true");
   const [showSetDateAndTime, setShowSetDateAndTime] = useState(false);
   const [dateAndTime, setDateAndTime] = useState<number>(Date.now() + 86400000);
@@ -99,13 +118,97 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
   const [progress, setProgress] = useState(0);
   const [loadingUpload, setLoadingUpload] = useState(false);
   const [QuickReply, setQuickReply] = useState(false);
+  const [isAiGenerated, setIsAiGenerated] = useState(false);
   const [showQuickReplyPopup, setShowQuickReplyPopup] = useState(false);
   const [showDeletePreStory, setShowDeletePreStory] = useState(false);
   const [showDraftError, setshowDraftError] = useState<IErrorPrePostInfo | null>(null);
+  const [captionTextArea, setCaptionTextArea] = useState("");
+  const [hashtagsWord, setHashtagsWord] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>([]);
+  const [aiLoading, setAiLoading] = useState(false);
+  const defaultTags = useMemo(
+    () => [
+      t(LanguageKey.WithStrongCallToAction),
+      t(LanguageKey.WithProsAndCons),
+      t(LanguageKey.ForComparison),
+      t(LanguageKey.WithKeyPoints),
+      t(LanguageKey.ForPromotionalPost),
+      t(LanguageKey.WithDetailedExplanation),
+      t(LanguageKey.PersuasiveStyle),
+      t(LanguageKey.ForProductIntroduction),
+      t(LanguageKey.LongText),
+    ],
+    [t],
+  );
 
   const closeCreateStory = useCallback(() => {
     router.push("/page/stories");
   }, [router]);
+
+  const getCaptionPrompt = useCallback(async () => {
+    if (!session) return;
+    try {
+      const res = await clientFetchApi<boolean, string[]>("/api/post/GetCaptionPromptExamples", {
+        methodType: MethodType.get,
+        session: session,
+        data: undefined,
+        queries: undefined,
+        onUploadProgress: undefined,
+      });
+
+      if (res.succeeded) setTags(res.value);
+      else setTags(defaultTags);
+    } catch (error) {
+      console.error("Error fetching caption prompt examples:", error);
+      setTags(defaultTags);
+    }
+  }, [session, defaultTags]);
+
+  const handleChangeCaptionTextarea = useCallback((e: ChangeEvent<HTMLTextAreaElement>) => {
+    const value = e.target.value;
+    const hashtagMatches = value.match(/#(\w+|[\u0600-\u06FF]+)/g);
+    setHashtagsWord(hashtagMatches ?? []);
+    setCaptionTextArea(value);
+  }, []);
+
+  const handleKeyDownCaptionTextarea = useCallback(
+    (e: KeyboardEvent<HTMLTextAreaElement>) => {
+      if (hashtagsWord.length > 31 && e.key === "#") {
+        internalNotify(InternalResponseType.ExceedSelectedMaxHashtags, NotifType.Info);
+        e.preventDefault();
+      }
+    },
+    [hashtagsWord],
+  );
+
+  const handleAIPromptSubmit = useCallback(
+    async (aiPrompt: string) => {
+      if (!aiPrompt.trim() || aiLoading) return;
+
+      setAiLoading(true);
+      try {
+        const response = await clientFetchApi<boolean, string>("/api/post/GenerateCaptionWithAI", {
+          methodType: MethodType.get,
+          session: session,
+          data: undefined,
+          queries: [{ key: "prompt", value: aiPrompt }],
+          onUploadProgress: undefined,
+        });
+        if (response.succeeded) {
+          const hashtagMatches = response.value.match(/#(\w+|[\u0600-\u06FF]+)/g);
+          setHashtagsWord(hashtagMatches ?? []);
+          setCaptionTextArea(response.value);
+        } else {
+          notify(response.info.responseType, NotifType.Warning);
+        }
+      } catch {
+        notify(ResponseType.Unexpected, NotifType.Error);
+      } finally {
+        setAiLoading(false);
+      }
+    },
+    [aiLoading, session],
+  );
 
   const GetNextBestTimes = useCallback(async () => {
     var res = await clientFetchApi<boolean, number[]>("/api/post/GetBestPublishTime", {
@@ -119,6 +222,200 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
       setRecommendedTime(res.value);
     }
   }, [session]);
+
+  const getMediaBounds = useCallback(
+    (media: IPreStory | null) => {
+      const rw = renderSize.width || 390;
+      const rh = renderSize.height || Math.round((rw * 16) / 9);
+      const w = media?.width ?? 0;
+      const h = media?.height ?? 0;
+      if (w > 0 && h > 0 && rw > 0 && rh > 0) {
+        const containerRatio = rw / rh;
+        const mediaRatio = w / h;
+        if (mediaRatio < containerRatio) {
+          const renderedW = rh * mediaRatio;
+          const minX = (rw - renderedW) / 2;
+          return { minX, maxX: minX + renderedW, minY: 0, maxY: rh };
+        } else {
+          const renderedH = rw / mediaRatio;
+          const minY = (rh - renderedH) / 2;
+          return { minX: 0, maxX: rw, minY, maxY: minY + renderedH };
+        }
+      }
+      return { minX: 0, maxX: rw, minY: 0, maxY: rh };
+    },
+    [renderSize],
+  );
+
+  const mediaBounds = useMemo(() => getMediaBounds(showMedias), [getMediaBounds, showMedias]);
+
+  useEffect(() => {
+    const el = mediaPreviewRef.current;
+    if (!el) return;
+    const updateSize = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && h > 0) {
+        setRenderSize((prev) => (prev.width === w && prev.height === h ? prev : { width: w, height: h }));
+      }
+    };
+    updateSize();
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(updateSize);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, [showMedias]);
+
+  useEffect(() => {
+    return () => {
+      if (peopleTimeOutId) clearTimeout(peopleTimeOutId);
+    };
+  }, [peopleTimeOutId]);
+
+  const handleApiPeopleSearch = useCallback(
+    async (searchQuery: string) => {
+      if (!session) return;
+      try {
+        const res = await clientFetchApi<boolean, IPageInfo[]>("api/Users/searchPeople", {
+          methodType: MethodType.get,
+          session: session,
+          data: undefined,
+          queries: [{ key: "query", value: searchQuery }],
+          onUploadProgress: undefined,
+        });
+        if (res.succeeded) {
+          setTagPeaple(res.value.filter((x) => x.username !== session?.user.username));
+          setShowAddTagPeapleBox({
+            active: true,
+            loading: false,
+            noresult: res.value.length === 0,
+          });
+        } else {
+          setShowAddTagPeapleBox({ active: false, loading: false, noresult: false });
+          notify(res.info.responseType, NotifType.Error);
+        }
+      } catch (error) {
+        console.error("Error searching people:", error);
+      }
+    },
+    [session],
+  );
+
+  const handleSearchPeopleInputChange = useCallback(
+    (e: ChangeEvent<HTMLInputElement>) => {
+      if (preStoryId > 0) return;
+      const searchQuery = e.currentTarget.value;
+      setSearchTagPeaple(searchQuery);
+      setTagPeaple([]);
+      setSelectedTagPeaple(null);
+      if (peopleTimeOutId) clearTimeout(peopleTimeOutId);
+      if (searchQuery.length > 0) {
+        setShowAddTagPeapleBox({ active: true, loading: true, noresult: false });
+        const timeOutId = setTimeout(() => {
+          if (searchQuery && searchQuery.length > 0) {
+            if (peopleLocked) return;
+            setPeopleLocked(true);
+            handleApiPeopleSearch(searchQuery);
+            setTimeout(() => {
+              setPeopleLocked(false);
+            }, 2000);
+          }
+        }, 1000);
+        setPeopleTimeOutId(timeOutId);
+      } else {
+        setShowAddTagPeapleBox({ active: false, loading: false, noresult: false });
+      }
+    },
+    [preStoryId, peopleTimeOutId, peopleLocked, handleApiPeopleSearch],
+  );
+
+  const handleSelectTag = useCallback(
+    (e: MouseEvent<HTMLDivElement>, page: IPageInfo) => {
+      if (preStoryId > 0) return;
+      if ((showMedias?.tagPeaple?.length ?? 0) > 30) {
+        internalNotify(InternalResponseType.ExceedSelectedMaxTaggedPeople, NotifType.Warning);
+        return;
+      }
+      e.stopPropagation();
+      setSelectedTagPeaple(page);
+      setSearchTagPeaple(page.username);
+      setShowAddTagPeapleBox({ active: false, loading: false, noresult: false });
+    },
+    [preStoryId, showMedias],
+  );
+
+  const handleTagPeaple = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      e.stopPropagation();
+      if (preStoryId > 0 || !showMedias || !selectedTagPeaple) return;
+      if ((showMedias.tagPeaple?.length ?? 0) > 30) {
+        internalNotify(InternalResponseType.ExceedSelectedMaxTaggedPeople, NotifType.Warning);
+        return;
+      }
+      setSearchTagPeaple("");
+      setSelectedTagPeaple(null);
+      setShowMedias((prev) => {
+        if (!prev) return prev;
+        const existing = prev.tagPeaple ?? [];
+        if (existing.find((z) => z.username === selectedTagPeaple.username)) {
+          return prev;
+        }
+        return {
+          ...prev,
+          tagPeaple: [...existing, { username: selectedTagPeaple.username, x: 0.5, y: 0.5 }],
+        };
+      });
+    },
+    [preStoryId, showMedias, selectedTagPeaple],
+  );
+
+  const handleStopDrag = useCallback(
+    (username: string, position: { x: number; y: number }, deltaX: number, deltaY: number) => {
+      if (preStoryId > 0) return;
+      setShowMedias((prev) => {
+        if (!prev) return prev;
+        const bounds = getMediaBounds(prev);
+        const spanX = bounds.maxX - bounds.minX || 1;
+        const spanY = bounds.maxY - bounds.minY || 1;
+        let _x = (position.x + deltaX - bounds.minX) / spanX;
+        let _y = (position.y + deltaY - bounds.minY) / spanY;
+        if (_x < 0) _x = 0;
+        if (_x > 1) _x = 1;
+        if (_y < 0) _y = 0;
+        if (_y > 1) _y = 1;
+        return {
+          ...prev,
+          tagPeaple: (prev.tagPeaple ?? []).map((tag) =>
+            tag.username === username ? { ...tag, x: _x, y: _y } : tag,
+          ),
+        };
+      });
+    },
+    [preStoryId, getMediaBounds],
+  );
+
+  const handleDeleteTag = useCallback(
+    (username: string) => {
+      if (preStoryId > 0) return;
+      setShowMedias((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          tagPeaple: (prev.tagPeaple ?? []).filter((x) => x.username !== username),
+        };
+      });
+    },
+    [preStoryId],
+  );
+
+  const handleMainContentClick = useCallback(() => {
+    setShowAddTagPeapleBox({ active: false, loading: false, noresult: false });
+    setSearchTagPeaple(selectedTagPeaple ? selectedTagPeaple.username : "");
+  }, [selectedTagPeaple]);
+
   const HandleUpload = useCallback(
     async (isDraft: boolean) => {
       console.log("upload entry");
@@ -130,10 +427,11 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
         if (showMedias.mediaType === MediaType.Image) {
           var data: IStoryImageInfo = {
             draftId: draftId,
+            caption: captionTextArea,
             uploadImage: {
               imageUri: showMedias.mediaUri ? showMedias.mediaUploadId : null,
               uploadImageUrl: !showMedias.mediaUri ? showMedias.mediaUploadId : null,
-              userTags: [],
+              userTags: showMedias.tagPeaple ?? [],
             },
             automaticMediaReply: handleActiveAutoComment
               ? {
@@ -150,6 +448,10 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                   isContain: autoReply.isContain ?? true,
                 }
               : null,
+            mediaUploadOptions: {
+              trialGraduationStrategy: null,
+              isAiGenerated,
+            },
             preStoryId: preStoryId,
             uiParameters: null,
           };
@@ -177,11 +479,12 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
         } else {
           var vData: IStoryVideoInfo = {
             draftId: draftId,
+            caption: captionTextArea,
             preStoryId: preStoryId,
             uploadVideo: {
               videoUri: showMedias.mediaUri ? showMedias.mediaUploadId! : null, //it might be changed//
               uploadVideoUrl: !showMedias.mediaUri ? showMedias.mediaUploadId : null,
-              userTags: [],
+              userTags: showMedias.tagPeaple ?? [],
             },
             uploadCover:
               showMedias.coverId.length > 0
@@ -205,11 +508,15 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                   isContain: autoReply.isContain ?? true,
                 }
               : null,
+            mediaUploadOptions: {
+              trialGraduationStrategy: null,
+              isAiGenerated,
+            },
             uiParameters: null,
           };
 
           console.log("dataVideo", vData);
-          var res = await clientFetchApi<IPostImageInfo, number>("/api/Story/PublishVideo", {
+          var res = await clientFetchApi<IStoryVideoInfo, number>("/api/Story/PublishVideo", {
             methodType: MethodType.post,
             session: session,
             data: vData,
@@ -234,7 +541,19 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
       setAnalizeProcessing(false);
       closeCreateStory();
     },
-    [session, showMedias, QuickReply, autoReply, draftId, preStoryId, automaticPost, dateAndTime, closeCreateStory],
+    [
+      session,
+      showMedias,
+      QuickReply,
+      isAiGenerated,
+      autoReply,
+      draftId,
+      preStoryId,
+      captionTextArea,
+      automaticPost,
+      dateAndTime,
+      closeCreateStory,
+    ],
   );
   const HandleDelete = useCallback(async () => {
     try {
@@ -314,6 +633,9 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                 mediaType: MediaType.Image,
                 media: selectedMedia1,
                 cover: "",
+                tagPeaple: [],
+                width: img.width,
+                height: img.height,
                 mediaUploadId: res.fileName,
                 coverId: "",
                 coverUri: null,
@@ -348,6 +670,9 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                 mediaType: MediaType.Video,
                 media: selectedMedia1,
                 cover: "",
+                tagPeaple: [],
+                width,
+                height,
                 mediaUploadId: res ? res.fileName : "",
                 coverId: "",
                 coverUri: null,
@@ -454,6 +779,9 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                 mediaType: MediaType.Image,
                 media: selectedMedia1,
                 cover: "",
+                tagPeaple: [],
+                width: img.width,
+                height: img.height,
                 mediaUploadId: res.fileName,
                 coverId: "",
                 mediaUri: null,
@@ -482,6 +810,9 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                 mediaType: MediaType.Video,
                 media: selectedMedia1,
                 cover: "",
+                tagPeaple: [],
+                width,
+                height,
                 mediaUploadId: res ? res.fileName : "",
                 coverId: "",
                 mediaUri: null,
@@ -574,6 +905,10 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
             const errorMsg: IErrorPrePostInfo = JSON.parse(draft.errorMessage);
             setshowDraftError(errorMsg);
           }
+          const restoredCaption = draft.caption ?? "";
+          setCaptionTextArea(restoredCaption);
+          setHashtagsWord(restoredCaption.match(/#(\w+|[\u0600-\u06FF]+)/g) ?? []);
+          setIsAiGenerated(draft.mediaUploadOptions?.isAiGenerated ?? false);
           setQuickReply(draft.automaticReplyInfo ? true : false);
           setAutoReply(
             draft.automaticReplyInfo
@@ -621,12 +956,13 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
           );
           console.log("mediaType", draft.mediaType);
           if (draft.mediaType == MediaType.Image) {
-            let media = {
+            let media: IPreStory = {
               cover: "",
               error: "",
               mediaUri: basePictureUrl + draft.mediaUrl!,
               media: basePictureUrl + draft.mediaUrl!,
               mediaType: MediaType.Image,
+              tagPeaple: draft.userTags ?? [],
               mediaUploadId: draft.mediaUrl!,
               coverId: "",
               coverUri: null,
@@ -636,13 +972,14 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
             setShowMedias(media);
           } else if (draft.mediaType == MediaType.Video) {
             // setSharePreviewToFeed(draft.sendPreviewToFeed);
-            let media = {
+            let media: IPreStory = {
               coverUri: basePictureUrl + draft.thumbnailMediaUrl,
               error: "",
               mediaUri: basePictureUrl + draft.mediaUrl!,
               media: basePictureUrl + draft.mediaUrl!,
               cover: basePictureUrl + draft.thumbnailMediaUrl,
               mediaType: MediaType.Video,
+              tagPeaple: draft.userTags ?? [],
               mediaUploadId: draft.mediaUrl!,
               coverId: draft.thumbnailMediaUrl,
             };
@@ -675,6 +1012,10 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
           const preStory = res.value;
           setpreStoryId(preStory.preStoryId);
           setDraftId(Number(draftId));
+          const restoredCaption = preStory.caption ?? "";
+          setCaptionTextArea(restoredCaption);
+          setHashtagsWord(restoredCaption.match(/#(\w+|[\u0600-\u06FF]+)/g) ?? []);
+          setIsAiGenerated(preStory.mediaUploadOptions?.isAiGenerated ?? false);
           setQuickReply(preStory.automaticMediaReply ? true : false);
           setAutoReply(
             preStory.automaticMediaReply
@@ -721,16 +1062,19 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                   customRepliesSuccessfullyDirected: [],
                 },
           );
+          const scheduledTimeMs = preStory.upingTime * 1e3;
           setAutomaticPost(true);
-          setDateAndTime(preStory.upingTime * 1e3);
+          setDateAndTime(scheduledTimeMs);
+          setInitialPublishTime(scheduledTimeMs);
           console.log("mediaType", preStory.mediaType);
           if (preStory.mediaType == MediaType.Image) {
-            let media = {
+            let media: IPreStory = {
               cover: "",
               error: "",
               mediaUri: basePictureUrl + preStory.mediaUrl!,
               media: basePictureUrl + preStory.mediaUrl!,
               mediaType: MediaType.Image,
+              tagPeaple: preStory.userTags ?? [],
               mediaUploadId: preStory.mediaUrl!,
               coverId: "",
               coverUri: null,
@@ -740,13 +1084,14 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
             setShowMedias(media);
           } else if (preStory.mediaType == MediaType.Video) {
             // setSharePreviewToFeed(draft.sendPreviewToFeed);
-            let media = {
+            let media: IPreStory = {
               coverUri: basePictureUrl + preStory.thumbnailMediaUrl,
               error: "",
               mediaUri: basePictureUrl + preStory.mediaUrl!,
               media: basePictureUrl + preStory.mediaUrl!,
               cover: basePictureUrl + preStory.thumbnailMediaUrl,
               mediaType: MediaType.Video,
+              tagPeaple: preStory.userTags ?? [],
               mediaUploadId: preStory.mediaUrl!,
               coverId: preStory.thumbnailMediaUrl,
             };
@@ -890,6 +1235,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
       } else if (query.preStoryId !== undefined) {
         handleGetPreStory(query.preStoryId as string);
       }
+      getCaptionPrompt();
       GetNextBestTimes();
       getPublishLimitContent();
       setLoadedQueryKey(queryKey);
@@ -900,6 +1246,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
     query.draftId,
     query.preStoryId,
     loadedQueryKey,
+    getCaptionPrompt,
     GetNextBestTimes,
     handleGetDraftStory,
     handleGetPreStory,
@@ -933,6 +1280,40 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
   const handlePermissionShowQuickReply = useMemo(() => {
     return autoReply.promptId === null && autoReply.masterFlowId === null && autoReply.response === null;
   }, [QuickReply, autoReply.promptId, autoReply.masterFlowId, autoReply.response]);
+
+  const isPublishTimeChanged = useMemo(
+    () => initialPublishTime !== null && Math.floor(dateAndTime / 1e3) !== Math.floor(initialPublishTime / 1e3),
+    [dateAndTime, initialPublishTime],
+  );
+
+  const handleUpdatePreStoryPublishTime = useCallback(async () => {
+    if (preStoryId <= 0 || updatingPublishTime || !isPublishTimeChanged) return;
+    setUpdatingPublishTime(true);
+    try {
+      const publishTimeUnix = Math.floor(dateAndTime / 1e3);
+      const res = await clientFetchApi<boolean, boolean>("/api/story/UpdatePreStoryPublishTime", {
+        methodType: MethodType.post,
+        session: session,
+        data: undefined,
+        queries: [
+          { key: "preStoryId", value: preStoryId.toString() },
+          { key: "publishTime", value: publishTimeUnix.toString() },
+        ],
+        onUploadProgress: undefined,
+      });
+      if (res.succeeded) {
+        setInitialPublishTime(dateAndTime);
+        internalNotify(InternalResponseType.Ok, NotifType.Success);
+        closeCreateStory();
+      } else {
+        notify(res.info.responseType, NotifType.Warning);
+      }
+    } catch {
+      notify(ResponseType.Unexpected, NotifType.Error);
+    } finally {
+      setUpdatingPublishTime(false);
+    }
+  }, [preStoryId, updatingPublishTime, isPublishTimeChanged, dateAndTime, session, closeCreateStory]);
 
   if (session?.user.currentIndex === -1) router.push("/user");
   if (session && !packageStatus(session)) router.push("/upgrade");
@@ -971,7 +1352,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         </Head>
         {/* head for SEO */}
-        <main className="fullScreenPupup_bg">
+        <main className="fullScreenPupup_bg" onClick={handleMainContentClick}>
           <div className="fullScreenPupup_header">
             <div className={styles.titlecontainer} title={`ℹ️ Story no. ${tempId}`}>
               {t(LanguageKey.CreateNewStrory)}
@@ -1143,13 +1524,20 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                       </div>
                     )}
                     {showMedias && (
-                      <>
+                      <div ref={mediaPreviewRef} className={`${styles.mediaPreviewWrapper} translate`}>
                         {showMedias.mediaType == MediaType.Image ||
                         showMedias.coverUri ||
                         showMedias.cover.length != 0 ? (
                           <img
                             className={styles.pictureMaskIcon}
                             alt="added media"
+                            onLoad={(e) => {
+                              const nw = e.currentTarget.naturalWidth;
+                              const nh = e.currentTarget.naturalHeight;
+                              if (nw > 0 && nh > 0 && (!showMedias.width || !showMedias.height)) {
+                                setShowMedias((prev) => (prev ? { ...prev, width: nw, height: nh } : prev));
+                              }
+                            }}
                             src={
                               showMedias.mediaType == MediaType.Image
                                 ? (showMedias.mediaUri ?? showMedias.media)
@@ -1157,9 +1545,35 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                             }
                           />
                         ) : (
-                          <video className={styles.pictureMaskIcon} src={showMedias.media} />
+                          <video
+                            className={styles.pictureMaskIcon}
+                            onLoadedMetadata={(e) => {
+                              const vw = e.currentTarget.videoWidth;
+                              const vh = e.currentTarget.videoHeight;
+                              if (vw > 0 && vh > 0 && (!showMedias.width || !showMedias.height)) {
+                                setShowMedias((prev) => (prev ? { ...prev, width: vw, height: vh } : prev));
+                              }
+                            }}
+                            src={showMedias.media}
+                          />
                         )}
                         <div className={styles.filter} />
+                        {(showMedias.tagPeaple || []).map((v, i) => (
+                          <div key={`${i}_${v.username}`}>
+                            <DragComponent
+                              key={`${i}_${v.username}_${Math.round(mediaBounds.minX)}_${Math.round(mediaBounds.maxX)}_${Math.round(mediaBounds.minY)}_${Math.round(mediaBounds.maxY)}`}
+                              handleStopDrag={handleStopDrag}
+                              handleDeleteTag={handleDeleteTag}
+                              username={v.username}
+                              x={mediaBounds.minX + v.x * (mediaBounds.maxX - mediaBounds.minX)}
+                              y={mediaBounds.minY + v.y * (mediaBounds.maxY - mediaBounds.minY)}
+                              minX={mediaBounds.minX}
+                              maxX={mediaBounds.maxX}
+                              minY={mediaBounds.minY}
+                              maxY={mediaBounds.maxY}
+                            />
+                          </div>
+                        ))}
                         {loadingUpload && (
                           <div
                             style={{
@@ -1213,7 +1627,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                             </div>
                           </div>
                         )}
-                      </>
+                      </div>
                     )}
                     {automaticPost && (
                       <div className={styles.postdetail}>
@@ -1238,6 +1652,10 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                           onClick={() => {
                             if (preStoryId > 0) return;
                             setShowMedias(null);
+                            setSearchTagPeaple("");
+                            setSelectedTagPeaple(null);
+                            setTagPeaple([]);
+                            setShowAddTagPeapleBox({ active: false, loading: false, noresult: false });
                           }}
                           className={styles.postoption}>
                           <img className={styles.postoptionicon} alt="Delete media button" src="/delete.svg" />
@@ -1260,8 +1678,100 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                       </div>
                     </div>
                   </div>
+                  <div className={styles.Section}>
+                    <div className={`headerandinput ${!showMedias ? "fadeDiv" : ""}`}>
+                      <div className="headerparent" style={{ height: "40px", padding: "3px" }}>
+                        <InputBox
+                          name="search-people"
+                          className={"serachMenuBar"}
+                          placeHolder={t(LanguageKey.searchPeople)}
+                          handleInputChange={handleSearchPeopleInputChange}
+                          value={searchTagPeaple}
+                          fadeTextArea={preStoryId > 0}
+                        />
+                        {searchTagPeaple.length > 0 && showAddTagPeapleBox.active && (
+                          <div className={styles.resultSearchmention}>
+                            {showAddTagPeapleBox.loading && <RingLoader />}
+                            {showAddTagPeapleBox.noresult && <h1 className="title2"> {t(LanguageKey.noresult)}</h1>}
+                            {!showAddTagPeapleBox.noresult &&
+                              tagPeaple?.map((v) => (
+                                <div
+                                  onClick={(e) => handleSelectTag(e, v)}
+                                  key={v.username}
+                                  className={styles.searchContent}>
+                                  <img
+                                    className={styles.userProfile}
+                                    alt={`${v.username}'s profile picture`}
+                                    src={basePictureUrl + v.profileUrl}
+                                  />
+                                  <div className={styles.username}>{v.username}</div>
+                                </div>
+                              ))}
+                          </div>
+                        )}
+                        <div
+                          style={{ height: "40px", maxWidth: "max-content", padding: "0 20px" }}
+                          onClick={handleTagPeaple}
+                          className={
+                            showMedias && selectedTagPeaple && preStoryId <= 0 ? "cancelButton" : "disableButton"
+                          }>
+                          {t(LanguageKey.add)}
+                        </div>
+                      </div>
+                      <div className="explain">{t(LanguageKey.Addpeopleexplain)}</div>
+                    </div>
+                  </div>
                 </div>
                 <div className={styles.container}>
+                  <div className="headerandinput" style={{ minHeight: "220px" }}>
+                    <div className="headerparent">
+                      <div className="title" role="heading" aria-level={2}>
+                        {t(LanguageKey.caption)}
+                      </div>
+                      <div className={styles.titleCard}>
+                        <div className="counter" role="status" aria-label="Caption character count">
+                          <div className={styles.icon}>
+                            {" "}
+                            <img className={styles.hashtagicon} alt="Character Count" src={"/T.svg"} />
+                          </div>
+                          (<strong>{captionTextArea.length}</strong> /<strong>2200</strong>)
+                        </div>
+                        <div className="counter" role="status" aria-label="Hashtag count">
+                          <img
+                            className={styles.icon}
+                            alt="Hashtag indicator"
+                            src="/icon-hashtag.svg"
+                            width="16"
+                            height="16"
+                          />
+                          (<strong>{hashtagsWord.length}</strong> /<strong>30</strong>)
+                        </div>
+                        <AIWithPrompt aiLoading={aiLoading} handleAIPromptSubmit={handleAIPromptSubmit} tags={tags} />
+                      </div>
+                    </div>
+
+                    <TextArea
+                      className="TextArea"
+                      placeHolder={""}
+                      fadeTextArea={preStoryId > 0 || aiLoading}
+                      handleInputChange={(e) => {
+                        if (preStoryId > 0) return;
+                        handleChangeCaptionTextarea(e);
+                      }}
+                      handleKeyDown={(e) => {
+                        if (preStoryId > 0) return;
+                        handleKeyDownCaptionTextarea(e);
+                      }}
+                      value={captionTextArea}
+                      maxLength={2200}
+                      name="caption-textarea"
+                      title="Enter your story caption"
+                      role="textbox"
+                      aria-label="Story caption input area"
+                      aria-multiline="true"
+                      aria-describedby="caption-counter"
+                    />
+                  </div>
                   <div className={styles.Section}>
                     <div className="title">{t(LanguageKey.AdvanceSettings)}</div>
                     <div className="headerandinput">
@@ -1300,6 +1810,26 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                         disabled={!handleActiveAutoComment}>
                         {t(LanguageKey.biolinkStatisticsfeatures)}
                       </button>
+                    <div className="headerandinput" style={{ paddingTop: "12px" }}>
+                      <div className="headerparent" role="group" aria-label={t(LanguageKey.aiGeneratedLabel)}>
+                        <div className="title2" role="heading" aria-level={3}>
+                          {t(LanguageKey.aiGeneratedLabel)}
+                        </div>
+                        <ToggleCheckBoxButton
+                          name="ai-generated-media"
+                          handleToggle={() => {
+                            if (preStoryId > 0) return;
+                            setIsAiGenerated((prev) => !prev);
+                          }}
+                          checked={isAiGenerated}
+                          title={t(LanguageKey.aiGeneratedLabel)}
+                          role="switch"
+                          aria-checked={isAiGenerated}
+                          aria-label={t(LanguageKey.aiGeneratedLabel)}
+                        />
+                      </div>
+                      <div className="explain">{t(LanguageKey.aiGeneratedLabelexplain)}</div>
+                    </div>
                     </div>
                   </div>
                   <div className={styles.Section}>
@@ -1363,88 +1893,95 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                           }).format("A")}
                         </div>
                       </div>
-                      {preStoryId <= 0 && (
-                        <div
-                          onClick={() => setShowSetDateAndTime(true)}
-                          className="saveButton"
-                          role="button"
-                          aria-label="Open date and time picker"
-                          title="Select date and time"
-                          style={{
-                            position: "relative",
-                            height: "40px",
-                            width: "40px",
-                            maxWidth: "40px",
-                            minWidth: "40px",
-                            maxHeight: "40px",
-                            minHeight: "40px",
-                            borderRadius: "var(--br10)",
-                            padding: "var(--padding-10)",
-                          }}>
-                          <img
-                            className={styles.Calendaricon}
-                            alt="Calendar icon for date/time selection"
-                            src="/selectDate-item.svg"
-                            width="15"
-                            height="15"
-                          />
-                        </div>
-                      )}
+                      <div
+                        onClick={() => setShowSetDateAndTime(true)}
+                        className="saveButton"
+                        role="button"
+                        aria-label="Open date and time picker"
+                        title="Select date and time"
+                        style={{
+                          position: "relative",
+                          height: "40px",
+                          width: "40px",
+                          maxWidth: "40px",
+                          minWidth: "40px",
+                          maxHeight: "40px",
+                          minHeight: "40px",
+                          borderRadius: "var(--br10)",
+                          padding: "var(--padding-10)",
+                        }}>
+                        <img
+                          className={styles.Calendaricon}
+                          alt="Calendar icon for date/time selection"
+                          src="/selectDate-item.svg"
+                          width="15"
+                          height="15"
+                        />
+                      </div>
                     </div>
                   </div>
-                  {preStoryId <= 0 && (
-                    <div className={styles.Section}>
-                      {recommendedTime.length > 0 && (
-                        <div
-                          className={`${styles.setting} ${!automaticPost && "fadeDiv"}`}
-                          role="region"
-                          aria-label="Recommended posting times">
-                          <div className="headerandinput">
-                            <div className="title" role="heading" aria-level={3}>
-                              {t(LanguageKey.RecommendedDateTime)}
-                            </div>
-                            <div className="explain" role="note">
-                              {t(LanguageKey.RecommendedDateTimeexplain)}
-                            </div>
+                  <div className={styles.Section}>
+                    {recommendedTime.length > 0 && (
+                      <div
+                        className={`${styles.setting} ${!automaticPost && "fadeDiv"}`}
+                        role="region"
+                        aria-label="Recommended posting times">
+                        <div className="headerandinput">
+                          <div className="title" role="heading" aria-level={3}>
+                            {t(LanguageKey.RecommendedDateTime)}
                           </div>
-                          <div
-                            className={`${styles.timeButtonsparent} translate`}
-                            role="group"
-                            aria-label="Recommended time slots">
-                            {recommendedTime.slice(0, 4).map(
-                              (time, index) =>
-                                time && (
-                                  <div
-                                    key={`time-${index}`}
-                                    onClick={() => {
-                                      setRecTimeSelect(index);
-                                      setDateAndTime(time * 1000);
-                                    }}
-                                    className={styles.timeButtons}
-                                    role="button"
-                                    aria-pressed={recTimeSelect === index}
-                                    title={`Select recommended time slot ${index + 1}`}>
-                                    <div className={recTimeSelect === index ? styles.selectedTime : styles.time}>
-                                      {[
-                                        new DateObject({
-                                          date: time * 1000,
-                                          calendar: initialzedTime().calendar,
-                                          locale: initialzedTime().locale,
-                                        }).format("YYYY/MM/DD"),
-                                        new DateObject({
-                                          date: time * 1000,
-                                          calendar: initialzedTime().calendar,
-                                          locale: initialzedTime().locale,
-                                        }).format("hh:mm A"),
-                                      ].join(" | ")}
-                                    </div>
-                                  </div>
-                                ),
-                            )}
+                          <div className="explain" role="note">
+                            {t(LanguageKey.RecommendedDateTimeexplain)}
                           </div>
                         </div>
-                      )}
-                    </div>
+                        <div
+                          className={`${styles.timeButtonsparent} translate`}
+                          role="group"
+                          aria-label="Recommended time slots">
+                          {recommendedTime.slice(0, 4).map(
+                            (time, index) =>
+                              time && (
+                                <div
+                                  key={`time-${index}`}
+                                  onClick={() => {
+                                    setRecTimeSelect(index);
+                                    setDateAndTime(time * 1000);
+                                  }}
+                                  className={styles.timeButtons}
+                                  role="button"
+                                  aria-pressed={recTimeSelect === index}
+                                  title={`Select recommended time slot ${index + 1}`}>
+                                  <div className={recTimeSelect === index ? styles.selectedTime : styles.time}>
+                                    {[
+                                      new DateObject({
+                                        date: time * 1000,
+                                        calendar: initialzedTime().calendar,
+                                        locale: initialzedTime().locale,
+                                      }).format("YYYY/MM/DD"),
+                                      new DateObject({
+                                        date: time * 1000,
+                                        calendar: initialzedTime().calendar,
+                                        locale: initialzedTime().locale,
+                                      }).format("hh:mm A"),
+                                    ].join(" | ")}
+                                  </div>
+                                </div>
+                              ),
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  {preStoryId > 0 && (
+                    <button
+                      type="button"
+                      style={{ marginBottom: "30px" }}
+                      className={isPublishTimeChanged && !updatingPublishTime ? "saveButton" : "disableButton"}
+                      disabled={!isPublishTimeChanged || updatingPublishTime}
+                      onClick={handleUpdatePreStoryPublishTime}
+                      aria-label={t(LanguageKey.save)}>
+                      {updatingPublishTime ? <RingLoader color="white" width={20} height={20} /> : t(LanguageKey.save)}
+                    </button>
                   )}
                   {preStoryId === 0 && (
                     <>

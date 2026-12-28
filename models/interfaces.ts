@@ -27,7 +27,6 @@ import {
   FollowerLotteryType,
   GauranteeLength,
   GauranteeStatus,
-  GraduationStrategy,
   ITicketMediaType,
   InputType,
   CharacterType,
@@ -43,6 +42,7 @@ import {
   MediaProductType,
   MediaType,
   MessageLanguage,
+  TrialGraduationStrategy,
   OrderProcedure,
   OrderProcedureStatus,
   OrderStep,
@@ -2477,7 +2477,7 @@ export interface IDraftInfo {
   mediaType: MediaType;
   mediaUrl: string | null;
   shareToFeed: boolean;
-  trialParams?: ITrialParams | null;
+  mediaUploadOptions?: IMediaUploadOptions | null;
   statusCreatedTime: number;
   thumbnailMediaUrl: string;
   userTags: IMediaTag[];
@@ -2494,7 +2494,7 @@ export interface IPrePostInfo {
   automaticMediaReply: IAutomaticReply | null;
   commentEnabled: boolean;
   shareToFeed: boolean;
-  trialParams?: ITrialParams | null;
+  mediaUploadOptions?: IMediaUploadOptions | null;
   uiParameters: string;
   statusMessage: string | null;
   statusCreatedTime: number;
@@ -2560,6 +2560,7 @@ export interface IPostImageInfo {
   locationId: string;
   isProduct: boolean;
   commentEnabled: boolean;
+  mediaUploadOptions: IMediaUploadOptions | null;
   uiParameters: string;
 }
 
@@ -2570,8 +2571,10 @@ export interface IUiParameter {
   duration: number;
 }
 
-export interface ITrialParams {
-  graduationStrategy: GraduationStrategy | null;
+export interface IMediaUploadOptions {
+  trialGraduationStrategy: TrialGraduationStrategy | null;
+  pollAttachments?: string[] | null;
+  isAiGenerated: boolean;
 }
 
 export interface IPostVideoInfo {
@@ -2593,7 +2596,7 @@ export interface IPostVideoInfo {
   isProduct: boolean;
   commentEnabled: boolean;
   shareToFeed: boolean;
-  trialParams: ITrialParams | null;
+  mediaUploadOptions: IMediaUploadOptions | null;
   uiParameters: string;
 }
 
@@ -2622,6 +2625,7 @@ export interface IPostAlbumInfo {
   locationId: string;
   isProduct: boolean;
   commentEnabled: boolean;
+  mediaUploadOptions: IMediaUploadOptions | null;
   uiParameters: string;
 }
 
@@ -3164,11 +3168,13 @@ export interface IScheduledStoryServer {
 export interface IStoryImageInfo {
   draftId: number;
   preStoryId: number;
+  caption: string;
   uploadImage: {
     uploadImageUrl: string | null;
     imageUri: string | null;
-    userTags: [];
+    userTags: IMediaTag[];
   };
+  mediaUploadOptions: IMediaUploadOptions | null;
   uiParameters: null;
   automaticMediaReply: IMediaUpdateAutoReply | null;
 }
@@ -3176,11 +3182,13 @@ export interface IStoryImageInfo {
 export interface IStoryVideoInfo {
   draftId: number;
   preStoryId: number;
+  caption: string;
   uploadVideo: {
     uploadVideoUrl: string | null;
     videoUri: string | null;
-    userTags: [];
+    userTags: IMediaTag[];
   };
+  mediaUploadOptions: IMediaUploadOptions | null;
   uiParameters: null;
   uploadCover: {
     uploadImageUrl: string | null;
@@ -3196,6 +3204,9 @@ export interface IPreStory {
   coverUri: string | null;
   mediaType: MediaType;
   error: string;
+  tagPeaple: IMediaTag[];
+  width?: number;
+  height?: number;
   mediaUploadId: string;
   coverId: string;
 }
@@ -3212,6 +3223,9 @@ export interface IStoryDraft {
 
 export interface IStoryDraftInfo {
   automaticReplyInfo: IMediaUpdateAutoReply | null;
+  caption?: string | null;
+  userTags?: IMediaTag[] | null;
+  mediaUploadOptions?: IMediaUploadOptions | null;
   createdTime: number;
   draftId: number;
   errorMessage: string | null;
@@ -3226,6 +3240,9 @@ export interface IStoryDraftInfo {
 
 export interface IPreStoryInfo {
   automaticMediaReply: IMediaUpdateAutoReply | null;
+  caption?: string | null;
+  userTags?: IMediaTag[] | null;
+  mediaUploadOptions?: IMediaUploadOptions | null;
   mediaUrl: string;
   status: number;
   mediaType: MediaType;
@@ -3237,6 +3254,7 @@ export interface IPreStoryInfo {
 
 export interface IStoryContent {
   code: string;
+  caption?: string | null;
   autoReplyCommentInfo: IAutomaticReply | null;
   createdTime: number;
   expireTime: number;

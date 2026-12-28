@@ -68,7 +68,13 @@ import {
   IShowMedia,
   IUiParameter,
 } from "brancy/models/interfaces";
-import { AutoReplyPayLoadType, GraduationStrategy, MediaProductType, MediaType, PostType } from "brancy/models/enums";
+import {
+  AutoReplyPayLoadType,
+  MediaProductType,
+  MediaType,
+  PostType,
+  TrialGraduationStrategy,
+} from "brancy/models/enums";
 import Tooltip from "brancy/components/design/tooltip/tooltip";
 
 enum SearchType {
@@ -268,7 +274,8 @@ type FormState = {
   hashtagsWord: string[];
   addToProduct: boolean;
   sharePreviewToFeed: boolean;
-  graduationStrategy: GraduationStrategy;
+  trialGraduationStrategy: TrialGraduationStrategy;
+  isAiGenerated: boolean;
   turnOffComment: boolean;
   automaticPost: boolean;
   dateAndTime: number;
@@ -285,7 +292,8 @@ type FormAction =
   | { type: "SET_HASHTAGS_WORD"; payload: string[] }
   | { type: "TOGGLE_ADD_TO_PRODUCT"; payload?: boolean }
   | { type: "TOGGLE_SHARE_PREVIEW"; payload?: boolean }
-  | { type: "SET_GRADUATION_STRATEGY"; payload: GraduationStrategy }
+  | { type: "SET_TRIAL_GRADUATION_STRATEGY"; payload: TrialGraduationStrategy }
+  | { type: "TOGGLE_IS_AI_GENERATED"; payload?: boolean }
   | { type: "TOGGLE_TURN_OFF_COMMENT"; payload?: boolean }
   | { type: "SET_TURN_OFF_COMMENT"; payload: boolean }
   | { type: "TOGGLE_AUTOMATIC_POST"; payload?: boolean }
@@ -311,10 +319,15 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
         ...state,
         sharePreviewToFeed: action.payload ?? !state.sharePreviewToFeed,
       };
-    case "SET_GRADUATION_STRATEGY":
+    case "SET_TRIAL_GRADUATION_STRATEGY":
       return {
         ...state,
-        graduationStrategy: action.payload,
+        trialGraduationStrategy: action.payload,
+      };
+    case "TOGGLE_IS_AI_GENERATED":
+      return {
+        ...state,
+        isAiGenerated: action.payload ?? !state.isAiGenerated,
       };
     case "TOGGLE_TURN_OFF_COMMENT":
       return {
@@ -353,7 +366,8 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
         hashtagsWord: [],
         addToProduct: false,
         sharePreviewToFeed: true,
-        graduationStrategy: GraduationStrategy.None,
+        trialGraduationStrategy: TrialGraduationStrategy.None,
+        isAiGenerated: false,
         turnOffComment: false,
         automaticPost: false,
         dateAndTime: Date.now() + 86400000,
@@ -415,7 +429,8 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
     hashtagsWord: [],
     addToProduct: false,
     sharePreviewToFeed: true,
-    graduationStrategy: GraduationStrategy.None,
+    trialGraduationStrategy: TrialGraduationStrategy.None,
+    isAiGenerated: false,
     turnOffComment: false,
     automaticPost: query.newschedulepost === "true",
     dateAndTime: Date.now() + 86400000,
@@ -449,7 +464,8 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
     hashtagsWord,
     addToProduct,
     sharePreviewToFeed,
-    graduationStrategy,
+    trialGraduationStrategy,
+    isAiGenerated,
     turnOffComment,
     automaticPost,
     dateAndTime,
@@ -524,6 +540,8 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
   const [locationLocked, setLocationLocked] = useState(false);
   const [peopleLocked, setPeopleLocked] = useState(false);
   const [prePostId, setPrePostId] = useState(-1);
+  const [initialPublishTime, setInitialPublishTime] = useState<number | null>(null);
+  const [updatingPublishTime, setUpdatingPublishTime] = useState(false);
 
   // AI Caption Generator states
   const [showAIInput, setShowAIInput] = useState(false);
@@ -888,6 +906,10 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
             commentEnabled: !turnOffComment,
             isProduct: addToProduct,
             locationId: "",
+            mediaUploadOptions: {
+              trialGraduationStrategy: null,
+              isAiGenerated,
+            },
             uiParameters: JSON.stringify(params),
           };
           console.log("dataImage", data);
@@ -945,7 +967,10 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
             isProduct: addToProduct,
             locationId: "",
             shareToFeed: sharePreviewToFeed,
-            trialParams: postType === PostType.Single ? { graduationStrategy } : null,
+            mediaUploadOptions: {
+              trialGraduationStrategy: postType === PostType.Single ? trialGraduationStrategy : null,
+              isAiGenerated,
+            },
             uiParameters: JSON.stringify(params),
           };
 
@@ -1016,6 +1041,10 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
           commentEnabled: !turnOffComment,
           isProduct: addToProduct,
           locationId: "",
+          mediaUploadOptions: {
+            trialGraduationStrategy: null,
+            isAiGenerated,
+          },
           uiParameters: JSON.stringify(params),
         };
         console.log("data55555555555555", data5);
@@ -1060,7 +1089,8 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
       automaticPost,
       sharePreviewToFeed,
       postType,
-      graduationStrategy,
+      trialGraduationStrategy,
+      isAiGenerated,
       session,
       closeCreatePost,
     ],
@@ -2249,8 +2279,12 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
           payload: draft.draftChildren.length > 0 ? PostType.Album : PostType.Single,
         });
         formDispatch({
-          type: "SET_GRADUATION_STRATEGY",
-          payload: draft.trialParams?.graduationStrategy ?? GraduationStrategy.None,
+          type: "SET_TRIAL_GRADUATION_STRATEGY",
+          payload: draft.mediaUploadOptions?.trialGraduationStrategy ?? TrialGraduationStrategy.None,
+        });
+        formDispatch({
+          type: "TOGGLE_IS_AI_GENERATED",
+          payload: draft.mediaUploadOptions?.isAiGenerated ?? false,
         });
         console.log("mediaType", draft.mediaType);
         const params: IUiParameter[] = JSON.parse(draft.uiParameters);
@@ -2378,13 +2412,19 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
           payload: prePost.prePostChildren.length > 0 ? PostType.Album : PostType.Single,
         });
         formDispatch({
-          type: "SET_GRADUATION_STRATEGY",
-          payload: prePost.trialParams?.graduationStrategy ?? GraduationStrategy.None,
+          type: "SET_TRIAL_GRADUATION_STRATEGY",
+          payload: prePost.mediaUploadOptions?.trialGraduationStrategy ?? TrialGraduationStrategy.None,
         });
         formDispatch({
-          type: "SET_DATE_TIME",
-          payload: prePost.upingTime * 1e3,
+          type: "TOGGLE_IS_AI_GENERATED",
+          payload: prePost.mediaUploadOptions?.isAiGenerated ?? false,
         });
+        const scheduledTimeMs = prePost.upingTime * 1e3;
+        formDispatch({
+          type: "SET_DATE_TIME",
+          payload: scheduledTimeMs,
+        });
+        setInitialPublishTime(scheduledTimeMs);
         formDispatch({ type: "TOGGLE_AUTOMATIC_POST", payload: true });
         console.log("mediaType", prePost.mediaType);
         const params: IUiParameter[] = JSON.parse(prePost.uiParameters);
@@ -2600,9 +2640,47 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
   }, [prePostId, automaticPost]);
 
   const handleOpenDateTimePicker = useCallback(() => {
-    if (prePostId > 0) return;
     uiDispatch({ type: "TOGGLE_SET_DATE_TIME", payload: true });
-  }, [prePostId]);
+  }, []);
+
+  const isPublishTimeChanged = useMemo(
+    () => initialPublishTime !== null && Math.floor(dateAndTime / 1e3) !== Math.floor(initialPublishTime / 1e3),
+    [dateAndTime, initialPublishTime],
+  );
+
+  const handleUpdatePrePostPublishTime = useCallback(async () => {
+    if (prePostId <= 0 || updatingPublishTime || !isPublishTimeChanged) return;
+    setUpdatingPublishTime(true);
+    try {
+      const publishTimeUnix = Math.floor(dateAndTime / 1e3);
+      const res = await clientFetchApi<boolean, boolean>("/api/post/UpdatePrePostPublishTime", {
+        methodType: MethodType.post,
+        session: session,
+        data: undefined,
+        queries: [
+          { key: "prePostId", value: prePostId.toString() },
+          { key: "publishTime", value: publishTimeUnix.toString() },
+        ],
+        onUploadProgress: undefined,
+      });
+      if (res.succeeded) {
+        setInitialPublishTime(dateAndTime);
+        internalNotify(InternalResponseType.Ok, NotifType.Success);
+        try {
+          if (typeof window !== "undefined") {
+            window.dispatchEvent(new CustomEvent("brancy:refreshPosts", { detail: { action: "postChanged" } }));
+          }
+        } catch {}
+        closeCreatePost();
+      } else {
+        notify(res.info.responseType, NotifType.Warning);
+      }
+    } catch {
+      notify(ResponseType.Unexpected, NotifType.Error);
+    } finally {
+      setUpdatingPublishTime(false);
+    }
+  }, [prePostId, updatingPublishTime, isPublishTimeChanged, dateAndTime, session, closeCreatePost]);
 
   const handlePublishPost = useCallback(() => {
     if (prePostId > 0) return;
@@ -3127,8 +3205,8 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                               payload: PostType.Album,
                             });
                             formDispatch({
-                              type: "SET_GRADUATION_STRATEGY",
-                              payload: GraduationStrategy.None,
+                              type: "SET_TRIAL_GRADUATION_STRATEGY",
+                              payload: TrialGraduationStrategy.None,
                             });
                             mediaDispatch({
                               type: "SET_SHOW_MEDIAS",
@@ -3633,17 +3711,17 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                           <button
                             type="button"
                             role="radio"
-                            aria-checked={graduationStrategy === GraduationStrategy.None}
+                            aria-checked={trialGraduationStrategy === TrialGraduationStrategy.None}
                             disabled={prePostId > 0}
                             onClick={() => {
                               if (prePostId > 0) return;
                               formDispatch({
-                                type: "SET_GRADUATION_STRATEGY",
-                                payload: GraduationStrategy.None,
+                                type: "SET_TRIAL_GRADUATION_STRATEGY",
+                                payload: TrialGraduationStrategy.None,
                               });
                             }}
                             className={
-                              graduationStrategy === GraduationStrategy.None
+                              trialGraduationStrategy === TrialGraduationStrategy.None
                                 ? styles.selectedTrialType
                                 : styles.trialType
                             }>
@@ -3652,17 +3730,17 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                           <button
                             type="button"
                             role="radio"
-                            aria-checked={graduationStrategy === GraduationStrategy.Manual}
+                            aria-checked={trialGraduationStrategy === TrialGraduationStrategy.Manual}
                             disabled={prePostId > 0}
                             onClick={() => {
                               if (prePostId > 0) return;
                               formDispatch({
-                                type: "SET_GRADUATION_STRATEGY",
-                                payload: GraduationStrategy.Manual,
+                                type: "SET_TRIAL_GRADUATION_STRATEGY",
+                                payload: TrialGraduationStrategy.Manual,
                               });
                             }}
                             className={
-                              graduationStrategy === GraduationStrategy.Manual
+                              trialGraduationStrategy === TrialGraduationStrategy.Manual
                                 ? styles.selectedTrialType
                                 : styles.trialType
                             }>
@@ -3671,17 +3749,17 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                           <button
                             type="button"
                             role="radio"
-                            aria-checked={graduationStrategy === GraduationStrategy.SSPerformance}
+                            aria-checked={trialGraduationStrategy === TrialGraduationStrategy.SSPerformance}
                             disabled={prePostId > 0}
                             onClick={() => {
                               if (prePostId > 0) return;
                               formDispatch({
-                                type: "SET_GRADUATION_STRATEGY",
-                                payload: GraduationStrategy.SSPerformance,
+                                type: "SET_TRIAL_GRADUATION_STRATEGY",
+                                payload: TrialGraduationStrategy.SSPerformance,
                               });
                             }}
                             className={
-                              graduationStrategy === GraduationStrategy.SSPerformance
+                              trialGraduationStrategy === TrialGraduationStrategy.SSPerformance
                                 ? styles.selectedTrialType
                                 : styles.trialType
                             }>
@@ -3692,6 +3770,27 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                       </div>
                     </>
                   )}
+                  {/* AI-Generated Media Label Section */}
+                  <div className="headerandinput" style={{ paddingBottom: "12px" }}>
+                    <div className="headerparent" role="group" aria-label={t(LanguageKey.aiGeneratedLabel)}>
+                      <div className="title2" role="heading" aria-level={3}>
+                        {t(LanguageKey.aiGeneratedLabel)}
+                      </div>
+                      <ToggleCheckBoxButton
+                        name="ai-generated-media"
+                        handleToggle={() => {
+                          if (prePostId > 0) return;
+                          formDispatch({ type: "TOGGLE_IS_AI_GENERATED" });
+                        }}
+                        checked={isAiGenerated}
+                        title={t(LanguageKey.aiGeneratedLabel)}
+                        role="switch"
+                        aria-checked={isAiGenerated}
+                        aria-label={t(LanguageKey.aiGeneratedLabel)}
+                      />
+                    </div>
+                    <div className="explain">{t(LanguageKey.aiGeneratedLabelexplain)}</div>
+                  </div>
                   {/* add to product Section */}
                   {session.user.isShopper && (
                     <div className="headerandinput" style={{ paddingBottom: "12px" }}>
@@ -3782,96 +3881,102 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                           locale: initialzedTime().locale,
                         }).format("A")}
                       </div>
-                      {prePostId <= 0 && (
-                        <div
-                          onClick={handleOpenDateTimePicker}
-                          className="saveButton"
-                          role="button"
-                          aria-label="Open date and time picker"
-                          title="Select date and time"
-                          style={{
-                            position: "relative",
-                            height: "40px",
-                            width: "40px",
-                            maxWidth: "40px",
-                            minWidth: "40px",
-                            maxHeight: "40px",
-                            minHeight: "40px",
-                            borderRadius: "10px",
-                            padding: "var(--padding-10)",
-                          }}>
-                          <img
-                            className={styles.Calendaricon}
-                            alt="Calendar icon for date/time selection"
-                            src="/selectDate-item.svg"
-                            width="15"
-                            height="15"
-                          />
-                        </div>
-                      )}
+                      <div
+                        onClick={handleOpenDateTimePicker}
+                        className="saveButton"
+                        role="button"
+                        aria-label="Open date and time picker"
+                        title="Select date and time"
+                        style={{
+                          position: "relative",
+                          height: "40px",
+                          width: "40px",
+                          maxWidth: "40px",
+                          minWidth: "40px",
+                          maxHeight: "40px",
+                          minHeight: "40px",
+                          borderRadius: "10px",
+                          padding: "var(--padding-10)",
+                        }}>
+                        <img
+                          className={styles.Calendaricon}
+                          alt="Calendar icon for date/time selection"
+                          src="/selectDate-item.svg"
+                          width="15"
+                          height="15"
+                        />
+                      </div>
                     </div>
                   </div>
-                  {prePostId <= 0 && (
-                    <div className={styles.Section}>
-                      {recommendedTime.length > 0 && (
-                        <div
-                          className={`${styles.setting} ${!automaticPost && "fadeDiv"}`}
-                          role="region"
-                          aria-label="Recommended posting times">
-                          <div className="headerandinput">
-                            <div className="title" role="heading" aria-level={3}>
-                              {t(LanguageKey.RecommendedDateTime)}
-                            </div>
-                            <div className="explain" role="note">
-                              {t(LanguageKey.RecommendedDateTimeexplain)}
-                            </div>
+                  <div className={styles.Section}>
+                    {recommendedTime.length > 0 && (
+                      <div
+                        className={`${styles.setting} ${!automaticPost && "fadeDiv"}`}
+                        role="region"
+                        aria-label="Recommended posting times">
+                        <div className="headerandinput">
+                          <div className="title" role="heading" aria-level={3}>
+                            {t(LanguageKey.RecommendedDateTime)}
                           </div>
-                          <div
-                            className="headerparent"
-                            style={{ flexWrap: "wrap" }}
-                            role="group"
-                            aria-label="Recommended time slots">
-                            {recommendedTime.slice(0, 4).map(
-                              (time, index) =>
-                                time && (
-                                  <div
-                                    key={`time-${index}`}
-                                    onClick={() => {
-                                      if (prePostId > 0) return;
-                                      formDispatch({
-                                        type: "SET_REC_TIME_SELECT",
-                                        payload: index,
-                                      });
-                                      formDispatch({
-                                        type: "SET_DATE_TIME",
-                                        payload: time * 1000,
-                                      });
-                                    }}
-                                    className={styles.timeButtons}
-                                    role="button"
-                                    aria-pressed={recTimeSelect === index}
-                                    title={`Select recommended time slot ${index + 1}`}>
-                                    <div className={recTimeSelect === index ? styles.selectedTime : styles.time}>
-                                      {[
-                                        new DateObject({
-                                          date: time * 1000,
-                                          calendar: initialzedTime().calendar,
-                                          locale: initialzedTime().locale,
-                                        }).format("YYYY/MM/DD"),
-                                        new DateObject({
-                                          date: time * 1000,
-                                          calendar: initialzedTime().calendar,
-                                          locale: initialzedTime().locale,
-                                        }).format("hh:mm A"),
-                                      ].join(" | ")}
-                                    </div>
-                                  </div>
-                                ),
-                            )}
+                          <div className="explain" role="note">
+                            {t(LanguageKey.RecommendedDateTimeexplain)}
                           </div>
                         </div>
-                      )}
-                    </div>
+                        <div
+                          className="headerparent"
+                          style={{ flexWrap: "wrap" }}
+                          role="group"
+                          aria-label="Recommended time slots">
+                          {recommendedTime.slice(0, 4).map(
+                            (time, index) =>
+                              time && (
+                                <div
+                                  key={`time-${index}`}
+                                  onClick={() => {
+                                    formDispatch({
+                                      type: "SET_REC_TIME_SELECT",
+                                      payload: index,
+                                    });
+                                    formDispatch({
+                                      type: "SET_DATE_TIME",
+                                      payload: time * 1000,
+                                    });
+                                  }}
+                                  className={styles.timeButtons}
+                                  role="button"
+                                  aria-pressed={recTimeSelect === index}
+                                  title={`Select recommended time slot ${index + 1}`}>
+                                  <div className={recTimeSelect === index ? styles.selectedTime : styles.time}>
+                                    {[
+                                      new DateObject({
+                                        date: time * 1000,
+                                        calendar: initialzedTime().calendar,
+                                        locale: initialzedTime().locale,
+                                      }).format("YYYY/MM/DD"),
+                                      new DateObject({
+                                        date: time * 1000,
+                                        calendar: initialzedTime().calendar,
+                                        locale: initialzedTime().locale,
+                                      }).format("hh:mm A"),
+                                    ].join(" | ")}
+                                  </div>
+                                </div>
+                              ),
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  {prePostId > 0 && (
+                    <button
+                      type="button"
+                      style={{ marginBottom: "30px" }}
+                      className={isPublishTimeChanged && !updatingPublishTime ? "saveButton" : "disableButton"}
+                      disabled={!isPublishTimeChanged || updatingPublishTime}
+                      onClick={handleUpdatePrePostPublishTime}
+                      aria-label={t(LanguageKey.save)}>
+                      {updatingPublishTime ? <RingLoader color="white" width={20} height={20} /> : t(LanguageKey.save)}
+                    </button>
                   )}
                   {prePostId <= 0 && (
                     <>

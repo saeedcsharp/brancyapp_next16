@@ -1495,6 +1495,8 @@ export default {
     trialReelexplain:
       "اختبر الريلز مع غير المتابعين أولاً. اختر بدون للنشر العادي، أو يدوي للمشاركة مع المتابعين بنفسك، أو تلقائي للمشاركة حسب الأداء.",
     trialNone: "بدون",
+    aiGeneratedLabel: "محتوى مُنشأ بالذكاء الاصطناعي",
+    aiGeneratedLabelexplain: "ضع علامة على هذا المحتوى كوسائط تم إنشاؤها أو تعديلها بالذكاء الاصطناعي",
     Videocopyrightbypass: "تجاوز حقوق الطبع والنشر للفيديو",
     SetScheduledPost: "جدولة المنشور",
     SetScheduledPostexplain: "سيتم نشر هذا المنشور في الوقت المحدد",

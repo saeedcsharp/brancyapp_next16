@@ -437,6 +437,12 @@
   text-transform: capitalize;
   align-items: center;
 }
+.mediaPreviewWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9/16;
+  direction: ltr;
+}
 .pictureMaskIcon {
   display: flex;
   border: 1px solid var(--content-box);

@@ -1592,6 +1592,8 @@ export default {
     trialReelexplain:
       "Teste dein Reel zuerst bei Nicht-Followern. Wähle Keine für ein normales Reel, Manuell zum selbst Teilen oder Automatisch je nach Leistung.",
     trialNone: "Keine",
+    aiGeneratedLabel: "KI-generierte Medien",
+    aiGeneratedLabelexplain: "Kennzeichne diese Medien als mit KI erstellt oder wesentlich bearbeitet",
     Videocopyrightbypass: "Video-Copyright-Umgehung",
     SetScheduledPost: "Beitrag Planen",
     SetScheduledPostexplain: "Dieser Beitrag wird zur angegebenen Zeit veröffentlicht",

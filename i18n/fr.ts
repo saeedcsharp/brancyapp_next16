@@ -1608,6 +1608,8 @@ export default {
     trialReelexplain:
       "Testez d'abord votre Reel auprès des non-abonnés. Choisissez Aucun pour publier normalement, Manuel pour partager vous-même, ou Automatique selon les performances.",
     trialNone: "Aucun",
+    aiGeneratedLabel: "Média généré par IA",
+    aiGeneratedLabelexplain: "Indiquez que ce média a été créé ou modifié de manière significative avec l'IA",
     Videocopyrightbypass: "Contournement des droits d'auteur vidéo",
     SetScheduledPost: "Programmer une Publication",
     SetScheduledPostexplain: "Cette publication sera publiée à l'heure spécifiée",

@@ -12,7 +12,7 @@ const recordsEn = {
   postPublishing: {
     title: "Posts, carousels, and Reels publishing",
     description:
-      "Create feed images, carousels, or Reels (including Trial Reels graduation strategy) with media, captions, locations, tags, collaborators, hashtags, drafts, and publishing feedback.",
+      "Create feed images, carousels, or Reels (including Trial Reels graduation strategy and AI-generated media label) with media, captions, locations, tags, collaborators, hashtags, drafts, and publishing feedback.",
   },
   postScheduling: {
     title: "Scheduled post publishing",
@@ -22,7 +22,7 @@ const recordsEn = {
   storyPublishing: {
     title: "Story publishing and scheduling",
     description:
-      "Create image or video Stories, add available media settings, save drafts, and publish immediately or on a planned time.",
+      "Create image or video Stories with user tags, captions, AI caption generation, and AI-generated media label, configure available media settings, save drafts, and publish immediately or on a planned time.",
   },
   mediaInsights: {
     title: "Post and Story insights",
@@ -578,9 +578,9 @@ export const featureKnowledgeFa = {
     },
     postPublishing: {
       title: "ساخت و انتشار پست",
-      description: "پست عکس، چندعکسی یا ویدیوی کوتاه (از جمله ریلز آزمایشی) بسازید و برایش متن، مکان، برچسب و همکار اضافه کنید.",
+      description: "پست عکس، چندعکسی یا ویدیوی کوتاه (از جمله ریلز آزمایشی و برچسب تولیدشده با هوش مصنوعی) بسازید و برایش متن، مکان، برچسب و همکار اضافه کنید.",
       descriptionDetail:
-        "پست عکس، چندعکسی یا ویدیوی کوتاه بسازید، برای ریلزهای تکی حالت انتشار آزمایشی (عادی، دستی یا خودکار) را انتخاب کنید، رسانه‌ها را مرتب کنید و پیش از انتشار نتیجه را بررسی کنید. می‌توانید متن، مکان، برچسب، هشتگ و همکار را اضافه کنید و در صورت آماده نبودن، محتوا را به‌عنوان پیش‌نویس نگه دارید.",
+        "پست عکس، چندعکسی یا ویدیوی کوتاه بسازید، برای ریلزهای تکی حالت انتشار آزمایشی (عادی، دستی یا خودکار) را انتخاب کنید، در صورت نیاز گزینه تولیدشده با هوش مصنوعی را فعال کنید، رسانه‌ها را مرتب کنید و پیش از انتشار نتیجه را بررسی کنید. می‌توانید متن، مکان، برچسب، هشتگ و همکار را اضافه کنید و در صورت آماده نبودن، محتوا را به‌عنوان پیش‌نویس نگه دارید.",
     },
     postScheduling: {
       title: "انتشار زمان‌بندی‌شده پست",
@@ -590,9 +590,9 @@ export const featureKnowledgeFa = {
     },
     storyPublishing: {
       title: "ساخت و زمان‌بندی استوری",
-      description: "استوری عکس یا ویدیو بسازید، ذخیره‌اش کنید و همان لحظه یا بعداً منتشرش کنید.",
+      description: "استوری عکس یا ویدیو همراه با تگ افراد، کپشن و برچسب تولیدشده با هوش مصنوعی بسازید، ذخیره‌اش کنید و همان لحظه یا بعداً منتشرش کنید.",
       descriptionDetail:
-        "استوری عکس یا ویدیو بسازید و تنظیمات رسانه را تا جایی که حساب و سامانه اجازه می‌دهد انجام دهید. می‌توانید آن را همان لحظه منتشر کنید، برای زمان دیگری زمان‌بندی کنید یا به‌صورت پیش‌نویس نگه دارید تا بعداً ادامه‌اش دهید.",
+        "استوری عکس یا ویدیو بسازید، روی رسانه افراد را تگ کنید، برای آن کپشن بنویسید یا با هوش مصنوعی تولید کنید، در صورت نیاز گزینه تولیدشده با هوش مصنوعی را فعال کنید و تنظیمات رسانه را تا جایی که حساب و سامانه اجازه می‌دهد انجام دهید. می‌توانید آن را همان لحظه منتشر کنید، برای زمان دیگری زمان‌بندی کنید یا به‌صورت پیش‌نویس نگه دارید تا بعداً ادامه‌اش دهید.",
     },
     mediaInsights: {
       title: "آمار پست و استوری",
