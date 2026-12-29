@@ -109,9 +109,11 @@ const LeftUserHamMenue = (props: {
   removeMask: () => void;
   handleShowSignOut: (e: MouseEvent) => void;
   handleShowUpgrade: (e: MouseEvent) => void;
-  handleShowSwitch: (e: MouseEvent) => void;
+  handleShowSwitch?: (e: MouseEvent) => void;
 }) => {
   const { data: session } = useSession();
+  const isInstagramer =
+    Array.isArray(session?.user?.instagramerIds) && session.user.instagramerIds.length > 0;
   const { t } = useTranslation();
   const router = useRouter();
   const newRoute = useMemo(() => router.asPath.split("?")[0].replaceAll("/", ""), [router.asPath]);
@@ -467,22 +469,24 @@ const LeftUserHamMenue = (props: {
                 </div>
               </div>
             </div>
-            <div onClick={props.handleShowSwitch} className={styles.menuchild} role="menuitem">
-              <svg
-                className={styles.icon}
-                fill="var(--color-gray)"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 18 17"
-                aria-hidden="true">
-                <path d="M3 3.8a1 1 0 0 1 0-1 1 1 0 0 1 1 0l.4.5V1.5a.7.7 0 0 1 1.4 0v1.8l.5-.5a1 1 0 0 1 1 0 1 1 0 0 1 0 1L5.6 5.4a1 1 0 0 1-1 0zm14 4.7a2 2 0 0 1-.6 1.6q-.7.6-1.6.6h-5q-.8 0-1.3-.4v.2l.6.4.7.8.3 1 .1.8v.8a2 2 0 0 1-.6 1.6q-.7.6-1.5.6H3q-1 0-1.7-.6a2 2 0 0 1-.6-1.6l.2-1.7.3-.9.7-.8.6-.4a3 3 0 0 1 1.7-4 3 3 0 0 1 3.4.7L8 5.9q.2-.5.6-.8l.7-.4a3 3 0 0 1 3-4.2 3 3 0 0 1 2.9 4.2l.7.4.6.8.3 1 .2.7zm-3-4.9a1.8 1.8 0 0 0-3-1.3 2 2 0 0 0 .1 2.7 2 2 0 0 0 2.3 0l.2-.1a2 2 0 0 0 .5-1.3m1.7 4.2-.4-1.3q0-.3-.3-.4l-.4-.2h-.2l-.3.2a3 3 0 0 1-3.8 0V6h-.1l-.2-.1-.5.2-.3.4L9 7l-.2 1.4.3.7.6.2h5.1q.4 0 .7-.2l.2-.7zM7.4 9.4a1.8 1.8 0 1 0-3 1.4 2 2 0 0 0 2.3 0h.1a2 2 0 0 0 .6-1.4m-3.8 2.4h-.4l-.4.1-.3.4-.2.6-.2 1.4.2.7.7.2h5q.5 0 .8-.2l.2-.7-.2-1.4-.2-.6-.3-.4-.4-.2h-.3l-.2.2a3 3 0 0 1-3.8 0m10.4-.1a1 1 0 0 0-1 0l-1.6 1.7a1 1 0 0 0 0 1 1 1 0 0 0 1 0l.5-.6v1.8a.7.7 0 0 0 1.3 0v-1.8l.5.5a1 1 0 0 0 1 0 1 1 0 0 0 0-1z" />
-              </svg>
-              <div className="headerandinput" style={{ gap: "3px" }}>
-                <div className="title2" style={{ fontSize: "14px" }}>
-                  {t(LanguageKey.switchaccount)}
-                </div>
-                <div className="explain"></div>
-              </div>{" "}
-            </div>
+            {isInstagramer && props.handleShowSwitch && (
+              <div onClick={props.handleShowSwitch} className={styles.menuchild} role="menuitem">
+                <svg
+                  className={styles.icon}
+                  fill="var(--color-gray)"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 18 17"
+                  aria-hidden="true">
+                  <path d="M3 3.8a1 1 0 0 1 0-1 1 1 0 0 1 1 0l.4.5V1.5a.7.7 0 0 1 1.4 0v1.8l.5-.5a1 1 0 0 1 1 0 1 1 0 0 1 0 1L5.6 5.4a1 1 0 0 1-1 0zm14 4.7a2 2 0 0 1-.6 1.6q-.7.6-1.6.6h-5q-.8 0-1.3-.4v.2l.6.4.7.8.3 1 .1.8v.8a2 2 0 0 1-.6 1.6q-.7.6-1.5.6H3q-1 0-1.7-.6a2 2 0 0 1-.6-1.6l.2-1.7.3-.9.7-.8.6-.4a3 3 0 0 1 1.7-4 3 3 0 0 1 3.4.7L8 5.9q.2-.5.6-.8l.7-.4a3 3 0 0 1 3-4.2 3 3 0 0 1 2.9 4.2l.7.4.6.8.3 1 .2.7zm-3-4.9a1.8 1.8 0 0 0-3-1.3 2 2 0 0 0 .1 2.7 2 2 0 0 0 2.3 0l.2-.1a2 2 0 0 0 .5-1.3m1.7 4.2-.4-1.3q0-.3-.3-.4l-.4-.2h-.2l-.3.2a3 3 0 0 1-3.8 0V6h-.1l-.2-.1-.5.2-.3.4L9 7l-.2 1.4.3.7.6.2h5.1q.4 0 .7-.2l.2-.7zM7.4 9.4a1.8 1.8 0 1 0-3 1.4 2 2 0 0 0 2.3 0h.1a2 2 0 0 0 .6-1.4m-3.8 2.4h-.4l-.4.1-.3.4-.2.6-.2 1.4.2.7.7.2h5q.5 0 .8-.2l.2-.7-.2-1.4-.2-.6-.3-.4-.4-.2h-.3l-.2.2a3 3 0 0 1-3.8 0m10.4-.1a1 1 0 0 0-1 0l-1.6 1.7a1 1 0 0 0 0 1 1 1 0 0 0 1 0l.5-.6v1.8a.7.7 0 0 0 1.3 0v-1.8l.5.5a1 1 0 0 0 1 0 1 1 0 0 0 0-1z" />
+                </svg>
+                <div className="headerandinput" style={{ gap: "3px" }}>
+                  <div className="title2" style={{ fontSize: "14px" }}>
+                    {t(LanguageKey.switchaccount)}
+                  </div>
+                  <div className="explain"></div>
+                </div>{" "}
+              </div>
+            )}
             <div className={styles.menuchild} onClick={props.handleShowSignOut} role="menuitem">
               <svg
                 className={styles.icon}

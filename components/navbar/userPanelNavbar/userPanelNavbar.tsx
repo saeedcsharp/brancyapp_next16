@@ -190,7 +190,7 @@ interface UserPanelNavbarProps {
   handleShowNotifBar: (e: MouseEvent) => void;
   handleShowProfile: (e: MouseEvent) => void;
   handleShowSignOut: (e: MouseEvent) => void;
-  handleShowSwitch: (e: MouseEvent) => void;
+  handleShowSwitch?: (e: MouseEvent) => void;
   showNotifBar: boolean;
   showProfile: boolean;
 }

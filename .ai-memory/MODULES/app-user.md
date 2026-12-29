@@ -22,7 +22,7 @@ Follows existing Next/React/TypeScript project conventions.
 
 ## Execution Flow
 
-Execution starts from imports, route rendering, or helper calls depending on the module.
+Execution starts from imports, route rendering, or helper calls depending on the module. `app/(user)/layout.tsx` reads `useSession()` and only exposes Switch Account (`handleShowSwitch` and `<SwitchAccount />`) to `UserPanelNavbar` and `LeftUserHamMenue` when `session?.user?.instagramerIds` is a non-empty array; non-Instagramer users do not see the Switch Account option.
 
 ## Data Flow
 

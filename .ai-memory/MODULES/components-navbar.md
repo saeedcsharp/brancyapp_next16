@@ -28,6 +28,8 @@ The Instagramer layout owns desktop popup visibility. Desktop uses a search butt
 
 Instagramer notification surfaces recognize `AIVideoSuccess` and `AIVideoFailed` as AI video-generation success and failure notifications, with dedicated localized titles, explanations, icons, and messages. Dynamic notification content uses i18next interpolation for sender, model version, and failure metadata; malformed payloads fall back to the localized unexpected-error message.
 
+In the user panel navbar (`userPanelNavbar.tsx`, `userPanelHeader.tsx`, `userProfile.tsx`), `handleShowSwitch` is optional and only passed/rendered when the signed-in user has at least one Instagramer account (`session?.user?.instagramerIds?.length > 0`).
+
 ## Data Flow
 
 Data enters through props, Next route params, session state, browser state, or backend API responses.

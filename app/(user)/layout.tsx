@@ -5,10 +5,14 @@ import UserPanelNavbar from "brancy/components/navbar/userPanelNavbar/userPanelN
 import UserSidebar from "brancy/components/sidebar/userSidebar/userSidebar";
 import SignOut from "brancy/components/signout/signOut";
 import SwitchAccount from "brancy/components/switchAccount/switchAccount";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { MouseEvent, useState } from "react";
 
 export default function UserGroupLayout({ children }: { children: React.ReactNode }) {
+  const { data: session } = useSession();
+  const isInstagramer =
+    Array.isArray(session?.user?.instagramerIds) && session.user.instagramerIds.length > 0;
   const router = useRouter();
   const newRoute = (router.asPath || "").split("?")[0].replaceAll("/", "");
   const [showLeftUserHamMenu, setShowLeftUserHamMenu] = useState(false);
@@ -39,6 +43,7 @@ export default function UserGroupLayout({ children }: { children: React.ReactNod
 
   const handleShowSwitch = (event: MouseEvent) => {
     event.stopPropagation();
+    if (!isInstagramer) return;
     setShowSwitch(true);
     setShowLeftUserHamMenu(false);
   };
@@ -66,7 +71,7 @@ export default function UserGroupLayout({ children }: { children: React.ReactNod
           handleShowNotifBar={handleShowNotifBar}
           handleShowProfile={handleShowProfile}
           handleShowSignOut={handleShowSignOut}
-          handleShowSwitch={handleShowSwitch}
+          handleShowSwitch={isInstagramer ? handleShowSwitch : undefined}
           showNotifBar={showNotifBar}
           showProfile={showProfile}
         />
@@ -77,11 +82,11 @@ export default function UserGroupLayout({ children }: { children: React.ReactNod
           removeMask={() => setShowLeftUserHamMenu(false)}
           handleShowSignOut={handleShowSignOut}
           handleShowUpgrade={handleShowUpgrade}
-          handleShowSwitch={handleShowSwitch}
+          handleShowSwitch={isInstagramer ? handleShowSwitch : undefined}
         />
       )}
       {showSignOut && <SignOut removeMask={removeMask} />}
-      {showSwitch && <SwitchAccount removeMask={removeMask} />}
+      {isInstagramer && showSwitch && <SwitchAccount removeMask={removeMask} />}
     </main>
   );
 }

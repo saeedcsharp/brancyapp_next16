@@ -24,6 +24,8 @@ components/hambergurMenu/.
 
 Execution starts from imports, route rendering, or helper calls depending on the module. The Instagramer hamburger menu exposes a standalone AI item targeting `/Ai/creator` and marks it active for both `/Ai/creator` and `/Ai/FlowandAgent`. It also marks the BioLink item active for the actual slash-free market routes `market`, `marketstatistics`, `marketmylink`, and `marketproperties`. It exposes Products, Orders, and Statistics; Store Properties is intentionally excluded while its route remains available.
 
+In `leftUserHamMenu.tsx`, `handleShowSwitch` is optional and the Switch Account menu item is rendered only when `handleShowSwitch` is provided and `session?.user?.instagramerIds` is non-empty.
+
 ## Data Flow
 
 Data enters through props, Next route params, session state, browser state, or backend API responses.

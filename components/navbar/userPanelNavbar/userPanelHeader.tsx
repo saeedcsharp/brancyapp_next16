@@ -16,7 +16,7 @@ interface UserPanelHeaderProps {
   handleShowProfile: (e: MouseEvent) => void;
   handleShowSignOut: (e: MouseEvent) => void;
   handleShowUpgrade: (e: MouseEvent) => void;
-  handleShowSwitch: (e: MouseEvent) => void;
+  handleShowSwitch?: (e: MouseEvent) => void;
   showNotifBar: boolean;
   showProfile: boolean;
 }
@@ -30,6 +30,8 @@ const UserPanelHeader: React.FC<UserPanelHeaderProps> = ({
   showProfile,
 }) => {
   const { data: session } = useSession();
+  const isInstagramer =
+    Array.isArray(session?.user?.instagramerIds) && session.user.instagramerIds.length > 0;
   const sessionRef = useRef(session);
   sessionRef.current = session;
   const [isFirstLoad, setIsFirstLoad] = useState(true);
@@ -151,7 +153,11 @@ const UserPanelHeader: React.FC<UserPanelHeaderProps> = ({
           />
         )}
         {showProfile && (
-          <UserProfile data="Profile" handleShowSignOut={handleShowSignOut} handleShowSwitch={handleShowSwitch} />
+          <UserProfile
+            data="Profile"
+            handleShowSignOut={handleShowSignOut}
+            handleShowSwitch={isInstagramer ? handleShowSwitch : undefined}
+          />
         )}
       </div>
     </>
