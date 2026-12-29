@@ -353,7 +353,7 @@ html[dir="rtl"] .captionfiled {
   border: 1px solid var(--content-box);
   border-radius: 0 var(--br15) var(--br15) var(--br15);
   width: 100%;
-  height: clamp(700px, 55vh, 700px);
+  height: clamp(420px, 50vh, 520px);
   flex-direction: column;
   transition: var(--transition3);
 }

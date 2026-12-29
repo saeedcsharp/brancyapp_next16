@@ -594,7 +594,7 @@ export default {
     user: "İstifadəçi",
     stop: "Dayandır",
     save: "Yadda saxla",
-    discard: "Sil",
+    discard: "İmtina et",
     all: "Hamısı",
     update: "Yenilə",
     like: "Bəyən",

@@ -47,7 +47,7 @@ function SaveDraft(props: { removeMask: () => void; saveDraft: () => void; cance
       </div>
       <div className="ButtonContainer">
         <button onClick={props.cancelDraft} className="stopButton">
-          {t(LanguageKey.delete)}
+          {t(LanguageKey.discard)}
         </button>
         <button onClick={saveAsDraft} className="saveButton">
           {t(LanguageKey.save)}

@@ -601,7 +601,7 @@ export default {
     user: "کاربر",
     stop: "توقف",
     save: "ذخیره",
-    discard: "حذف",
+    discard: "انصراف",
     all: "همه",
     update: "به‌روزرسانی",
     like: "لایک",

@@ -64,6 +64,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
   const inputCoverRef = useRef<HTMLInputElement | null>(null);
   const inputReplaceRef = useRef<HTMLInputElement | null>(null);
   const mediaPreviewRef = useRef<HTMLDivElement | null>(null);
+  const blobUrlRef = useRef<string | null>(null);
   const [renderSize, setRenderSize] = useState<{ width: number; height: number }>({ width: 390, height: 693 });
   const [searchTagPeaple, setSearchTagPeaple] = useState("");
   const [tagPeaple, setTagPeaple] = useState<IPageInfo[]>([]);
@@ -606,231 +607,351 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
       notify(ResponseType.Unexpected, NotifType.Error);
     }
   }, [session, preStoryId, closeCreateStory]);
-  const handleSelectAlbumMedia = useCallback(
-    async (e: ChangeEvent<HTMLInputElement>) => {
-      setLoadingUpload(true);
-      let file = await convertHeicToJpeg(e.target.files?.[0]!);
-      console.log("Selected file:", file);
-      if (file) {
-        const extension = file.name.split(".").pop()?.toLowerCase();
-        if (file.type.startsWith("image/") || file.type.length === 0) {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const selectedMedia1 = reader.result as string;
-            const img = new Image();
-            img.onload = async () => {
-              if (!checkSpecImage(img.width, img.height, file.size)) {
-                setLoadingUpload(false);
-                return;
-              }
-              setProgress(0);
-              const res = await UploadFile(session, file, (progress) => setProgress(progress));
-              setLoadingUpload(false);
-              if (!res.fileName) return;
-              setShowMedias({
-                mediaUri: null,
-                error: "",
-                mediaType: MediaType.Image,
-                media: selectedMedia1,
-                cover: "",
-                tagPeaple: [],
-                width: img.width,
-                height: img.height,
-                mediaUploadId: res.fileName,
-                coverId: "",
-                coverUri: null,
-              });
-            };
-            img.src = selectedMedia1;
-          };
-          reader.readAsDataURL(file);
-        } else if (
-          file.type === "video/mp4" ||
-          file.type === "video/quicktime" ||
-          extension === "mp4" ||
-          extension === "mov"
-        ) {
-          // Video files: use FileReader directly without compression
-          const reader = new FileReader();
-          reader.onload = () => {
-            const selectedMedia1 = reader.result as string;
-            const video = document.createElement("video");
-            video.onloadedmetadata = async () => {
-              const width = video.videoWidth;
-              const height = video.videoHeight;
-              if (!file) return;
-              if (!checkSpecVideo(width, height, video.duration, file.size)) return;
-              setLoadingUpload(true);
-              setProgress(0);
-              const res = await UploadFile(session, file!, (progress) => setProgress(progress));
-              setLoadingUpload(false);
-              setShowMedias({
-                mediaUri: null,
-                error: "",
-                mediaType: MediaType.Video,
-                media: selectedMedia1,
-                cover: "",
-                tagPeaple: [],
-                width,
-                height,
-                mediaUploadId: res ? res.fileName : "",
-                coverId: "",
-                coverUri: null,
-              });
-            };
-            video.src = selectedMedia1;
-          };
-          reader.readAsDataURL(file);
-        } else {
-          internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
-        }
+  const revokeTrackedBlobUrl = useCallback(() => {
+    if (blobUrlRef.current) {
+      URL.revokeObjectURL(blobUrlRef.current);
+      blobUrlRef.current = null;
+    }
+  }, []);
 
-        if (inputRef.current) {
-          inputRef.current.value = "";
+  useEffect(() => {
+    return () => {
+      revokeTrackedBlobUrl();
+    };
+  }, [revokeTrackedBlobUrl]);
+
+  const checkSpecImage = useCallback((width: number, height: number, size: number): boolean => {
+    if (size > 8192000) {
+      internalNotify(InternalResponseType.ExceedPermittedSizeOfImage, NotifType.Warning);
+      return false;
+    }
+    // const aspectRatio = width / height;
+    // if (!width || !height || aspectRatio < 0.8 || aspectRatio > 1.91) {
+    //   internalNotify(InternalResponseType.ExceedPermittedAspectRatioStory, NotifType.Warning);
+    //   return false;
+    // }
+    return true;
+  }, []);
+
+  const checkSpecVideo = useCallback((width: number, height: number, duration: number, size: number): boolean => {
+    const SINGLE_CONSTRAINTS = {
+      aspectRatioMin: 0.1,
+      aspectRatioMax: 10,
+      durationMin: 3,
+      durationMax: 60,
+      maxSizeBytes: 99 * 1024 * 1000, // 99MB
+    };
+    const checkAspectRatio = (w: number, h: number, min: number, max: number) => {
+      const ratio = w / h;
+      return ratio >= min && ratio <= max;
+    };
+    if (!width || !height || !duration || isNaN(duration)) {
+      internalNotify(InternalResponseType.InvalidMetaData, NotifType.Warning);
+      return false;
+    }
+    const checkDuration = (d: number, min: number, max: number) => {
+      return d >= min && d <= max;
+    };
+    const checkSize = (s: number, maxSize: number) => {
+      return s <= maxSize;
+    };
+    const constraints = SINGLE_CONSTRAINTS;
+    if (!checkAspectRatio(width, height, constraints.aspectRatioMin, constraints.aspectRatioMax)) {
+      internalNotify(InternalResponseType.ExceedPermittedAspectRatioStory, NotifType.Warning);
+      return false;
+    }
+    if (!checkDuration(duration, constraints.durationMin, constraints.durationMax)) {
+      internalNotify(
+        duration < constraints.durationMin
+          ? InternalResponseType.BelowMinimumDurationOfVideoStory
+          : InternalResponseType.ExceedPermittedDurationOfVideoStory,
+        NotifType.Warning,
+      );
+      return false;
+    }
+    if (!checkSize(size, constraints.maxSizeBytes)) {
+      internalNotify(InternalResponseType.ExceedPermittedSizeOfVideoStory, NotifType.Warning);
+      return false;
+    }
+    if (width > 1920) {
+      internalNotify(InternalResponseType.ExceedPermittedWidthOfVideo, NotifType.Warning);
+      return false;
+    }
+
+    return true;
+  }, []);
+
+  const isPermittedVideoFile = useCallback((file: File) => {
+    const extension = file.name.split(".").pop()?.toLowerCase();
+    return file.type === "video/mp4" || file.type === "video/quicktime" || extension === "mp4" || extension === "mov";
+  }, []);
+
+  const createVideoPreviewUrl = useCallback((file: File) => {
+    const extension = file.name.split(".").pop()?.toLowerCase();
+    if (file.type === "video/quicktime" || file.type === "" || extension === "mov") {
+      return URL.createObjectURL(new Blob([file], { type: "video/mp4" }));
+    }
+    return URL.createObjectURL(file);
+  }, []);
+
+  const withVideoPreviewFragment = useCallback((src?: string) => {
+    if (!src) return undefined;
+    return src.includes("#") ? src : `${src}#t=0.001`;
+  }, []);
+
+  const captureVideoPoster = useCallback((videoUrl: string, duration: number): Promise<string> => {
+    return new Promise((resolve) => {
+      const video = document.createElement("video");
+      video.preload = "auto";
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+
+      let settled = false;
+      const finish = (poster: string) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeoutId);
+        video.onloadeddata = null;
+        video.onseeked = null;
+        video.onerror = null;
+        video.removeAttribute("src");
+        video.load();
+        resolve(poster);
+      };
+
+      const drawFrame = () => {
+        try {
+          const vw = video.videoWidth;
+          const vh = video.videoHeight;
+          if (!vw || !vh) {
+            finish("");
+            return;
+          }
+          const maxDim = 720;
+          const scale = Math.min(1, maxDim / Math.max(vw, vh));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(vw * scale));
+          canvas.height = Math.max(1, Math.round(vh * scale));
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            finish("");
+            return;
+          }
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          finish(canvas.toDataURL("image/jpeg", 0.8));
+        } catch {
+          finish("");
         }
+      };
+
+      const timeoutId = window.setTimeout(() => finish(""), 3000);
+
+      video.onloadeddata = () => {
+        if (duration > 0.1 && video.currentTime === 0) {
+          video.onseeked = drawFrame;
+          try {
+            video.currentTime = Math.min(0.1, duration / 2);
+          } catch {
+            drawFrame();
+          }
+        } else {
+          drawFrame();
+        }
+      };
+      video.onerror = () => finish("");
+      video.src = videoUrl;
+      video.load();
+    });
+  }, []);
+
+  const processSelectedMedia = useCallback(
+    async (rawFile: File | undefined) => {
+      if (!rawFile) return;
+
+      // Check permitted videos BEFORE empty-MIME image fallback and without calling convertHeicToJpeg
+      if (isPermittedVideoFile(rawFile)) {
+        const videoPreviewUrl = createVideoPreviewUrl(rawFile);
+        const video = document.createElement("video");
+        video.preload = "metadata";
+        video.muted = true;
+        video.playsInline = true;
+
+        let settled = false;
+        const cleanupVideo = () => {
+          video.onloadedmetadata = null;
+          video.onerror = null;
+        };
+
+        video.onloadedmetadata = async () => {
+          if (settled) return;
+          settled = true;
+          cleanupVideo();
+          const width = video.videoWidth;
+          const height = video.videoHeight;
+          const duration = video.duration;
+          if (!checkSpecVideo(width, height, duration, rawFile.size)) {
+            URL.revokeObjectURL(videoPreviewUrl);
+            setProgress(0);
+            setLoadingUpload(false);
+            return;
+          }
+          setLoadingUpload(true);
+          setProgress(0);
+          let res: { showUrl: string; fileName: string } | null = null;
+          let videoPoster = "";
+          try {
+            const [uploadRes, poster] = await Promise.all([
+              UploadFile(session, rawFile, (progress) => setProgress(progress)),
+              captureVideoPoster(videoPreviewUrl, duration),
+            ]);
+            res = uploadRes;
+            videoPoster = poster;
+          } catch {
+            res = null;
+          } finally {
+            setLoadingUpload(false);
+          }
+          if (!res || !res.fileName) {
+            URL.revokeObjectURL(videoPreviewUrl);
+            setProgress(0);
+            return;
+          }
+          revokeTrackedBlobUrl();
+          blobUrlRef.current = videoPreviewUrl;
+          setShowMedias({
+            mediaUri: null,
+            error: "",
+            mediaType: MediaType.Video,
+            media: videoPreviewUrl,
+            videoPoster: videoPoster || undefined,
+            cover: "",
+            tagPeaple: [],
+            width,
+            height,
+            mediaUploadId: res.fileName,
+            coverId: "",
+            coverUri: null,
+          });
+        };
+
+        video.onerror = () => {
+          if (settled) return;
+          settled = true;
+          cleanupVideo();
+          URL.revokeObjectURL(videoPreviewUrl);
+          setProgress(0);
+          setLoadingUpload(false);
+          internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+        };
+
+        video.src = videoPreviewUrl;
+        video.load();
+        return;
       }
+
+      if (rawFile.type.startsWith("image/") || rawFile.type.length === 0) {
+        let file: File;
+        try {
+          file = await convertHeicToJpeg(rawFile);
+        } catch {
+          setProgress(0);
+          setLoadingUpload(false);
+          internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => {
+          setProgress(0);
+          setLoadingUpload(false);
+          internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+        };
+        reader.onload = () => {
+          const selectedMedia1 = reader.result as string;
+          const img = new Image();
+          img.onerror = () => {
+            setProgress(0);
+            setLoadingUpload(false);
+            internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
+          };
+          img.onload = async () => {
+            if (!checkSpecImage(img.width, img.height, file.size)) {
+              setProgress(0);
+              setLoadingUpload(false);
+              return;
+            }
+            setLoadingUpload(true);
+            setProgress(0);
+            let res: { showUrl: string; fileName: string } | null = null;
+            try {
+              res = await UploadFile(session, file, (progress) => setProgress(progress));
+            } catch {
+              res = null;
+            } finally {
+              setLoadingUpload(false);
+            }
+            if (!res || !res.fileName) {
+              setProgress(0);
+              return;
+            }
+            revokeTrackedBlobUrl();
+            setShowMedias({
+              mediaUri: null,
+              error: "",
+              mediaType: MediaType.Image,
+              media: selectedMedia1,
+              cover: "",
+              tagPeaple: [],
+              width: img.width,
+              height: img.height,
+              mediaUploadId: res.fileName,
+              coverId: "",
+              coverUri: null,
+            });
+          };
+          img.src = selectedMedia1;
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      setProgress(0);
+      setLoadingUpload(false);
+      internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
     },
-    [session],
+    [
+      session,
+      isPermittedVideoFile,
+      createVideoPreviewUrl,
+      checkSpecVideo,
+      checkSpecImage,
+      captureVideoPoster,
+      revokeTrackedBlobUrl,
+    ],
   );
 
-  // const handleSelectCover = async (e: ChangeEvent<HTMLInputElement>) => {
-  //   const file = e.target.files?.[0];
-  //   if (file && showMediaIndex === 0 && postType === PostType.Single) {
-  //     if (file.type !== "image/jpeg" && file.type !== "image/jpg") {
-  //       internalNotify(
-  //         InternalResponseType.NotPermittedMediaType,
-  //         NotifType.Warning
-  //       );
-  //       return;
-  //     }
-  //     if (file.size > 8192000) {
-  //       internalNotify(
-  //         InternalResponseType.ExceedPermittedSizeOfImage,
-  //         NotifType.Warning
-  //       );
-  //       return;
-  //     }
-  //     setLoadingUpload(true);
-  //     const coverImgId = await UploadFile(session, file);
-  //     setLoadingUpload(false);
-  //     console.log("coverrrrrrrrrrrrr", coverImgId);
-  //     if (!coverImgId) return;
-  //     // You can display a preview of the selected image if needed.
-  //     const reader = new FileReader();
-  //     reader.onload = () => {
-  //       var selectedMedia1 = reader.result as string;
-  //       setShowMedias((prev) => {
-  //         const updated = [...prev];
-  //         if (updated[0]) {
-  //           updated[0] = {
-  //             ...updated[0],
-  //             cover: selectedMedia1,
-  //             coverId: coverImgId,
-  //             coverUri: null,
-  //           };
-  //         }
-  //         return updated;
-  //       });
-  //     };
-  //     reader.readAsDataURL(file);
-  //     if (inputCoverRef.current) {
-  //       inputCoverRef.current.value = "";
-  //     }
-  //   }
-  // };
-  // const handleDeleteCover = () => {
-  //   if (showMedias.length > 0 && showMedias[0].coverId.length === 0) return;
-  //   setShowMedias((prev) => {
-  //     const updated = [...prev];
-  //     if (updated[0]) {
-  //       updated[0] = {
-  //         ...updated[0],
-  //         cover: "",
-  //         coverId: "",
-  //         coverUri: null,
-  //       };
-  //     }
-  //     return updated;
-  //   });
-  // };
+  const handleSelectAlbumMedia = useCallback(
+    async (e: ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (inputRef.current) {
+        inputRef.current.value = "";
+      }
+      await processSelectedMedia(file);
+    },
+    [processSelectedMedia],
+  );
+
   const handleReplaceMedia = useCallback(
     async (e: ChangeEvent<HTMLInputElement>) => {
       if (preStoryId > 0) return;
-      setLoadingUpload(true);
-      let file = await convertHeicToJpeg(e.target.files?.[0]!);
-      if (file) {
-        setLoadingUpload(true);
-        if (file.type.startsWith("image/") || file.type.length === 0) {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const selectedMedia1 = reader.result as string;
-            const img = new Image();
-            img.onload = async () => {
-              if (!checkSpecImage(img.width, img.height, file.size)) {
-                setLoadingUpload(false);
-                return;
-              }
-              setProgress(0);
-              const res = await UploadFile(session, file, (progress) => setProgress(progress));
-              setLoadingUpload(false);
-              if (!res.fileName) return;
-              setShowMedias({
-                error: "",
-                mediaType: MediaType.Image,
-                media: selectedMedia1,
-                cover: "",
-                tagPeaple: [],
-                width: img.width,
-                height: img.height,
-                mediaUploadId: res.fileName,
-                coverId: "",
-                mediaUri: null,
-                coverUri: null,
-              });
-            };
-            img.src = selectedMedia1;
-          };
-          reader.readAsDataURL(file);
-        } else if (file.type === "video/mp4") {
-          // Video files: use FileReader directly without compression
-          const reader = new FileReader();
-          reader.onload = () => {
-            const selectedMedia1 = reader.result as string;
-            const video = document.createElement("video");
-            video.onloadedmetadata = async () => {
-              const width = video.videoWidth;
-              const height = video.videoHeight;
-              if (!checkSpecVideo(width, height, video.duration, file!.size)) return;
-              setLoadingUpload(true);
-              setProgress(0);
-              const res = await UploadFile(session, file!, (progress) => setProgress(progress));
-              setLoadingUpload(false);
-              setShowMedias({
-                error: "",
-                mediaType: MediaType.Video,
-                media: selectedMedia1,
-                cover: "",
-                tagPeaple: [],
-                width,
-                height,
-                mediaUploadId: res ? res.fileName : "",
-                coverId: "",
-                mediaUri: null,
-                coverUri: null,
-              });
-            };
-            video.src = selectedMedia1;
-          };
-          reader.readAsDataURL(file);
-        } else {
-          internalNotify(InternalResponseType.NotPermittedMediaType, NotifType.Warning);
-        }
-      }
+      const file = e.target.files?.[0];
       if (inputReplaceRef.current) {
         inputReplaceRef.current.value = "";
       }
+      await processSelectedMedia(file);
     },
-    [session, preStoryId],
+    [preStoryId, processSelectedMedia],
   );
 
   const handleUploadImage = useCallback(() => {
@@ -1129,70 +1250,6 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
     }
   }, [session]);
 
-  function checkSpecImage(width: number, height: number, size: number) {
-    if (size > 8192000) {
-      internalNotify(InternalResponseType.ExceedPermittedSizeOfImage, NotifType.Warning);
-      return false;
-    }
-    // const aspectRatio = width / height;
-    // if (!width || !height || aspectRatio < 0.8 || aspectRatio > 1.91) {
-    //   internalNotify(InternalResponseType.ExceedPermittedAspectRatioStory, NotifType.Warning);
-    //   return false;
-    // }
-    return true;
-  }
-
-  const checkSpecVideo = useCallback((width: number, height: number, duration: number, size: number) => {
-    const SINGLE_CONSTRAINTS = {
-      aspectRatioMin: 0.1,
-      aspectRatioMax: 10,
-      durationMin: 3,
-      durationMax: 60,
-      maxSizeBytes: 99 * 1024 * 1000, // 25M
-    };
-    const checkAspectRatio = (width: number, height: number, min: number, max: number) => {
-      const ratio = width / height;
-      return ratio >= min && ratio <= max;
-    };
-    if (!width || !height || !duration || isNaN(duration)) {
-      internalNotify(InternalResponseType.InvalidMetaData, NotifType.Warning);
-      return;
-    }
-    const checkDuration = (duration: number, min: number, max: number) => {
-      return duration >= min && duration <= max;
-    };
-    const checkSize = (size: number, maxSize: number) => {
-      return size <= maxSize;
-    };
-    const constraints = SINGLE_CONSTRAINTS;
-    if (!checkAspectRatio(width, height, constraints.aspectRatioMin, constraints.aspectRatioMax)) {
-      internalNotify(InternalResponseType.ExceedPermittedAspectRatioStory, NotifType.Warning);
-
-      return false;
-    }
-    if (!checkDuration(duration, constraints.durationMin, constraints.durationMax)) {
-      internalNotify(
-        duration < constraints.durationMin
-          ? InternalResponseType.BelowMinimumDurationOfVideoStory
-          : InternalResponseType.ExceedPermittedDurationOfVideoStory,
-        NotifType.Warning,
-      );
-
-      return false;
-    }
-    if (!checkSize(size, constraints.maxSizeBytes)) {
-      internalNotify(InternalResponseType.ExceedPermittedSizeOfVideoStory, NotifType.Warning);
-
-      return false;
-    }
-    if (width > 1920) {
-      internalNotify(InternalResponseType.ExceedPermittedWidthOfVideo, NotifType.Warning);
-
-      return false;
-    }
-
-    return true;
-  }, []);
   function handleSaveAutoReply(sendAutoReply: IMediaUpdateAutoReply) {
     // setCreateAutoReply(sendAutoReply);
     console.log("handleSaveAutoReply called with:", sendAutoReply);
@@ -1420,16 +1477,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
 
                           const files = e.dataTransfer.files;
                           if (files && files.length > 0) {
-                            const file = files[0];
-                            // Check if file is image or video
-                            if (file.type.startsWith("image/") || file.type.startsWith("video/")) {
-                              // Create a synthetic event to pass to handleSelectAlbumMedia
-                              const syntheticEvent = {
-                                target: { files: [file] },
-                                currentTarget: { files: [file] },
-                              } as any;
-                              handleSelectAlbumMedia(syntheticEvent);
-                            }
+                            void processSelectedMedia(files[0]);
                           }
                         }}>
                         <input
@@ -1547,6 +1595,10 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                         ) : (
                           <video
                             className={styles.pictureMaskIcon}
+                            muted
+                            playsInline
+                            preload="metadata"
+                            poster={showMedias.videoPoster || undefined}
                             onLoadedMetadata={(e) => {
                               const vw = e.currentTarget.videoWidth;
                               const vh = e.currentTarget.videoHeight;
@@ -1554,7 +1606,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                                 setShowMedias((prev) => (prev ? { ...prev, width: vw, height: vh } : prev));
                               }
                             }}
-                            src={showMedias.media}
+                            src={withVideoPreviewFragment(showMedias.media)}
                           />
                         )}
                         <div className={styles.filter} />
@@ -1651,6 +1703,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                           title="ℹ️ Delete this media"
                           onClick={() => {
                             if (preStoryId > 0) return;
+                            revokeTrackedBlobUrl();
                             setShowMedias(null);
                             setSearchTagPeaple("");
                             setSelectedTagPeaple(null);

@@ -601,7 +601,7 @@ export default {
     user: "Kullanıcı",
     stop: "Durdur",
     save: "Kaydet",
-    discard: "İptal Et",
+    discard: "Vazgeç",
     all: "Hepsi",
     update: "Güncelle",
     like: "like",

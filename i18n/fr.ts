@@ -607,7 +607,7 @@ export default {
     user: "Utilisateur",
     stop: "Arrêter",
     save: "Enregistrer",
-    discard: "Ignorer",
+    discard: "Abandonner",
     all: "Tout",
     update: "Mise à jour",
     like: "like",

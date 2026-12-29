@@ -583,7 +583,7 @@ export default {
     user: "المستخدم",
     stop: "إيقاف",
     save: "حفظ",
-    discard: "تجاهل",
+    discard: "تراجع",
     all: "الكل",
     update: "تحديث",
     like: "لايك",

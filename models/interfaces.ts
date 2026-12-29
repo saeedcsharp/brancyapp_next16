@@ -3200,6 +3200,7 @@ export interface IStoryVideoInfo {
 export interface IPreStory {
   media: string;
   mediaUri: string | null;
+  videoPoster?: string;
   cover: string;
   coverUri: string | null;
   mediaType: MediaType;

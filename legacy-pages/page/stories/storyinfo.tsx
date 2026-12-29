@@ -810,8 +810,8 @@ const ShowStory = () => {
                       </div>
                     </div>
                   </div>
-                  <div className={styles.container}>
-                    {session.user.messagePermission && (
+                  {session.user.messagePermission && (
+                    <div className={styles.container}>
                       <div className={`headerandinput ${storyContent.expireTime * 1000 < Date.now() && "fadeDiv"}`}>
                         <div className="headerparent" role="group" aria-label="Product settings">
                           <div className="title2" role="heading" aria-level={3}>
@@ -843,26 +843,6 @@ const ShowStory = () => {
                           {t(LanguageKey.biolinkStatisticsfeatures)}
                         </button>
                       </div>
-                    )}
-                    <div className="headerandinput">
-                      <div className="headerparent">
-                        <div className="title">{t(LanguageKey.caption)}</div>
-                        <div className="counter translate">
-                          <div className={styles.icon}>
-                            <img className={styles.hashtagicon} alt="Character Count" src={"/T.svg"} />
-                          </div>
-                          (<strong>{(storyContent.caption?.length ?? 0).toLocaleString()}</strong> /{" "}
-                          <strong>2,200</strong>)
-                        </div>
-                      </div>
-                      <div className={`${styles.captionfiled} ${isRTL(storyContent.caption ?? "") ? "rtl" : "ltr"}`}>
-                        {storyContent.caption ?? ""}
-                      </div>
-                    </div>
-                  </div>
-
-                  {session.user.messagePermission && (
-                    <div className={styles.container}>
                       <div className="headerandinput">
                         <div className="headerparent">
                           <div className="title">{t(LanguageKey.reply)}</div>
