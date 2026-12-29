@@ -62,6 +62,7 @@ Exports are defined by source files in the module.
 - `components/design/counterDown/counterDownForLink.tsx` exports `CountdownTimerForLink`, which treats `expireTime` as a Unix timestamp in seconds and displays `DD:HH:MM:SS` when at least one day remains, otherwise `HH:MM:SS`.
 - `components/design/counterDown/counterDownForLink.tsx` exports a link countdown that shows `HH:MM:SS` below one day and `Xd HH:MM:SS` when one or more full days remain.
 - `components/design/slider/slider.tsx` exports `Slider` and `SliderSlide`; `freeMode` provides horizontal touch, trackpad, and pointer-drag scrolling for independently sized slides without pagination controls. The optional `initialIndex` selects the starting slide without preventing later user navigation. Native controls inside slides are excluded from slider drag and keyboard interception so inputs remain focusable and editable.
+- `components/design/ai/AIWithPrompt.tsx` exports `AIWithPrompt`, which supports an optional `disabled` prop (or `buttonProps.disabled`) that applies `fadeDiv`, disables `AIButton`, prevents opening/submitting the prompt popup, and hides any open prompt input.
 
 ## Internal APIs
 

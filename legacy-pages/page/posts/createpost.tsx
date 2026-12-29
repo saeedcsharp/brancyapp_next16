@@ -1254,8 +1254,7 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
 
   const handleAIPromptSubmit = useCallback(
     async (aiPrompt: string) => {
-      console.log("aiPrompt", aiPrompt);
-      if (!aiPrompt.trim() || aiLoading) return;
+      if (prePostId > 0 || !aiPrompt.trim() || aiLoading) return;
 
       setAiLoading(true);
       try {
@@ -1283,7 +1282,7 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
         setAiLoading(false);
       }
     },
-    [aiLoading, captionTextArea, session],
+    [prePostId, aiLoading, session],
   );
 
   const checkSpecVideo = useCallback(
@@ -2573,7 +2572,7 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
       if (query.draftId !== undefined) {
         handleGetDraftPost(query.draftId as string);
       } else if (query.prePostId !== undefined) handleGetPrePost(query.prePostId as string);
-      getCaptionPrompt();
+      if (query.prePostId === undefined) getCaptionPrompt();
       getHashtagList();
       GetNextBestTimes();
       getPublishLimitContent();
@@ -3525,7 +3524,12 @@ const CreatePost = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =>
                           />
                           (<strong>{hashtagsWord.length}</strong> /<strong>30</strong>)
                         </div>
-                        <AIWithPrompt aiLoading={aiLoading} handleAIPromptSubmit={handleAIPromptSubmit} tags={tags} />
+                        <AIWithPrompt
+                          aiLoading={aiLoading}
+                          handleAIPromptSubmit={handleAIPromptSubmit}
+                          tags={tags}
+                          disabled={prePostId > 0}
+                        />
                       </div>
                     </div>
 

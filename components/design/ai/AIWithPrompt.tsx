@@ -12,15 +12,24 @@ interface AIWithPromptProps {
   aiLoading: boolean;
   handleAIPromptSubmit: (prompt: string) => void;
   tags: string[];
+  disabled?: boolean;
   buttonProps?: Omit<React.ComponentProps<typeof AIButton>, "onClick" | "loading">;
 }
 
-export default function AIWithPrompt({ aiLoading, handleAIPromptSubmit, buttonProps, tags }: AIWithPromptProps) {
+export default function AIWithPrompt({
+  aiLoading,
+  handleAIPromptSubmit,
+  buttonProps,
+  tags,
+  disabled = false,
+}: AIWithPromptProps) {
   const { data: session } = useSession();
   const [showAIInput, setShowAIInput] = useState(false);
   const [showNotFeature, setShowNotFeature] = useState(false);
+  const isDisabled = disabled || Boolean(buttonProps?.disabled);
 
   const handleAIIconClick = async () => {
+    if (isDisabled) return;
     const featureIsCheck = await fetchAndCheckFeature(PsgFeatureType.AI, session);
     if (!featureIsCheck) {
       setShowNotFeature(true);
@@ -34,14 +43,15 @@ export default function AIWithPrompt({ aiLoading, handleAIPromptSubmit, buttonPr
   };
 
   const handleSubmit = (prompt: string) => {
+    if (isDisabled) return;
     handleAIPromptSubmit(prompt);
     setShowAIInput(false); // Close popup after submit
   };
 
   return (
-    <div className={styles.aiPromptContainer}>
-      <AIButton {...buttonProps} onClick={handleAIIconClick} loading={aiLoading} />
-      {showAIInput && (
+    <div className={`${styles.aiPromptContainer} ${isDisabled ? "fadeDiv" : ""}`}>
+      <AIButton {...buttonProps} disabled={isDisabled} onClick={handleAIIconClick} loading={aiLoading} />
+      {!isDisabled && showAIInput && (
         <AiPrompt aiLoading={aiLoading} handleAIPromptSubmit={handleSubmit} onClose={handleClosePrompt} tags={tags} />
       )}
       <Modal closePopup={() => setShowNotFeature(false)} classNamePopup="popupSendFile" showContent={showNotFeature}>

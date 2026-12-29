@@ -184,7 +184,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
 
   const handleAIPromptSubmit = useCallback(
     async (aiPrompt: string) => {
-      if (!aiPrompt.trim() || aiLoading) return;
+      if (preStoryId > 0 || !aiPrompt.trim() || aiLoading) return;
 
       setAiLoading(true);
       try {
@@ -208,7 +208,7 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
         setAiLoading(false);
       }
     },
-    [aiLoading, session],
+    [preStoryId, aiLoading, session],
   );
 
   const GetNextBestTimes = useCallback(async () => {
@@ -1292,7 +1292,9 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
       } else if (query.preStoryId !== undefined) {
         handleGetPreStory(query.preStoryId as string);
       }
-      getCaptionPrompt();
+      if (query.preStoryId === undefined) {
+        getCaptionPrompt();
+      }
       GetNextBestTimes();
       getPublishLimitContent();
       setLoadedQueryKey(queryKey);
@@ -1799,7 +1801,12 @@ const CreateStory = ({ showNotAllowed = false }: { showNotAllowed?: boolean }) =
                           />
                           (<strong>{hashtagsWord.length}</strong> /<strong>30</strong>)
                         </div>
-                        <AIWithPrompt aiLoading={aiLoading} handleAIPromptSubmit={handleAIPromptSubmit} tags={tags} />
+                        <AIWithPrompt
+                          aiLoading={aiLoading}
+                          handleAIPromptSubmit={handleAIPromptSubmit}
+                          tags={tags}
+                          disabled={preStoryId > 0}
+                        />
                       </div>
                     </div>
 
